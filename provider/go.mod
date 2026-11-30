@@ -14,7 +14,7 @@ require (
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/hashicorp/terraform-plugin-framework v1.19.0 // indirect
-	github.com/pydantic/terraform-provider-logfire v0.3.2 // indirect
+	github.com/pydantic/terraform-provider-logfire v0.3.3-0.20261130183019-bbe42c7f6a2e // indirect
 )
 
 require (
