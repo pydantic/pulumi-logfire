@@ -12,7 +12,7 @@ import (
 	"github.com/pydantic/pulumi-logfire/sdk/go/logfire/internal"
 )
 
-// Experimental: the backing management API is currently enabled only in Logfire staging environments. Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again.
+// Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again. Self-hosted Logfire instances disable the backing management API by default.
 //
 // ## Example Usage
 //
