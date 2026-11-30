@@ -252,7 +252,7 @@ class FrontendApplication(pulumi.CustomResource):
                  service_namespace: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again. Self-hosted Logfire instances disable the backing management API by default.
+        Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again. Self-hosted instances need Logfire vTBD or newer.
 
         ## Example Usage
 
@@ -291,7 +291,7 @@ class FrontendApplication(pulumi.CustomResource):
                  args: FrontendApplicationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again. Self-hosted Logfire instances disable the backing management API by default.
+        Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again. Self-hosted instances need Logfire vTBD or newer.
 
         ## Example Usage
 
