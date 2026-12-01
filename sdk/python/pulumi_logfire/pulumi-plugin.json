@@ -1,6 +1,0 @@
-{
-  "resource": true,
-  "name": "logfire",
-  "version": "0.3.4",
-  "server": "github://api.github.com/pydantic/pulumi-logfire"
-}
