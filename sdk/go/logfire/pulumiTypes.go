@@ -996,6 +996,816 @@ func (o GatewayEndpointProviderArrayOutput) Index(i pulumi.IntInput) GatewayEndp
 	}).(GatewayEndpointProviderOutput)
 }
 
+type GatewayOptimizationRuleTarget struct {
+	// Agent name that the request must carry. Omit it to match every agent.
+	AgentName *string `pulumi:"agentName"`
+	// Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+	EndpointSlug string `pulumi:"endpointSlug"`
+	// Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+	ModelPattern *string `pulumi:"modelPattern"`
+	// Regular expression that the system prompt must match. Omit it to match every system prompt.
+	SystemPromptPattern *string `pulumi:"systemPromptPattern"`
+}
+
+// GatewayOptimizationRuleTargetInput is an input type that accepts GatewayOptimizationRuleTargetArgs and GatewayOptimizationRuleTargetOutput values.
+// You can construct a concrete instance of `GatewayOptimizationRuleTargetInput` via:
+//
+//	GatewayOptimizationRuleTargetArgs{...}
+type GatewayOptimizationRuleTargetInput interface {
+	pulumi.Input
+
+	ToGatewayOptimizationRuleTargetOutput() GatewayOptimizationRuleTargetOutput
+	ToGatewayOptimizationRuleTargetOutputWithContext(context.Context) GatewayOptimizationRuleTargetOutput
+}
+
+type GatewayOptimizationRuleTargetArgs struct {
+	// Agent name that the request must carry. Omit it to match every agent.
+	AgentName pulumi.StringPtrInput `pulumi:"agentName"`
+	// Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+	EndpointSlug pulumi.StringInput `pulumi:"endpointSlug"`
+	// Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+	ModelPattern pulumi.StringPtrInput `pulumi:"modelPattern"`
+	// Regular expression that the system prompt must match. Omit it to match every system prompt.
+	SystemPromptPattern pulumi.StringPtrInput `pulumi:"systemPromptPattern"`
+}
+
+func (GatewayOptimizationRuleTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayOptimizationRuleTarget)(nil)).Elem()
+}
+
+func (i GatewayOptimizationRuleTargetArgs) ToGatewayOptimizationRuleTargetOutput() GatewayOptimizationRuleTargetOutput {
+	return i.ToGatewayOptimizationRuleTargetOutputWithContext(context.Background())
+}
+
+func (i GatewayOptimizationRuleTargetArgs) ToGatewayOptimizationRuleTargetOutputWithContext(ctx context.Context) GatewayOptimizationRuleTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayOptimizationRuleTargetOutput)
+}
+
+// GatewayOptimizationRuleTargetArrayInput is an input type that accepts GatewayOptimizationRuleTargetArray and GatewayOptimizationRuleTargetArrayOutput values.
+// You can construct a concrete instance of `GatewayOptimizationRuleTargetArrayInput` via:
+//
+//	GatewayOptimizationRuleTargetArray{ GatewayOptimizationRuleTargetArgs{...} }
+type GatewayOptimizationRuleTargetArrayInput interface {
+	pulumi.Input
+
+	ToGatewayOptimizationRuleTargetArrayOutput() GatewayOptimizationRuleTargetArrayOutput
+	ToGatewayOptimizationRuleTargetArrayOutputWithContext(context.Context) GatewayOptimizationRuleTargetArrayOutput
+}
+
+type GatewayOptimizationRuleTargetArray []GatewayOptimizationRuleTargetInput
+
+func (GatewayOptimizationRuleTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayOptimizationRuleTarget)(nil)).Elem()
+}
+
+func (i GatewayOptimizationRuleTargetArray) ToGatewayOptimizationRuleTargetArrayOutput() GatewayOptimizationRuleTargetArrayOutput {
+	return i.ToGatewayOptimizationRuleTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayOptimizationRuleTargetArray) ToGatewayOptimizationRuleTargetArrayOutputWithContext(ctx context.Context) GatewayOptimizationRuleTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayOptimizationRuleTargetArrayOutput)
+}
+
+type GatewayOptimizationRuleTargetOutput struct{ *pulumi.OutputState }
+
+func (GatewayOptimizationRuleTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayOptimizationRuleTarget)(nil)).Elem()
+}
+
+func (o GatewayOptimizationRuleTargetOutput) ToGatewayOptimizationRuleTargetOutput() GatewayOptimizationRuleTargetOutput {
+	return o
+}
+
+func (o GatewayOptimizationRuleTargetOutput) ToGatewayOptimizationRuleTargetOutputWithContext(ctx context.Context) GatewayOptimizationRuleTargetOutput {
+	return o
+}
+
+// Agent name that the request must carry. Omit it to match every agent.
+func (o GatewayOptimizationRuleTargetOutput) AgentName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayOptimizationRuleTarget) *string { return v.AgentName }).(pulumi.StringPtrOutput)
+}
+
+// Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+func (o GatewayOptimizationRuleTargetOutput) EndpointSlug() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayOptimizationRuleTarget) string { return v.EndpointSlug }).(pulumi.StringOutput)
+}
+
+// Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+func (o GatewayOptimizationRuleTargetOutput) ModelPattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayOptimizationRuleTarget) *string { return v.ModelPattern }).(pulumi.StringPtrOutput)
+}
+
+// Regular expression that the system prompt must match. Omit it to match every system prompt.
+func (o GatewayOptimizationRuleTargetOutput) SystemPromptPattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayOptimizationRuleTarget) *string { return v.SystemPromptPattern }).(pulumi.StringPtrOutput)
+}
+
+type GatewayOptimizationRuleTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayOptimizationRuleTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayOptimizationRuleTarget)(nil)).Elem()
+}
+
+func (o GatewayOptimizationRuleTargetArrayOutput) ToGatewayOptimizationRuleTargetArrayOutput() GatewayOptimizationRuleTargetArrayOutput {
+	return o
+}
+
+func (o GatewayOptimizationRuleTargetArrayOutput) ToGatewayOptimizationRuleTargetArrayOutputWithContext(ctx context.Context) GatewayOptimizationRuleTargetArrayOutput {
+	return o
+}
+
+func (o GatewayOptimizationRuleTargetArrayOutput) Index(i pulumi.IntInput) GatewayOptimizationRuleTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayOptimizationRuleTarget {
+		return vs[0].([]GatewayOptimizationRuleTarget)[vs[1].(int)]
+	}).(GatewayOptimizationRuleTargetOutput)
+}
+
+type GatewayPrebuiltGuardrailSampleMessage struct {
+	// Message text. At most 4000 characters.
+	Content string `pulumi:"content"`
+	// Message role: `system`, `user`, `assistant`, or `tool`.
+	Role string `pulumi:"role"`
+}
+
+// GatewayPrebuiltGuardrailSampleMessageInput is an input type that accepts GatewayPrebuiltGuardrailSampleMessageArgs and GatewayPrebuiltGuardrailSampleMessageOutput values.
+// You can construct a concrete instance of `GatewayPrebuiltGuardrailSampleMessageInput` via:
+//
+//	GatewayPrebuiltGuardrailSampleMessageArgs{...}
+type GatewayPrebuiltGuardrailSampleMessageInput interface {
+	pulumi.Input
+
+	ToGatewayPrebuiltGuardrailSampleMessageOutput() GatewayPrebuiltGuardrailSampleMessageOutput
+	ToGatewayPrebuiltGuardrailSampleMessageOutputWithContext(context.Context) GatewayPrebuiltGuardrailSampleMessageOutput
+}
+
+type GatewayPrebuiltGuardrailSampleMessageArgs struct {
+	// Message text. At most 4000 characters.
+	Content pulumi.StringInput `pulumi:"content"`
+	// Message role: `system`, `user`, `assistant`, or `tool`.
+	Role pulumi.StringInput `pulumi:"role"`
+}
+
+func (GatewayPrebuiltGuardrailSampleMessageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPrebuiltGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (i GatewayPrebuiltGuardrailSampleMessageArgs) ToGatewayPrebuiltGuardrailSampleMessageOutput() GatewayPrebuiltGuardrailSampleMessageOutput {
+	return i.ToGatewayPrebuiltGuardrailSampleMessageOutputWithContext(context.Background())
+}
+
+func (i GatewayPrebuiltGuardrailSampleMessageArgs) ToGatewayPrebuiltGuardrailSampleMessageOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailSampleMessageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPrebuiltGuardrailSampleMessageOutput)
+}
+
+// GatewayPrebuiltGuardrailSampleMessageArrayInput is an input type that accepts GatewayPrebuiltGuardrailSampleMessageArray and GatewayPrebuiltGuardrailSampleMessageArrayOutput values.
+// You can construct a concrete instance of `GatewayPrebuiltGuardrailSampleMessageArrayInput` via:
+//
+//	GatewayPrebuiltGuardrailSampleMessageArray{ GatewayPrebuiltGuardrailSampleMessageArgs{...} }
+type GatewayPrebuiltGuardrailSampleMessageArrayInput interface {
+	pulumi.Input
+
+	ToGatewayPrebuiltGuardrailSampleMessageArrayOutput() GatewayPrebuiltGuardrailSampleMessageArrayOutput
+	ToGatewayPrebuiltGuardrailSampleMessageArrayOutputWithContext(context.Context) GatewayPrebuiltGuardrailSampleMessageArrayOutput
+}
+
+type GatewayPrebuiltGuardrailSampleMessageArray []GatewayPrebuiltGuardrailSampleMessageInput
+
+func (GatewayPrebuiltGuardrailSampleMessageArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPrebuiltGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (i GatewayPrebuiltGuardrailSampleMessageArray) ToGatewayPrebuiltGuardrailSampleMessageArrayOutput() GatewayPrebuiltGuardrailSampleMessageArrayOutput {
+	return i.ToGatewayPrebuiltGuardrailSampleMessageArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayPrebuiltGuardrailSampleMessageArray) ToGatewayPrebuiltGuardrailSampleMessageArrayOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailSampleMessageArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPrebuiltGuardrailSampleMessageArrayOutput)
+}
+
+type GatewayPrebuiltGuardrailSampleMessageOutput struct{ *pulumi.OutputState }
+
+func (GatewayPrebuiltGuardrailSampleMessageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPrebuiltGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (o GatewayPrebuiltGuardrailSampleMessageOutput) ToGatewayPrebuiltGuardrailSampleMessageOutput() GatewayPrebuiltGuardrailSampleMessageOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailSampleMessageOutput) ToGatewayPrebuiltGuardrailSampleMessageOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailSampleMessageOutput {
+	return o
+}
+
+// Message text. At most 4000 characters.
+func (o GatewayPrebuiltGuardrailSampleMessageOutput) Content() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayPrebuiltGuardrailSampleMessage) string { return v.Content }).(pulumi.StringOutput)
+}
+
+// Message role: `system`, `user`, `assistant`, or `tool`.
+func (o GatewayPrebuiltGuardrailSampleMessageOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayPrebuiltGuardrailSampleMessage) string { return v.Role }).(pulumi.StringOutput)
+}
+
+type GatewayPrebuiltGuardrailSampleMessageArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayPrebuiltGuardrailSampleMessageArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPrebuiltGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (o GatewayPrebuiltGuardrailSampleMessageArrayOutput) ToGatewayPrebuiltGuardrailSampleMessageArrayOutput() GatewayPrebuiltGuardrailSampleMessageArrayOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailSampleMessageArrayOutput) ToGatewayPrebuiltGuardrailSampleMessageArrayOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailSampleMessageArrayOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailSampleMessageArrayOutput) Index(i pulumi.IntInput) GatewayPrebuiltGuardrailSampleMessageOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayPrebuiltGuardrailSampleMessage {
+		return vs[0].([]GatewayPrebuiltGuardrailSampleMessage)[vs[1].(int)]
+	}).(GatewayPrebuiltGuardrailSampleMessageOutput)
+}
+
+type GatewayPrebuiltGuardrailTarget struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action string `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug *string `pulumi:"endpointSlug"`
+}
+
+// GatewayPrebuiltGuardrailTargetInput is an input type that accepts GatewayPrebuiltGuardrailTargetArgs and GatewayPrebuiltGuardrailTargetOutput values.
+// You can construct a concrete instance of `GatewayPrebuiltGuardrailTargetInput` via:
+//
+//	GatewayPrebuiltGuardrailTargetArgs{...}
+type GatewayPrebuiltGuardrailTargetInput interface {
+	pulumi.Input
+
+	ToGatewayPrebuiltGuardrailTargetOutput() GatewayPrebuiltGuardrailTargetOutput
+	ToGatewayPrebuiltGuardrailTargetOutputWithContext(context.Context) GatewayPrebuiltGuardrailTargetOutput
+}
+
+type GatewayPrebuiltGuardrailTargetArgs struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action pulumi.StringInput `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug pulumi.StringPtrInput `pulumi:"endpointSlug"`
+}
+
+func (GatewayPrebuiltGuardrailTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPrebuiltGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayPrebuiltGuardrailTargetArgs) ToGatewayPrebuiltGuardrailTargetOutput() GatewayPrebuiltGuardrailTargetOutput {
+	return i.ToGatewayPrebuiltGuardrailTargetOutputWithContext(context.Background())
+}
+
+func (i GatewayPrebuiltGuardrailTargetArgs) ToGatewayPrebuiltGuardrailTargetOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPrebuiltGuardrailTargetOutput)
+}
+
+// GatewayPrebuiltGuardrailTargetArrayInput is an input type that accepts GatewayPrebuiltGuardrailTargetArray and GatewayPrebuiltGuardrailTargetArrayOutput values.
+// You can construct a concrete instance of `GatewayPrebuiltGuardrailTargetArrayInput` via:
+//
+//	GatewayPrebuiltGuardrailTargetArray{ GatewayPrebuiltGuardrailTargetArgs{...} }
+type GatewayPrebuiltGuardrailTargetArrayInput interface {
+	pulumi.Input
+
+	ToGatewayPrebuiltGuardrailTargetArrayOutput() GatewayPrebuiltGuardrailTargetArrayOutput
+	ToGatewayPrebuiltGuardrailTargetArrayOutputWithContext(context.Context) GatewayPrebuiltGuardrailTargetArrayOutput
+}
+
+type GatewayPrebuiltGuardrailTargetArray []GatewayPrebuiltGuardrailTargetInput
+
+func (GatewayPrebuiltGuardrailTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPrebuiltGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayPrebuiltGuardrailTargetArray) ToGatewayPrebuiltGuardrailTargetArrayOutput() GatewayPrebuiltGuardrailTargetArrayOutput {
+	return i.ToGatewayPrebuiltGuardrailTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayPrebuiltGuardrailTargetArray) ToGatewayPrebuiltGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPrebuiltGuardrailTargetArrayOutput)
+}
+
+type GatewayPrebuiltGuardrailTargetOutput struct{ *pulumi.OutputState }
+
+func (GatewayPrebuiltGuardrailTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPrebuiltGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayPrebuiltGuardrailTargetOutput) ToGatewayPrebuiltGuardrailTargetOutput() GatewayPrebuiltGuardrailTargetOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailTargetOutput) ToGatewayPrebuiltGuardrailTargetOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailTargetOutput {
+	return o
+}
+
+// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+func (o GatewayPrebuiltGuardrailTargetOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayPrebuiltGuardrailTarget) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+func (o GatewayPrebuiltGuardrailTargetOutput) EndpointSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayPrebuiltGuardrailTarget) *string { return v.EndpointSlug }).(pulumi.StringPtrOutput)
+}
+
+type GatewayPrebuiltGuardrailTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayPrebuiltGuardrailTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPrebuiltGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayPrebuiltGuardrailTargetArrayOutput) ToGatewayPrebuiltGuardrailTargetArrayOutput() GatewayPrebuiltGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailTargetArrayOutput) ToGatewayPrebuiltGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayPrebuiltGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayPrebuiltGuardrailTargetArrayOutput) Index(i pulumi.IntInput) GatewayPrebuiltGuardrailTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayPrebuiltGuardrailTarget {
+		return vs[0].([]GatewayPrebuiltGuardrailTarget)[vs[1].(int)]
+	}).(GatewayPrebuiltGuardrailTargetOutput)
+}
+
+type GatewayPresidioGuardrailOperator struct {
+	// Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+	NewValue *string `pulumi:"newValue"`
+	// `redact` removes the entity. `replace` puts `newValue` in its place.
+	Type string `pulumi:"type"`
+}
+
+// GatewayPresidioGuardrailOperatorInput is an input type that accepts GatewayPresidioGuardrailOperatorArgs and GatewayPresidioGuardrailOperatorOutput values.
+// You can construct a concrete instance of `GatewayPresidioGuardrailOperatorInput` via:
+//
+//	GatewayPresidioGuardrailOperatorArgs{...}
+type GatewayPresidioGuardrailOperatorInput interface {
+	pulumi.Input
+
+	ToGatewayPresidioGuardrailOperatorOutput() GatewayPresidioGuardrailOperatorOutput
+	ToGatewayPresidioGuardrailOperatorOutputWithContext(context.Context) GatewayPresidioGuardrailOperatorOutput
+}
+
+type GatewayPresidioGuardrailOperatorArgs struct {
+	// Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+	NewValue pulumi.StringPtrInput `pulumi:"newValue"`
+	// `redact` removes the entity. `replace` puts `newValue` in its place.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GatewayPresidioGuardrailOperatorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPresidioGuardrailOperator)(nil)).Elem()
+}
+
+func (i GatewayPresidioGuardrailOperatorArgs) ToGatewayPresidioGuardrailOperatorOutput() GatewayPresidioGuardrailOperatorOutput {
+	return i.ToGatewayPresidioGuardrailOperatorOutputWithContext(context.Background())
+}
+
+func (i GatewayPresidioGuardrailOperatorArgs) ToGatewayPresidioGuardrailOperatorOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPresidioGuardrailOperatorOutput)
+}
+
+func (i GatewayPresidioGuardrailOperatorArgs) ToGatewayPresidioGuardrailOperatorPtrOutput() GatewayPresidioGuardrailOperatorPtrOutput {
+	return i.ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayPresidioGuardrailOperatorArgs) ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPresidioGuardrailOperatorOutput).ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(ctx)
+}
+
+// GatewayPresidioGuardrailOperatorPtrInput is an input type that accepts GatewayPresidioGuardrailOperatorArgs, GatewayPresidioGuardrailOperatorPtr and GatewayPresidioGuardrailOperatorPtrOutput values.
+// You can construct a concrete instance of `GatewayPresidioGuardrailOperatorPtrInput` via:
+//
+//	        GatewayPresidioGuardrailOperatorArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayPresidioGuardrailOperatorPtrInput interface {
+	pulumi.Input
+
+	ToGatewayPresidioGuardrailOperatorPtrOutput() GatewayPresidioGuardrailOperatorPtrOutput
+	ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(context.Context) GatewayPresidioGuardrailOperatorPtrOutput
+}
+
+type gatewayPresidioGuardrailOperatorPtrType GatewayPresidioGuardrailOperatorArgs
+
+func GatewayPresidioGuardrailOperatorPtr(v *GatewayPresidioGuardrailOperatorArgs) GatewayPresidioGuardrailOperatorPtrInput {
+	return (*gatewayPresidioGuardrailOperatorPtrType)(v)
+}
+
+func (*gatewayPresidioGuardrailOperatorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayPresidioGuardrailOperator)(nil)).Elem()
+}
+
+func (i *gatewayPresidioGuardrailOperatorPtrType) ToGatewayPresidioGuardrailOperatorPtrOutput() GatewayPresidioGuardrailOperatorPtrOutput {
+	return i.ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayPresidioGuardrailOperatorPtrType) ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPresidioGuardrailOperatorPtrOutput)
+}
+
+type GatewayPresidioGuardrailOperatorOutput struct{ *pulumi.OutputState }
+
+func (GatewayPresidioGuardrailOperatorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPresidioGuardrailOperator)(nil)).Elem()
+}
+
+func (o GatewayPresidioGuardrailOperatorOutput) ToGatewayPresidioGuardrailOperatorOutput() GatewayPresidioGuardrailOperatorOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailOperatorOutput) ToGatewayPresidioGuardrailOperatorOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailOperatorOutput) ToGatewayPresidioGuardrailOperatorPtrOutput() GatewayPresidioGuardrailOperatorPtrOutput {
+	return o.ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayPresidioGuardrailOperatorOutput) ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayPresidioGuardrailOperator) *GatewayPresidioGuardrailOperator {
+		return &v
+	}).(GatewayPresidioGuardrailOperatorPtrOutput)
+}
+
+// Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+func (o GatewayPresidioGuardrailOperatorOutput) NewValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayPresidioGuardrailOperator) *string { return v.NewValue }).(pulumi.StringPtrOutput)
+}
+
+// `redact` removes the entity. `replace` puts `newValue` in its place.
+func (o GatewayPresidioGuardrailOperatorOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayPresidioGuardrailOperator) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GatewayPresidioGuardrailOperatorPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayPresidioGuardrailOperatorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayPresidioGuardrailOperator)(nil)).Elem()
+}
+
+func (o GatewayPresidioGuardrailOperatorPtrOutput) ToGatewayPresidioGuardrailOperatorPtrOutput() GatewayPresidioGuardrailOperatorPtrOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailOperatorPtrOutput) ToGatewayPresidioGuardrailOperatorPtrOutputWithContext(ctx context.Context) GatewayPresidioGuardrailOperatorPtrOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailOperatorPtrOutput) Elem() GatewayPresidioGuardrailOperatorOutput {
+	return o.ApplyT(func(v *GatewayPresidioGuardrailOperator) GatewayPresidioGuardrailOperator {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayPresidioGuardrailOperator
+		return ret
+	}).(GatewayPresidioGuardrailOperatorOutput)
+}
+
+// Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+func (o GatewayPresidioGuardrailOperatorPtrOutput) NewValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayPresidioGuardrailOperator) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NewValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// `redact` removes the entity. `replace` puts `newValue` in its place.
+func (o GatewayPresidioGuardrailOperatorPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayPresidioGuardrailOperator) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GatewayPresidioGuardrailTarget struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action string `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug *string `pulumi:"endpointSlug"`
+}
+
+// GatewayPresidioGuardrailTargetInput is an input type that accepts GatewayPresidioGuardrailTargetArgs and GatewayPresidioGuardrailTargetOutput values.
+// You can construct a concrete instance of `GatewayPresidioGuardrailTargetInput` via:
+//
+//	GatewayPresidioGuardrailTargetArgs{...}
+type GatewayPresidioGuardrailTargetInput interface {
+	pulumi.Input
+
+	ToGatewayPresidioGuardrailTargetOutput() GatewayPresidioGuardrailTargetOutput
+	ToGatewayPresidioGuardrailTargetOutputWithContext(context.Context) GatewayPresidioGuardrailTargetOutput
+}
+
+type GatewayPresidioGuardrailTargetArgs struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action pulumi.StringInput `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug pulumi.StringPtrInput `pulumi:"endpointSlug"`
+}
+
+func (GatewayPresidioGuardrailTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPresidioGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayPresidioGuardrailTargetArgs) ToGatewayPresidioGuardrailTargetOutput() GatewayPresidioGuardrailTargetOutput {
+	return i.ToGatewayPresidioGuardrailTargetOutputWithContext(context.Background())
+}
+
+func (i GatewayPresidioGuardrailTargetArgs) ToGatewayPresidioGuardrailTargetOutputWithContext(ctx context.Context) GatewayPresidioGuardrailTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPresidioGuardrailTargetOutput)
+}
+
+// GatewayPresidioGuardrailTargetArrayInput is an input type that accepts GatewayPresidioGuardrailTargetArray and GatewayPresidioGuardrailTargetArrayOutput values.
+// You can construct a concrete instance of `GatewayPresidioGuardrailTargetArrayInput` via:
+//
+//	GatewayPresidioGuardrailTargetArray{ GatewayPresidioGuardrailTargetArgs{...} }
+type GatewayPresidioGuardrailTargetArrayInput interface {
+	pulumi.Input
+
+	ToGatewayPresidioGuardrailTargetArrayOutput() GatewayPresidioGuardrailTargetArrayOutput
+	ToGatewayPresidioGuardrailTargetArrayOutputWithContext(context.Context) GatewayPresidioGuardrailTargetArrayOutput
+}
+
+type GatewayPresidioGuardrailTargetArray []GatewayPresidioGuardrailTargetInput
+
+func (GatewayPresidioGuardrailTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPresidioGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayPresidioGuardrailTargetArray) ToGatewayPresidioGuardrailTargetArrayOutput() GatewayPresidioGuardrailTargetArrayOutput {
+	return i.ToGatewayPresidioGuardrailTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayPresidioGuardrailTargetArray) ToGatewayPresidioGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayPresidioGuardrailTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayPresidioGuardrailTargetArrayOutput)
+}
+
+type GatewayPresidioGuardrailTargetOutput struct{ *pulumi.OutputState }
+
+func (GatewayPresidioGuardrailTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayPresidioGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayPresidioGuardrailTargetOutput) ToGatewayPresidioGuardrailTargetOutput() GatewayPresidioGuardrailTargetOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailTargetOutput) ToGatewayPresidioGuardrailTargetOutputWithContext(ctx context.Context) GatewayPresidioGuardrailTargetOutput {
+	return o
+}
+
+// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+func (o GatewayPresidioGuardrailTargetOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayPresidioGuardrailTarget) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+func (o GatewayPresidioGuardrailTargetOutput) EndpointSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayPresidioGuardrailTarget) *string { return v.EndpointSlug }).(pulumi.StringPtrOutput)
+}
+
+type GatewayPresidioGuardrailTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayPresidioGuardrailTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayPresidioGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayPresidioGuardrailTargetArrayOutput) ToGatewayPresidioGuardrailTargetArrayOutput() GatewayPresidioGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailTargetArrayOutput) ToGatewayPresidioGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayPresidioGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayPresidioGuardrailTargetArrayOutput) Index(i pulumi.IntInput) GatewayPresidioGuardrailTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayPresidioGuardrailTarget {
+		return vs[0].([]GatewayPresidioGuardrailTarget)[vs[1].(int)]
+	}).(GatewayPresidioGuardrailTargetOutput)
+}
+
+type GatewayRegexGuardrailSampleMessage struct {
+	// Message text. At most 20000 characters.
+	Content string `pulumi:"content"`
+	// Message role: `system`, `user`, `assistant`, or `tool`.
+	Role string `pulumi:"role"`
+}
+
+// GatewayRegexGuardrailSampleMessageInput is an input type that accepts GatewayRegexGuardrailSampleMessageArgs and GatewayRegexGuardrailSampleMessageOutput values.
+// You can construct a concrete instance of `GatewayRegexGuardrailSampleMessageInput` via:
+//
+//	GatewayRegexGuardrailSampleMessageArgs{...}
+type GatewayRegexGuardrailSampleMessageInput interface {
+	pulumi.Input
+
+	ToGatewayRegexGuardrailSampleMessageOutput() GatewayRegexGuardrailSampleMessageOutput
+	ToGatewayRegexGuardrailSampleMessageOutputWithContext(context.Context) GatewayRegexGuardrailSampleMessageOutput
+}
+
+type GatewayRegexGuardrailSampleMessageArgs struct {
+	// Message text. At most 20000 characters.
+	Content pulumi.StringInput `pulumi:"content"`
+	// Message role: `system`, `user`, `assistant`, or `tool`.
+	Role pulumi.StringInput `pulumi:"role"`
+}
+
+func (GatewayRegexGuardrailSampleMessageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayRegexGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (i GatewayRegexGuardrailSampleMessageArgs) ToGatewayRegexGuardrailSampleMessageOutput() GatewayRegexGuardrailSampleMessageOutput {
+	return i.ToGatewayRegexGuardrailSampleMessageOutputWithContext(context.Background())
+}
+
+func (i GatewayRegexGuardrailSampleMessageArgs) ToGatewayRegexGuardrailSampleMessageOutputWithContext(ctx context.Context) GatewayRegexGuardrailSampleMessageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayRegexGuardrailSampleMessageOutput)
+}
+
+// GatewayRegexGuardrailSampleMessageArrayInput is an input type that accepts GatewayRegexGuardrailSampleMessageArray and GatewayRegexGuardrailSampleMessageArrayOutput values.
+// You can construct a concrete instance of `GatewayRegexGuardrailSampleMessageArrayInput` via:
+//
+//	GatewayRegexGuardrailSampleMessageArray{ GatewayRegexGuardrailSampleMessageArgs{...} }
+type GatewayRegexGuardrailSampleMessageArrayInput interface {
+	pulumi.Input
+
+	ToGatewayRegexGuardrailSampleMessageArrayOutput() GatewayRegexGuardrailSampleMessageArrayOutput
+	ToGatewayRegexGuardrailSampleMessageArrayOutputWithContext(context.Context) GatewayRegexGuardrailSampleMessageArrayOutput
+}
+
+type GatewayRegexGuardrailSampleMessageArray []GatewayRegexGuardrailSampleMessageInput
+
+func (GatewayRegexGuardrailSampleMessageArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayRegexGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (i GatewayRegexGuardrailSampleMessageArray) ToGatewayRegexGuardrailSampleMessageArrayOutput() GatewayRegexGuardrailSampleMessageArrayOutput {
+	return i.ToGatewayRegexGuardrailSampleMessageArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayRegexGuardrailSampleMessageArray) ToGatewayRegexGuardrailSampleMessageArrayOutputWithContext(ctx context.Context) GatewayRegexGuardrailSampleMessageArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayRegexGuardrailSampleMessageArrayOutput)
+}
+
+type GatewayRegexGuardrailSampleMessageOutput struct{ *pulumi.OutputState }
+
+func (GatewayRegexGuardrailSampleMessageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayRegexGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (o GatewayRegexGuardrailSampleMessageOutput) ToGatewayRegexGuardrailSampleMessageOutput() GatewayRegexGuardrailSampleMessageOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailSampleMessageOutput) ToGatewayRegexGuardrailSampleMessageOutputWithContext(ctx context.Context) GatewayRegexGuardrailSampleMessageOutput {
+	return o
+}
+
+// Message text. At most 20000 characters.
+func (o GatewayRegexGuardrailSampleMessageOutput) Content() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayRegexGuardrailSampleMessage) string { return v.Content }).(pulumi.StringOutput)
+}
+
+// Message role: `system`, `user`, `assistant`, or `tool`.
+func (o GatewayRegexGuardrailSampleMessageOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayRegexGuardrailSampleMessage) string { return v.Role }).(pulumi.StringOutput)
+}
+
+type GatewayRegexGuardrailSampleMessageArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayRegexGuardrailSampleMessageArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayRegexGuardrailSampleMessage)(nil)).Elem()
+}
+
+func (o GatewayRegexGuardrailSampleMessageArrayOutput) ToGatewayRegexGuardrailSampleMessageArrayOutput() GatewayRegexGuardrailSampleMessageArrayOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailSampleMessageArrayOutput) ToGatewayRegexGuardrailSampleMessageArrayOutputWithContext(ctx context.Context) GatewayRegexGuardrailSampleMessageArrayOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailSampleMessageArrayOutput) Index(i pulumi.IntInput) GatewayRegexGuardrailSampleMessageOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayRegexGuardrailSampleMessage {
+		return vs[0].([]GatewayRegexGuardrailSampleMessage)[vs[1].(int)]
+	}).(GatewayRegexGuardrailSampleMessageOutput)
+}
+
+type GatewayRegexGuardrailTarget struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action string `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug *string `pulumi:"endpointSlug"`
+}
+
+// GatewayRegexGuardrailTargetInput is an input type that accepts GatewayRegexGuardrailTargetArgs and GatewayRegexGuardrailTargetOutput values.
+// You can construct a concrete instance of `GatewayRegexGuardrailTargetInput` via:
+//
+//	GatewayRegexGuardrailTargetArgs{...}
+type GatewayRegexGuardrailTargetInput interface {
+	pulumi.Input
+
+	ToGatewayRegexGuardrailTargetOutput() GatewayRegexGuardrailTargetOutput
+	ToGatewayRegexGuardrailTargetOutputWithContext(context.Context) GatewayRegexGuardrailTargetOutput
+}
+
+type GatewayRegexGuardrailTargetArgs struct {
+	// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+	Action pulumi.StringInput `pulumi:"action"`
+	// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+	EndpointSlug pulumi.StringPtrInput `pulumi:"endpointSlug"`
+}
+
+func (GatewayRegexGuardrailTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayRegexGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayRegexGuardrailTargetArgs) ToGatewayRegexGuardrailTargetOutput() GatewayRegexGuardrailTargetOutput {
+	return i.ToGatewayRegexGuardrailTargetOutputWithContext(context.Background())
+}
+
+func (i GatewayRegexGuardrailTargetArgs) ToGatewayRegexGuardrailTargetOutputWithContext(ctx context.Context) GatewayRegexGuardrailTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayRegexGuardrailTargetOutput)
+}
+
+// GatewayRegexGuardrailTargetArrayInput is an input type that accepts GatewayRegexGuardrailTargetArray and GatewayRegexGuardrailTargetArrayOutput values.
+// You can construct a concrete instance of `GatewayRegexGuardrailTargetArrayInput` via:
+//
+//	GatewayRegexGuardrailTargetArray{ GatewayRegexGuardrailTargetArgs{...} }
+type GatewayRegexGuardrailTargetArrayInput interface {
+	pulumi.Input
+
+	ToGatewayRegexGuardrailTargetArrayOutput() GatewayRegexGuardrailTargetArrayOutput
+	ToGatewayRegexGuardrailTargetArrayOutputWithContext(context.Context) GatewayRegexGuardrailTargetArrayOutput
+}
+
+type GatewayRegexGuardrailTargetArray []GatewayRegexGuardrailTargetInput
+
+func (GatewayRegexGuardrailTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayRegexGuardrailTarget)(nil)).Elem()
+}
+
+func (i GatewayRegexGuardrailTargetArray) ToGatewayRegexGuardrailTargetArrayOutput() GatewayRegexGuardrailTargetArrayOutput {
+	return i.ToGatewayRegexGuardrailTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayRegexGuardrailTargetArray) ToGatewayRegexGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayRegexGuardrailTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayRegexGuardrailTargetArrayOutput)
+}
+
+type GatewayRegexGuardrailTargetOutput struct{ *pulumi.OutputState }
+
+func (GatewayRegexGuardrailTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayRegexGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayRegexGuardrailTargetOutput) ToGatewayRegexGuardrailTargetOutput() GatewayRegexGuardrailTargetOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailTargetOutput) ToGatewayRegexGuardrailTargetOutputWithContext(ctx context.Context) GatewayRegexGuardrailTargetOutput {
+	return o
+}
+
+// What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+func (o GatewayRegexGuardrailTargetOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayRegexGuardrailTarget) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+func (o GatewayRegexGuardrailTargetOutput) EndpointSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayRegexGuardrailTarget) *string { return v.EndpointSlug }).(pulumi.StringPtrOutput)
+}
+
+type GatewayRegexGuardrailTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayRegexGuardrailTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayRegexGuardrailTarget)(nil)).Elem()
+}
+
+func (o GatewayRegexGuardrailTargetArrayOutput) ToGatewayRegexGuardrailTargetArrayOutput() GatewayRegexGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailTargetArrayOutput) ToGatewayRegexGuardrailTargetArrayOutputWithContext(ctx context.Context) GatewayRegexGuardrailTargetArrayOutput {
+	return o
+}
+
+func (o GatewayRegexGuardrailTargetArrayOutput) Index(i pulumi.IntInput) GatewayRegexGuardrailTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayRegexGuardrailTarget {
+		return vs[0].([]GatewayRegexGuardrailTarget)[vs[1].(int)]
+	}).(GatewayRegexGuardrailTargetOutput)
+}
+
 type GroupMappingsMapping struct {
 	// The identity-provider group ID. Each group ID appears once.
 	GroupId string `pulumi:"groupId"`
@@ -2526,6 +3336,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelConfigPtrInput)(nil)).Elem(), ChannelConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointProviderInput)(nil)).Elem(), GatewayEndpointProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointProviderArrayInput)(nil)).Elem(), GatewayEndpointProviderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayOptimizationRuleTargetInput)(nil)).Elem(), GatewayOptimizationRuleTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayOptimizationRuleTargetArrayInput)(nil)).Elem(), GatewayOptimizationRuleTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPrebuiltGuardrailSampleMessageInput)(nil)).Elem(), GatewayPrebuiltGuardrailSampleMessageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPrebuiltGuardrailSampleMessageArrayInput)(nil)).Elem(), GatewayPrebuiltGuardrailSampleMessageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPrebuiltGuardrailTargetInput)(nil)).Elem(), GatewayPrebuiltGuardrailTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPrebuiltGuardrailTargetArrayInput)(nil)).Elem(), GatewayPrebuiltGuardrailTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPresidioGuardrailOperatorInput)(nil)).Elem(), GatewayPresidioGuardrailOperatorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPresidioGuardrailOperatorPtrInput)(nil)).Elem(), GatewayPresidioGuardrailOperatorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPresidioGuardrailTargetInput)(nil)).Elem(), GatewayPresidioGuardrailTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPresidioGuardrailTargetArrayInput)(nil)).Elem(), GatewayPresidioGuardrailTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRegexGuardrailSampleMessageInput)(nil)).Elem(), GatewayRegexGuardrailSampleMessageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRegexGuardrailSampleMessageArrayInput)(nil)).Elem(), GatewayRegexGuardrailSampleMessageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRegexGuardrailTargetInput)(nil)).Elem(), GatewayRegexGuardrailTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRegexGuardrailTargetArrayInput)(nil)).Elem(), GatewayRegexGuardrailTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupMappingsMappingInput)(nil)).Elem(), GroupMappingsMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupMappingsMappingArrayInput)(nil)).Elem(), GroupMappingsMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupMappingsMappingOrganizationRoleInput)(nil)).Elem(), GroupMappingsMappingOrganizationRoleArgs{})
@@ -2558,6 +3382,20 @@ func init() {
 	pulumi.RegisterOutputType(ChannelConfigPtrOutput{})
 	pulumi.RegisterOutputType(GatewayEndpointProviderOutput{})
 	pulumi.RegisterOutputType(GatewayEndpointProviderArrayOutput{})
+	pulumi.RegisterOutputType(GatewayOptimizationRuleTargetOutput{})
+	pulumi.RegisterOutputType(GatewayOptimizationRuleTargetArrayOutput{})
+	pulumi.RegisterOutputType(GatewayPrebuiltGuardrailSampleMessageOutput{})
+	pulumi.RegisterOutputType(GatewayPrebuiltGuardrailSampleMessageArrayOutput{})
+	pulumi.RegisterOutputType(GatewayPrebuiltGuardrailTargetOutput{})
+	pulumi.RegisterOutputType(GatewayPrebuiltGuardrailTargetArrayOutput{})
+	pulumi.RegisterOutputType(GatewayPresidioGuardrailOperatorOutput{})
+	pulumi.RegisterOutputType(GatewayPresidioGuardrailOperatorPtrOutput{})
+	pulumi.RegisterOutputType(GatewayPresidioGuardrailTargetOutput{})
+	pulumi.RegisterOutputType(GatewayPresidioGuardrailTargetArrayOutput{})
+	pulumi.RegisterOutputType(GatewayRegexGuardrailSampleMessageOutput{})
+	pulumi.RegisterOutputType(GatewayRegexGuardrailSampleMessageArrayOutput{})
+	pulumi.RegisterOutputType(GatewayRegexGuardrailTargetOutput{})
+	pulumi.RegisterOutputType(GatewayRegexGuardrailTargetArrayOutput{})
 	pulumi.RegisterOutputType(GroupMappingsMappingOutput{})
 	pulumi.RegisterOutputType(GroupMappingsMappingArrayOutput{})
 	pulumi.RegisterOutputType(GroupMappingsMappingOrganizationRoleOutput{})

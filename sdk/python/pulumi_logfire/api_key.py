@@ -34,7 +34,7 @@ class ApiKeyArgs:
         :param pulumi.Input[_builtins.str] expires_at: Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
         :param pulumi.Input['ApiKeyGatewayArgs'] gateway: Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
         :param pulumi.Input[_builtins.str] name: Display name for the key. Can be updated in place.
-        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         """
         pulumi.set(__self__, "scopes", scopes)
         if description is not None:
@@ -112,7 +112,7 @@ class ApiKeyArgs:
     @pulumi.getter(name="projectId")
     def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         """
         return pulumi.get(self, "project_id")
 
@@ -145,7 +145,7 @@ class _ApiKeyState:
         :param pulumi.Input[_builtins.str] expires_at: Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
         :param pulumi.Input['ApiKeyGatewayArgs'] gateway: Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
         :param pulumi.Input[_builtins.str] name: Display name for the key. Can be updated in place.
-        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         :param pulumi.Input[_builtins.str] project_name: Name of the project the key is scoped to, if any.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
         :param pulumi.Input[_builtins.str] token: The plaintext API key. Only returned on creation; never returned again by the API.
@@ -272,7 +272,7 @@ class _ApiKeyState:
     @pulumi.getter(name="projectId")
     def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         """
         return pulumi.get(self, "project_id")
 
@@ -331,7 +331,7 @@ class ApiKey(pulumi.CustomResource):
                  scopes: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `api_key` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates.
+        Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), sourcemap keys (`project:write_sourcemaps`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `api_key` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates. When the provider sets `organization`, the exchanged token carries a fixed scope set (Logfire v2026-11-27.01 or newer).
 
         ## Import
 
@@ -359,7 +359,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] expires_at: Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
         :param pulumi.Input[Union['ApiKeyGatewayArgs', 'ApiKeyGatewayArgsDict']] gateway: Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
         :param pulumi.Input[_builtins.str] name: Display name for the key. Can be updated in place.
-        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
         """
         ...
@@ -369,7 +369,7 @@ class ApiKey(pulumi.CustomResource):
                  args: ApiKeyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `api_key` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates.
+        Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), sourcemap keys (`project:write_sourcemaps`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `api_key` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates. When the provider sets `organization`, the exchanged token carries a fixed scope set (Logfire v2026-11-27.01 or newer).
 
         ## Import
 
@@ -473,7 +473,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] expires_at: Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
         :param pulumi.Input[Union['ApiKeyGatewayArgs', 'ApiKeyGatewayArgsDict']] gateway: Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
         :param pulumi.Input[_builtins.str] name: Display name for the key. Can be updated in place.
-        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        :param pulumi.Input[_builtins.str] project_id: UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         :param pulumi.Input[_builtins.str] project_name: Name of the project the key is scoped to, if any.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
         :param pulumi.Input[_builtins.str] token: The plaintext API key. Only returned on creation; never returned again by the API.
@@ -561,7 +561,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+        UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
         """
         return pulumi.get(self, "project_id")
 

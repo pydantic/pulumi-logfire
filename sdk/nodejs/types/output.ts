@@ -128,6 +128,91 @@ export interface GatewayEndpointProvider {
     weight?: number;
 }
 
+export interface GatewayOptimizationRuleTarget {
+    /**
+     * Agent name that the request must carry. Omit it to match every agent.
+     */
+    agentName?: string;
+    /**
+     * Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+     */
+    endpointSlug: string;
+    /**
+     * Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+     */
+    modelPattern?: string;
+    /**
+     * Regular expression that the system prompt must match. Omit it to match every system prompt.
+     */
+    systemPromptPattern?: string;
+}
+
+export interface GatewayPrebuiltGuardrailSampleMessage {
+    /**
+     * Message text. At most 4000 characters.
+     */
+    content: string;
+    /**
+     * Message role: `system`, `user`, `assistant`, or `tool`.
+     */
+    role: string;
+}
+
+export interface GatewayPrebuiltGuardrailTarget {
+    /**
+     * What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+     */
+    action: string;
+    /**
+     * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+     */
+    endpointSlug?: string;
+}
+
+export interface GatewayPresidioGuardrailOperator {
+    /**
+     * Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+     */
+    newValue?: string;
+    /**
+     * `redact` removes the entity. `replace` puts `newValue` in its place.
+     */
+    type: string;
+}
+
+export interface GatewayPresidioGuardrailTarget {
+    /**
+     * What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+     */
+    action: string;
+    /**
+     * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+     */
+    endpointSlug?: string;
+}
+
+export interface GatewayRegexGuardrailSampleMessage {
+    /**
+     * Message text. At most 20000 characters.
+     */
+    content: string;
+    /**
+     * Message role: `system`, `user`, `assistant`, or `tool`.
+     */
+    role: string;
+}
+
+export interface GatewayRegexGuardrailTarget {
+    /**
+     * What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+     */
+    action: string;
+    /**
+     * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+     */
+    endpointSlug?: string;
+}
+
 export interface GroupMappingsMapping {
     /**
      * The identity-provider group ID. Each group ID appears once.
