@@ -17,7 +17,6 @@ on:
 
 env:
   IS_PRERELEASE: ${{ inputs.isPrerelease }}
-  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
   PULUMI_API: https://api.pulumi-staging.io
   PULUMI_GO_DEP_ROOT: ${{ github.workspace }}/..
   PULUMI_BOT_TOKEN: ${{ secrets.PULUMI_BOT_TOKEN }}
@@ -111,6 +110,9 @@ jobs:
     name: publish_sdk
     needs: publish
     runs-on: ubuntu-latest
+    env:
+      # Layers .config/mise.publish.toml over .config/mise.toml to pin Pulumi CLI >= 3.274.1 for npm OIDC.
+      MISE_ENV: publish
     outputs:
       python_version: ${{ steps.python_version.outputs.version }}
     steps:
@@ -148,12 +150,13 @@ jobs:
       with:
         sdk: nodejs,python
         version: ${{ inputs.version }}
+        npmTrustedPublishing: true
       env:
         # Scoped npm packages default to private on first publish unless access is set.
         NPM_CONFIG_ACCESS: public
         PYPI_USERNAME: __token__
         PYPI_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        NODE_AUTH_TOKEN: ""
     - name: Download Go SDK
       uses: ./.github/actions/download-sdk
       with:

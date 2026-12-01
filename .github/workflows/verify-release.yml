@@ -37,7 +37,6 @@ on:
         required: false
 
 env:
-  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
   PULUMI_API: https://api.pulumi-staging.io
   PULUMI_GO_DEP_ROOT: ${{ github.workspace }}/..
   GOPRIVATE: github.com/pydantic/*

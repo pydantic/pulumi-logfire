@@ -51,8 +51,9 @@ run `go mod tidy` in both directories, then regenerate schema and SDKs.
 Tag `main` with `vX.Y.Z`, push the tag, and watch the `release` workflow. Verify
 the GitHub release, npm package, PyPI package, and `sdk/vX.Y.Z` Go tag.
 
-### Rotating the npm token
+### npm publishing
 
-`NPM_TOKEN` is a 90 day granular token. Run `scripts/create-npm-token.sh` after
-`npm login`. The script prompts for your password and OTP and updates the
-repository secret that `publish.yml` reads.
+`@pydantic/pulumi-logfire` is published from `.github/workflows/release.yml`
+using npm Trusted Publishing (GitHub Actions OIDC). No `NPM_TOKEN` repository
+secret is required; `publish.yml` passes `npmTrustedPublishing: true` with an
+empty `NODE_AUTH_TOKEN` and relies on `id-token: write` from `release.yml`.
