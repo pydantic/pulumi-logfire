@@ -59,11 +59,55 @@
                     }
                 }
             },
+            "logfire_gateway_guardrail_connection": {
+                "current": "logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection"
+            },
+            "logfire_gateway_optimization_rule": {
+                "current": "logfire:index/gatewayOptimizationRule:GatewayOptimizationRule",
+                "fields": {
+                    "targets": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "logfire_gateway_prebuilt_guardrail": {
+                "current": "logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail",
+                "fields": {
+                    "sample_messages": {
+                        "maxItemsOne": false
+                    },
+                    "targets": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "logfire_gateway_presidio_guardrail": {
+                "current": "logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail",
+                "fields": {
+                    "sample_texts": {
+                        "maxItemsOne": false
+                    },
+                    "targets": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "logfire_gateway_project_spending_limits": {
                 "current": "logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits"
             },
             "logfire_gateway_provider": {
                 "current": "logfire:index/gatewayProvider:GatewayProvider"
+            },
+            "logfire_gateway_regex_guardrail": {
+                "current": "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail",
+                "fields": {
+                    "sample_messages": {
+                        "maxItemsOne": false
+                    },
+                    "targets": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "logfire_gateway_spending_limits": {
                 "current": "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits"
