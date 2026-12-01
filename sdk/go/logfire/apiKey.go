@@ -12,7 +12,7 @@ import (
 	"github.com/pydantic/pulumi-logfire/sdk/go/logfire/internal"
 )
 
-// Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `apiKey` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates.
+// Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), sourcemap keys (`project:write_sourcemaps`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider `apiKey` scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates. When the provider sets `organization`, the exchanged token carries a fixed scope set (Logfire v2026-11-27.01 or newer).
 //
 // ## Import
 //
@@ -51,7 +51,7 @@ type ApiKey struct {
 	Gateway ApiKeyGatewayPtrOutput `pulumi:"gateway"`
 	// Display name for the key. Can be updated in place.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
 	// Name of the project the key is scoped to, if any.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
@@ -113,7 +113,7 @@ type apiKeyState struct {
 	Gateway *ApiKeyGateway `pulumi:"gateway"`
 	// Display name for the key. Can be updated in place.
 	Name *string `pulumi:"name"`
-	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 	ProjectId *string `pulumi:"projectId"`
 	// Name of the project the key is scoped to, if any.
 	ProjectName *string `pulumi:"projectName"`
@@ -139,7 +139,7 @@ type ApiKeyState struct {
 	Gateway ApiKeyGatewayPtrInput
 	// Display name for the key. Can be updated in place.
 	Name pulumi.StringPtrInput
-	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 	ProjectId pulumi.StringPtrInput
 	// Name of the project the key is scoped to, if any.
 	ProjectName pulumi.StringPtrInput
@@ -162,7 +162,7 @@ type apiKeyArgs struct {
 	Gateway *ApiKeyGateway `pulumi:"gateway"`
 	// Display name for the key. Can be updated in place.
 	Name *string `pulumi:"name"`
-	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 	ProjectId *string `pulumi:"projectId"`
 	// OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
 	Scopes []string `pulumi:"scopes"`
@@ -178,7 +178,7 @@ type ApiKeyArgs struct {
 	Gateway ApiKeyGatewayPtrInput
 	// Display name for the key. Can be updated in place.
 	Name pulumi.StringPtrInput
-	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+	// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 	ProjectId pulumi.StringPtrInput
 	// OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
 	Scopes pulumi.StringArrayInput
@@ -310,7 +310,7 @@ func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.
+// UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
 func (o ApiKeyOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringPtrOutput { return v.ProjectId }).(pulumi.StringPtrOutput)
 }

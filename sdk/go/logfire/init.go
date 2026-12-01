@@ -37,10 +37,20 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GatewayApiKey{}
 	case "logfire:index/gatewayEndpoint:GatewayEndpoint":
 		r = &GatewayEndpoint{}
+	case "logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection":
+		r = &GatewayGuardrailConnection{}
+	case "logfire:index/gatewayOptimizationRule:GatewayOptimizationRule":
+		r = &GatewayOptimizationRule{}
+	case "logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail":
+		r = &GatewayPrebuiltGuardrail{}
+	case "logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail":
+		r = &GatewayPresidioGuardrail{}
 	case "logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits":
 		r = &GatewayProjectSpendingLimits{}
 	case "logfire:index/gatewayProvider:GatewayProvider":
 		r = &GatewayProvider{}
+	case "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail":
+		r = &GatewayRegexGuardrail{}
 	case "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits":
 		r = &GatewaySpendingLimits{}
 	case "logfire:index/groupMappings:GroupMappings":
@@ -130,12 +140,37 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"logfire",
+		"index/gatewayGuardrailConnection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/gatewayOptimizationRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/gatewayPrebuiltGuardrail",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/gatewayPresidioGuardrail",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
 		"index/gatewayProjectSpendingLimits",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"logfire",
 		"index/gatewayProvider",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/gatewayRegexGuardrail",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

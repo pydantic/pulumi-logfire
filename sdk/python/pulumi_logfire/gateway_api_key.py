@@ -396,7 +396,7 @@ class GatewayApiKey(pulumi.CustomResource):
                  spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None,
                  __props__=None):
         """
-        Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with `GatewayProvider`, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected.
+        Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with `GatewayProvider`, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected. On self-hosted Logfire v2026-11-27.01 or newer, a provider with `organization` set exchanges its `instance:admin` key for those scopes automatically.
 
         ## Import
 
@@ -437,7 +437,7 @@ class GatewayApiKey(pulumi.CustomResource):
                  args: GatewayApiKeyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with `GatewayProvider`, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected.
+        Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with `GatewayProvider`, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected. On self-hosted Logfire v2026-11-27.01 or newer, a provider with `organization` set exchanges its `instance:admin` key for those scopes automatically.
 
         ## Import
 

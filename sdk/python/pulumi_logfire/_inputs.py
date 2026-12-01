@@ -25,6 +25,20 @@ __all__ = [
     'ChannelConfigArgsDict',
     'GatewayEndpointProviderArgs',
     'GatewayEndpointProviderArgsDict',
+    'GatewayOptimizationRuleTargetArgs',
+    'GatewayOptimizationRuleTargetArgsDict',
+    'GatewayPrebuiltGuardrailSampleMessageArgs',
+    'GatewayPrebuiltGuardrailSampleMessageArgsDict',
+    'GatewayPrebuiltGuardrailTargetArgs',
+    'GatewayPrebuiltGuardrailTargetArgsDict',
+    'GatewayPresidioGuardrailOperatorArgs',
+    'GatewayPresidioGuardrailOperatorArgsDict',
+    'GatewayPresidioGuardrailTargetArgs',
+    'GatewayPresidioGuardrailTargetArgsDict',
+    'GatewayRegexGuardrailSampleMessageArgs',
+    'GatewayRegexGuardrailSampleMessageArgsDict',
+    'GatewayRegexGuardrailTargetArgs',
+    'GatewayRegexGuardrailTargetArgsDict',
     'GroupMappingsMappingArgs',
     'GroupMappingsMappingArgsDict',
     'GroupMappingsMappingOrganizationRoleArgs',
@@ -642,6 +656,401 @@ class GatewayEndpointProviderArgs:
     @weight.setter
     def weight(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "weight", value)
+
+
+if not MYPY:
+    class GatewayOptimizationRuleTargetArgsDict(TypedDict):
+        endpoint_slug: pulumi.Input[_builtins.str]
+        """
+        Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+        """
+        agent_name: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Agent name that the request must carry. Omit it to match every agent.
+        """
+        model_pattern: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+        """
+        system_prompt_pattern: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Regular expression that the system prompt must match. Omit it to match every system prompt.
+        """
+elif False:
+    GatewayOptimizationRuleTargetArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayOptimizationRuleTargetArgs:
+    def __init__(__self__, *,
+                 endpoint_slug: pulumi.Input[_builtins.str],
+                 agent_name: Optional[pulumi.Input[_builtins.str]] = None,
+                 model_pattern: Optional[pulumi.Input[_builtins.str]] = None,
+                 system_prompt_pattern: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] endpoint_slug: Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+        :param pulumi.Input[_builtins.str] agent_name: Agent name that the request must carry. Omit it to match every agent.
+        :param pulumi.Input[_builtins.str] model_pattern: Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+        :param pulumi.Input[_builtins.str] system_prompt_pattern: Regular expression that the system prompt must match. Omit it to match every system prompt.
+        """
+        pulumi.set(__self__, "endpoint_slug", endpoint_slug)
+        if agent_name is not None:
+            pulumi.set(__self__, "agent_name", agent_name)
+        if model_pattern is not None:
+            pulumi.set(__self__, "model_pattern", model_pattern)
+        if system_prompt_pattern is not None:
+            pulumi.set(__self__, "system_prompt_pattern", system_prompt_pattern)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSlug")
+    def endpoint_slug(self) -> pulumi.Input[_builtins.str]:
+        """
+        Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+        """
+        return pulumi.get(self, "endpoint_slug")
+
+    @endpoint_slug.setter
+    def endpoint_slug(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "endpoint_slug", value)
+
+    @_builtins.property
+    @pulumi.getter(name="agentName")
+    def agent_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Agent name that the request must carry. Omit it to match every agent.
+        """
+        return pulumi.get(self, "agent_name")
+
+    @agent_name.setter
+    def agent_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "agent_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelPattern")
+    def model_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+        """
+        return pulumi.get(self, "model_pattern")
+
+    @model_pattern.setter
+    def model_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "model_pattern", value)
+
+    @_builtins.property
+    @pulumi.getter(name="systemPromptPattern")
+    def system_prompt_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Regular expression that the system prompt must match. Omit it to match every system prompt.
+        """
+        return pulumi.get(self, "system_prompt_pattern")
+
+    @system_prompt_pattern.setter
+    def system_prompt_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "system_prompt_pattern", value)
+
+
+if not MYPY:
+    class GatewayPrebuiltGuardrailSampleMessageArgsDict(TypedDict):
+        content: pulumi.Input[_builtins.str]
+        """
+        Message text. At most 4000 characters.
+        """
+        role: pulumi.Input[_builtins.str]
+        """
+        Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+elif False:
+    GatewayPrebuiltGuardrailSampleMessageArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayPrebuiltGuardrailSampleMessageArgs:
+    def __init__(__self__, *,
+                 content: pulumi.Input[_builtins.str],
+                 role: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] content: Message text. At most 4000 characters.
+        :param pulumi.Input[_builtins.str] role: Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+        pulumi.set(__self__, "content", content)
+        pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> pulumi.Input[_builtins.str]:
+        """
+        Message text. At most 4000 characters.
+        """
+        return pulumi.get(self, "content")
+
+    @content.setter
+    def content(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "content", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[_builtins.str]:
+        """
+        Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "role", value)
+
+
+if not MYPY:
+    class GatewayPrebuiltGuardrailTargetArgsDict(TypedDict):
+        action: pulumi.Input[_builtins.str]
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+elif False:
+    GatewayPrebuiltGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayPrebuiltGuardrailTargetArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        pulumi.set(__self__, "action", action)
+        if endpoint_slug is not None:
+            pulumi.set(__self__, "endpoint_slug", endpoint_slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSlug")
+    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        return pulumi.get(self, "endpoint_slug")
+
+    @endpoint_slug.setter
+    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "endpoint_slug", value)
+
+
+if not MYPY:
+    class GatewayPresidioGuardrailOperatorArgsDict(TypedDict):
+        type: pulumi.Input[_builtins.str]
+        """
+        `redact` removes the entity. `replace` puts `new_value` in its place.
+        """
+        new_value: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+        """
+elif False:
+    GatewayPresidioGuardrailOperatorArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayPresidioGuardrailOperatorArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 new_value: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: `redact` removes the entity. `replace` puts `new_value` in its place.
+        :param pulumi.Input[_builtins.str] new_value: Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+        """
+        pulumi.set(__self__, "type", type)
+        if new_value is not None:
+            pulumi.set(__self__, "new_value", new_value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        `redact` removes the entity. `replace` puts `new_value` in its place.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="newValue")
+    def new_value(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+        """
+        return pulumi.get(self, "new_value")
+
+    @new_value.setter
+    def new_value(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "new_value", value)
+
+
+if not MYPY:
+    class GatewayPresidioGuardrailTargetArgsDict(TypedDict):
+        action: pulumi.Input[_builtins.str]
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+elif False:
+    GatewayPresidioGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayPresidioGuardrailTargetArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        pulumi.set(__self__, "action", action)
+        if endpoint_slug is not None:
+            pulumi.set(__self__, "endpoint_slug", endpoint_slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSlug")
+    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        return pulumi.get(self, "endpoint_slug")
+
+    @endpoint_slug.setter
+    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "endpoint_slug", value)
+
+
+if not MYPY:
+    class GatewayRegexGuardrailSampleMessageArgsDict(TypedDict):
+        content: pulumi.Input[_builtins.str]
+        """
+        Message text. At most 20000 characters.
+        """
+        role: pulumi.Input[_builtins.str]
+        """
+        Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+elif False:
+    GatewayRegexGuardrailSampleMessageArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayRegexGuardrailSampleMessageArgs:
+    def __init__(__self__, *,
+                 content: pulumi.Input[_builtins.str],
+                 role: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] content: Message text. At most 20000 characters.
+        :param pulumi.Input[_builtins.str] role: Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+        pulumi.set(__self__, "content", content)
+        pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> pulumi.Input[_builtins.str]:
+        """
+        Message text. At most 20000 characters.
+        """
+        return pulumi.get(self, "content")
+
+    @content.setter
+    def content(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "content", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[_builtins.str]:
+        """
+        Message role: `system`, `user`, `assistant`, or `tool`.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "role", value)
+
+
+if not MYPY:
+    class GatewayRegexGuardrailTargetArgsDict(TypedDict):
+        action: pulumi.Input[_builtins.str]
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+elif False:
+    GatewayRegexGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayRegexGuardrailTargetArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        pulumi.set(__self__, "action", action)
+        if endpoint_slug is not None:
+            pulumi.set(__self__, "endpoint_slug", endpoint_slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSlug")
+    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+        """
+        return pulumi.get(self, "endpoint_slug")
+
+    @endpoint_slug.setter
+    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "endpoint_slug", value)
 
 
 if not MYPY:

@@ -45,6 +45,26 @@ export type GatewayEndpoint = import("./gatewayEndpoint").GatewayEndpoint;
 export const GatewayEndpoint: typeof import("./gatewayEndpoint").GatewayEndpoint = null as any;
 utilities.lazyLoad(exports, ["GatewayEndpoint"], () => require("./gatewayEndpoint"));
 
+export { GatewayGuardrailConnectionArgs, GatewayGuardrailConnectionState } from "./gatewayGuardrailConnection";
+export type GatewayGuardrailConnection = import("./gatewayGuardrailConnection").GatewayGuardrailConnection;
+export const GatewayGuardrailConnection: typeof import("./gatewayGuardrailConnection").GatewayGuardrailConnection = null as any;
+utilities.lazyLoad(exports, ["GatewayGuardrailConnection"], () => require("./gatewayGuardrailConnection"));
+
+export { GatewayOptimizationRuleArgs, GatewayOptimizationRuleState } from "./gatewayOptimizationRule";
+export type GatewayOptimizationRule = import("./gatewayOptimizationRule").GatewayOptimizationRule;
+export const GatewayOptimizationRule: typeof import("./gatewayOptimizationRule").GatewayOptimizationRule = null as any;
+utilities.lazyLoad(exports, ["GatewayOptimizationRule"], () => require("./gatewayOptimizationRule"));
+
+export { GatewayPrebuiltGuardrailArgs, GatewayPrebuiltGuardrailState } from "./gatewayPrebuiltGuardrail";
+export type GatewayPrebuiltGuardrail = import("./gatewayPrebuiltGuardrail").GatewayPrebuiltGuardrail;
+export const GatewayPrebuiltGuardrail: typeof import("./gatewayPrebuiltGuardrail").GatewayPrebuiltGuardrail = null as any;
+utilities.lazyLoad(exports, ["GatewayPrebuiltGuardrail"], () => require("./gatewayPrebuiltGuardrail"));
+
+export { GatewayPresidioGuardrailArgs, GatewayPresidioGuardrailState } from "./gatewayPresidioGuardrail";
+export type GatewayPresidioGuardrail = import("./gatewayPresidioGuardrail").GatewayPresidioGuardrail;
+export const GatewayPresidioGuardrail: typeof import("./gatewayPresidioGuardrail").GatewayPresidioGuardrail = null as any;
+utilities.lazyLoad(exports, ["GatewayPresidioGuardrail"], () => require("./gatewayPresidioGuardrail"));
+
 export { GatewayProjectSpendingLimitsArgs, GatewayProjectSpendingLimitsState } from "./gatewayProjectSpendingLimits";
 export type GatewayProjectSpendingLimits = import("./gatewayProjectSpendingLimits").GatewayProjectSpendingLimits;
 export const GatewayProjectSpendingLimits: typeof import("./gatewayProjectSpendingLimits").GatewayProjectSpendingLimits = null as any;
@@ -54,6 +74,11 @@ export { GatewayProviderArgs, GatewayProviderState } from "./gatewayProvider";
 export type GatewayProvider = import("./gatewayProvider").GatewayProvider;
 export const GatewayProvider: typeof import("./gatewayProvider").GatewayProvider = null as any;
 utilities.lazyLoad(exports, ["GatewayProvider"], () => require("./gatewayProvider"));
+
+export { GatewayRegexGuardrailArgs, GatewayRegexGuardrailState } from "./gatewayRegexGuardrail";
+export type GatewayRegexGuardrail = import("./gatewayRegexGuardrail").GatewayRegexGuardrail;
+export const GatewayRegexGuardrail: typeof import("./gatewayRegexGuardrail").GatewayRegexGuardrail = null as any;
+utilities.lazyLoad(exports, ["GatewayRegexGuardrail"], () => require("./gatewayRegexGuardrail"));
 
 export { GatewaySpendingLimitsArgs, GatewaySpendingLimitsState } from "./gatewaySpendingLimits";
 export type GatewaySpendingLimits = import("./gatewaySpendingLimits").GatewaySpendingLimits;
@@ -133,10 +158,20 @@ const _module = {
                 return new GatewayApiKey(name, <any>undefined, { urn })
             case "logfire:index/gatewayEndpoint:GatewayEndpoint":
                 return new GatewayEndpoint(name, <any>undefined, { urn })
+            case "logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection":
+                return new GatewayGuardrailConnection(name, <any>undefined, { urn })
+            case "logfire:index/gatewayOptimizationRule:GatewayOptimizationRule":
+                return new GatewayOptimizationRule(name, <any>undefined, { urn })
+            case "logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail":
+                return new GatewayPrebuiltGuardrail(name, <any>undefined, { urn })
+            case "logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail":
+                return new GatewayPresidioGuardrail(name, <any>undefined, { urn })
             case "logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits":
                 return new GatewayProjectSpendingLimits(name, <any>undefined, { urn })
             case "logfire:index/gatewayProvider:GatewayProvider":
                 return new GatewayProvider(name, <any>undefined, { urn })
+            case "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail":
+                return new GatewayRegexGuardrail(name, <any>undefined, { urn })
             case "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits":
                 return new GatewaySpendingLimits(name, <any>undefined, { urn })
             case "logfire:index/groupMappings:GroupMappings":
@@ -166,8 +201,13 @@ pulumi.runtime.registerResourceModule("logfire", "index/frontendApplication", _m
 pulumi.runtime.registerResourceModule("logfire", "index/frontendApplicationToken", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayApiKey", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayEndpoint", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewayGuardrailConnection", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewayOptimizationRule", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewayPrebuiltGuardrail", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewayPresidioGuardrail", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayProjectSpendingLimits", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayProvider", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewayRegexGuardrail", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewaySpendingLimits", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/groupMappings", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/organization", _module)

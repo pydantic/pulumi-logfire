@@ -14,8 +14,13 @@ from .frontend_application import *
 from .frontend_application_token import *
 from .gateway_api_key import *
 from .gateway_endpoint import *
+from .gateway_guardrail_connection import *
+from .gateway_optimization_rule import *
+from .gateway_prebuilt_guardrail import *
+from .gateway_presidio_guardrail import *
 from .gateway_project_spending_limits import *
 from .gateway_provider import *
+from .gateway_regex_guardrail import *
 from .gateway_spending_limits import *
 from .get_pagerduty_service import *
 from .group_mappings import *
@@ -105,6 +110,38 @@ _utilities.register(
  },
  {
   "pkg": "logfire",
+  "mod": "index/gatewayGuardrailConnection",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection": "GatewayGuardrailConnection"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/gatewayOptimizationRule",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewayOptimizationRule:GatewayOptimizationRule": "GatewayOptimizationRule"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/gatewayPrebuiltGuardrail",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail": "GatewayPrebuiltGuardrail"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/gatewayPresidioGuardrail",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail": "GatewayPresidioGuardrail"
+  }
+ },
+ {
+  "pkg": "logfire",
   "mod": "index/gatewayProjectSpendingLimits",
   "fqn": "pulumi_logfire",
   "classes": {
@@ -117,6 +154,14 @@ _utilities.register(
   "fqn": "pulumi_logfire",
   "classes": {
    "logfire:index/gatewayProvider:GatewayProvider": "GatewayProvider"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/gatewayRegexGuardrail",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail": "GatewayRegexGuardrail"
   }
  },
  {

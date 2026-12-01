@@ -223,6 +223,128 @@
                 "providerId"
             ]
         },
+        "logfire:index/GatewayOptimizationRuleTarget:GatewayOptimizationRuleTarget": {
+            "properties": {
+                "agentName": {
+                    "type": "string",
+                    "description": "Agent name that the request must carry. Omit it to match every agent.\n"
+                },
+                "endpointSlug": {
+                    "type": "string",
+                    "description": "Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.\n"
+                },
+                "modelPattern": {
+                    "type": "string",
+                    "description": "Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.\n"
+                },
+                "systemPromptPattern": {
+                    "type": "string",
+                    "description": "Regular expression that the system prompt must match. Omit it to match every system prompt.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "endpointSlug"
+            ]
+        },
+        "logfire:index/GatewayPrebuiltGuardrailSampleMessage:GatewayPrebuiltGuardrailSampleMessage": {
+            "properties": {
+                "content": {
+                    "type": "string",
+                    "description": "Message text. At most 4000 characters.\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Message role: \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`assistant`\" pulumi-lang-dotnet=\"`Assistant`\" pulumi-lang-go=\"`assistant`\" pulumi-lang-python=\"`assistant`\" pulumi-lang-yaml=\"`assistant`\" pulumi-lang-java=\"`assistant`\"\u003e`assistant`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`tool`\" pulumi-lang-dotnet=\"`Tool`\" pulumi-lang-go=\"`tool`\" pulumi-lang-python=\"`tool`\" pulumi-lang-yaml=\"`tool`\" pulumi-lang-java=\"`tool`\"\u003e`tool`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "content",
+                "role"
+            ]
+        },
+        "logfire:index/GatewayPrebuiltGuardrailTarget:GatewayPrebuiltGuardrailTarget": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "What the Gateway does on a match: \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`flag`\" pulumi-lang-dotnet=\"`Flag`\" pulumi-lang-go=\"`flag`\" pulumi-lang-python=\"`flag`\" pulumi-lang-yaml=\"`flag`\" pulumi-lang-java=\"`flag`\"\u003e`flag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e. Every action other than \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e needs a plan with guardrail enforcement.\n"
+                },
+                "endpointSlug": {
+                    "type": "string",
+                    "description": "Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "action"
+            ]
+        },
+        "logfire:index/GatewayPresidioGuardrailOperator:GatewayPresidioGuardrailOperator": {
+            "properties": {
+                "newValue": {
+                    "type": "string",
+                    "description": "Replacement text. Required when \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`replace`\" pulumi-lang-dotnet=\"`Replace`\" pulumi-lang-go=\"`replace`\" pulumi-lang-python=\"`replace`\" pulumi-lang-yaml=\"`replace`\" pulumi-lang-java=\"`replace`\"\u003e`replace`\u003c/span\u003e, and not allowed otherwise.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e removes the entity. \u003cspan pulumi-lang-nodejs=\"`replace`\" pulumi-lang-dotnet=\"`Replace`\" pulumi-lang-go=\"`replace`\" pulumi-lang-python=\"`replace`\" pulumi-lang-yaml=\"`replace`\" pulumi-lang-java=\"`replace`\"\u003e`replace`\u003c/span\u003e puts \u003cspan pulumi-lang-nodejs=\"`newValue`\" pulumi-lang-dotnet=\"`NewValue`\" pulumi-lang-go=\"`newValue`\" pulumi-lang-python=\"`new_value`\" pulumi-lang-yaml=\"`newValue`\" pulumi-lang-java=\"`newValue`\"\u003e`new_value`\u003c/span\u003e in its place.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "type"
+            ]
+        },
+        "logfire:index/GatewayPresidioGuardrailTarget:GatewayPresidioGuardrailTarget": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "What the Gateway does on a match: \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`flag`\" pulumi-lang-dotnet=\"`Flag`\" pulumi-lang-go=\"`flag`\" pulumi-lang-python=\"`flag`\" pulumi-lang-yaml=\"`flag`\" pulumi-lang-java=\"`flag`\"\u003e`flag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e. Every action other than \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e needs a plan with guardrail enforcement.\n"
+                },
+                "endpointSlug": {
+                    "type": "string",
+                    "description": "Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "action"
+            ]
+        },
+        "logfire:index/GatewayRegexGuardrailSampleMessage:GatewayRegexGuardrailSampleMessage": {
+            "properties": {
+                "content": {
+                    "type": "string",
+                    "description": "Message text. At most 20000 characters.\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Message role: \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`assistant`\" pulumi-lang-dotnet=\"`Assistant`\" pulumi-lang-go=\"`assistant`\" pulumi-lang-python=\"`assistant`\" pulumi-lang-yaml=\"`assistant`\" pulumi-lang-java=\"`assistant`\"\u003e`assistant`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`tool`\" pulumi-lang-dotnet=\"`Tool`\" pulumi-lang-go=\"`tool`\" pulumi-lang-python=\"`tool`\" pulumi-lang-yaml=\"`tool`\" pulumi-lang-java=\"`tool`\"\u003e`tool`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "content",
+                "role"
+            ]
+        },
+        "logfire:index/GatewayRegexGuardrailTarget:GatewayRegexGuardrailTarget": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "What the Gateway does on a match: \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`flag`\" pulumi-lang-dotnet=\"`Flag`\" pulumi-lang-go=\"`flag`\" pulumi-lang-python=\"`flag`\" pulumi-lang-yaml=\"`flag`\" pulumi-lang-java=\"`flag`\"\u003e`flag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e. Every action other than \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e needs a plan with guardrail enforcement.\n"
+                },
+                "endpointSlug": {
+                    "type": "string",
+                    "description": "Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "action"
+            ]
+        },
         "logfire:index/GroupMappingsMapping:GroupMappingsMapping": {
             "properties": {
                 "groupId": {
@@ -739,7 +861,7 @@
             }
         },
         "logfire:index/apiKey:ApiKey": {
-            "description": "Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`api_key`\u003c/span\u003e scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport an existing API key by its UUID. Key names are not unique across the\n\norganization, so the import is UUID-only. The UUID comes from the API key\n\nlist endpoint (the API never returns the plaintext token again, so an import\n\nrecovers the key without its token):\n\n  curl -s -H \"Authorization: Bearer $LOGFIRE_API_KEY\" \\\n\n    \"$LOGFIRE_BASE_URL/api/v1/api-keys/\" | jq '.[] | {id, name}'\n\n```sh\n$ pulumi import logfire:index/apiKey:ApiKey example' \"9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff\"\n```\n\n",
+            "description": "Manages a Logfire API key. Write tokens (`project:write_otlp`), read tokens (`project:read_otlp`), gateway keys (`project:gateway_proxy`), sourcemap keys (`project:write_sourcemaps`), and management keys are all API keys with different scopes. The new key can never exceed the provider credential's own grant: its scopes must be a subset of the provider \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`api_key`\u003c/span\u003e scopes, so the provider key needs `organization:create_api_key` plus every scope it delegates. When the provider sets \u003cspan pulumi-lang-nodejs=\"`organization`\" pulumi-lang-dotnet=\"`Organization`\" pulumi-lang-go=\"`organization`\" pulumi-lang-python=\"`organization`\" pulumi-lang-yaml=\"`organization`\" pulumi-lang-java=\"`organization`\"\u003e`organization`\u003c/span\u003e, the exchanged token carries a fixed scope set (Logfire v2026-11-27.01 or newer).\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport an existing API key by its UUID. Key names are not unique across the\n\norganization, so the import is UUID-only. The UUID comes from the API key\n\nlist endpoint (the API never returns the plaintext token again, so an import\n\nrecovers the key without its token):\n\n  curl -s -H \"Authorization: Bearer $LOGFIRE_API_KEY\" \\\n\n    \"$LOGFIRE_BASE_URL/api/v1/api-keys/\" | jq '.[] | {id, name}'\n\n```sh\n$ pulumi import logfire:index/apiKey:ApiKey example' \"9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff\"\n```\n\n",
             "properties": {
                 "active": {
                     "type": "boolean"
@@ -774,7 +896,7 @@
                 },
                 "projectId": {
                     "type": "string",
-                    "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.\n"
+                    "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.\n"
                 },
                 "projectName": {
                     "type": "string",
@@ -822,7 +944,7 @@
                 },
                 "projectId": {
                     "type": "string",
-                    "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.\n"
+                    "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.\n"
                 },
                 "scopes": {
                     "type": "array",
@@ -871,7 +993,7 @@
                     },
                     "projectId": {
                         "type": "string",
-                        "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, and `project:gateway_proxy` require a project.\n"
+                        "description": "UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.\n"
                     },
                     "projectName": {
                         "type": "string",
@@ -1248,7 +1370,7 @@
             }
         },
         "logfire:index/gatewayApiKey:GatewayApiKey": {
-            "description": "Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with \u003cspan pulumi-lang-nodejs=\"`logfire.GatewayProvider`\" pulumi-lang-dotnet=\"`logfire.GatewayProvider`\" pulumi-lang-go=\"`GatewayProvider`\" pulumi-lang-python=\"`GatewayProvider`\" pulumi-lang-yaml=\"`logfire.GatewayProvider`\" pulumi-lang-java=\"`logfire.GatewayProvider`\"\u003e`logfire.GatewayProvider`\u003c/span\u003e, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport an existing gateway API key by its UUID. Key names are not unique\n\nacross the organization, so the import is UUID-only. The UUID comes from the\n\nAPI key list endpoint (the API never returns the plaintext token again, so an\n\nimport recovers the key without its token):\n\n  curl -s -H \"Authorization: Bearer $LOGFIRE_API_KEY\" \\\n\n    \"$LOGFIRE_BASE_URL/api/v1/api-keys/\" | jq '.[] | {id, name}'\n\n```sh\n$ pulumi import logfire:index/gatewayApiKey:GatewayApiKey example' \"9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff\"\n```\n\n",
+            "description": "Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with \u003cspan pulumi-lang-nodejs=\"`logfire.GatewayProvider`\" pulumi-lang-dotnet=\"`logfire.GatewayProvider`\" pulumi-lang-go=\"`GatewayProvider`\" pulumi-lang-python=\"`GatewayProvider`\" pulumi-lang-yaml=\"`logfire.GatewayProvider`\" pulumi-lang-java=\"`logfire.GatewayProvider`\"\u003e`logfire.GatewayProvider`\u003c/span\u003e, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected. On self-hosted Logfire v2026-11-27.01 or newer, a provider with \u003cspan pulumi-lang-nodejs=\"`organization`\" pulumi-lang-dotnet=\"`Organization`\" pulumi-lang-go=\"`organization`\" pulumi-lang-python=\"`organization`\" pulumi-lang-yaml=\"`organization`\" pulumi-lang-java=\"`organization`\"\u003e`organization`\u003c/span\u003e set exchanges its `instance:admin` key for those scopes automatically.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport an existing gateway API key by its UUID. Key names are not unique\n\nacross the organization, so the import is UUID-only. The UUID comes from the\n\nAPI key list endpoint (the API never returns the plaintext token again, so an\n\nimport recovers the key without its token):\n\n  curl -s -H \"Authorization: Bearer $LOGFIRE_API_KEY\" \\\n\n    \"$LOGFIRE_BASE_URL/api/v1/api-keys/\" | jq '.[] | {id, name}'\n\n```sh\n$ pulumi import logfire:index/gatewayApiKey:GatewayApiKey example' \"9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff\"\n```\n\n",
             "properties": {
                 "active": {
                     "type": "boolean"
@@ -1486,6 +1608,602 @@
                 "type": "object"
             }
         },
+        "logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection": {
+            "description": "\n\n## Import\n\nImport a connection by name or UUID using the same organization's management token:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_guardrail_connection.presidio\n\n  id = \"presidio\"\n\n}\n\nOr use the command line:\n\nImport an existing guardrail connection by its organization-unique name, or by its UUID.\n\nBy name:\n\n```sh\n$ pulumi import logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection presidio' \"presidio\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection presidio' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed44\"\n```\n\nImport reads public configuration only. Set `bearer_token` in your\n\nconfiguration; the next apply writes that token to the imported connection.\n\nImport does not recover the existing token.\n\n",
+            "properties": {
+                "authType": {
+                    "type": "string",
+                    "description": "Authentication that Logfire sends to Presidio: \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`bearer`\" pulumi-lang-dotnet=\"`Bearer`\" pulumi-lang-go=\"`bearer`\" pulumi-lang-python=\"`bearer`\" pulumi-lang-yaml=\"`bearer`\" pulumi-lang-java=\"`bearer`\"\u003e`bearer`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                },
+                "baseUrl": {
+                    "type": "string",
+                    "description": "Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends \u003cspan pulumi-lang-nodejs=\"`bearerToken`\" pulumi-lang-dotnet=\"`BearerToken`\" pulumi-lang-go=\"`bearerToken`\" pulumi-lang-python=\"`bearer_token`\" pulumi-lang-yaml=\"`bearerToken`\" pulumi-lang-java=\"`bearerToken`\"\u003e`bearer_token`\u003c/span\u003e, because Logfire never sends a stored token to a new address.\n"
+                },
+                "bearerToken": {
+                    "type": "string",
+                    "secret": true
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the connection was created.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Gateway uses the connection. Defaults to true.\n"
+                },
+                "guardrailCount": {
+                    "type": "integer",
+                    "description": "Number of Presidio guardrails that use the connection.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique connection name. At most 255 characters.\n"
+                },
+                "timeoutMs": {
+                    "type": "integer",
+                    "description": "Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.\n"
+                }
+            },
+            "required": [
+                "authType",
+                "baseUrl",
+                "createdAt",
+                "enabled",
+                "guardrailCount",
+                "name",
+                "timeoutMs"
+            ],
+            "inputProperties": {
+                "authType": {
+                    "type": "string",
+                    "description": "Authentication that Logfire sends to Presidio: \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`bearer`\" pulumi-lang-dotnet=\"`Bearer`\" pulumi-lang-go=\"`bearer`\" pulumi-lang-python=\"`bearer`\" pulumi-lang-yaml=\"`bearer`\" pulumi-lang-java=\"`bearer`\"\u003e`bearer`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                },
+                "baseUrl": {
+                    "type": "string",
+                    "description": "Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends \u003cspan pulumi-lang-nodejs=\"`bearerToken`\" pulumi-lang-dotnet=\"`BearerToken`\" pulumi-lang-go=\"`bearerToken`\" pulumi-lang-python=\"`bearer_token`\" pulumi-lang-yaml=\"`bearerToken`\" pulumi-lang-java=\"`bearerToken`\"\u003e`bearer_token`\u003c/span\u003e, because Logfire never sends a stored token to a new address.\n"
+                },
+                "bearerToken": {
+                    "type": "string",
+                    "secret": true
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Gateway uses the connection. Defaults to true.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique connection name. At most 255 characters.\n"
+                },
+                "timeoutMs": {
+                    "type": "integer",
+                    "description": "Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.\n"
+                }
+            },
+            "requiredInputs": [
+                "baseUrl"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GatewayGuardrailConnection resources.\n",
+                "properties": {
+                    "authType": {
+                        "type": "string",
+                        "description": "Authentication that Logfire sends to Presidio: \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`bearer`\" pulumi-lang-dotnet=\"`Bearer`\" pulumi-lang-go=\"`bearer`\" pulumi-lang-python=\"`bearer`\" pulumi-lang-yaml=\"`bearer`\" pulumi-lang-java=\"`bearer`\"\u003e`bearer`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                    },
+                    "baseUrl": {
+                        "type": "string",
+                        "description": "Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends \u003cspan pulumi-lang-nodejs=\"`bearerToken`\" pulumi-lang-dotnet=\"`BearerToken`\" pulumi-lang-go=\"`bearerToken`\" pulumi-lang-python=\"`bearer_token`\" pulumi-lang-yaml=\"`bearerToken`\" pulumi-lang-java=\"`bearerToken`\"\u003e`bearer_token`\u003c/span\u003e, because Logfire never sends a stored token to a new address.\n"
+                    },
+                    "bearerToken": {
+                        "type": "string",
+                        "secret": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Timestamp when the connection was created.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the Gateway uses the connection. Defaults to true.\n"
+                    },
+                    "guardrailCount": {
+                        "type": "integer",
+                        "description": "Number of Presidio guardrails that use the connection.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Organization-unique connection name. At most 255 characters.\n"
+                    },
+                    "timeoutMs": {
+                        "type": "integer",
+                        "description": "Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "logfire:index/gatewayOptimizationRule:GatewayOptimizationRule": {
+            "description": "\n\n## Import\n\nImport a rule by name or UUID using the same organization's management token:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_optimization_rule.concise_support\n\n  id = \"Concise support answers\"\n\n}\n\nOr use the command line:\n\nImport an existing Gateway optimization rule by its organization-unique name, or by its UUID.\n\nBy name:\n\n```sh\n$ pulumi import logfire:index/gatewayOptimizationRule:GatewayOptimizationRule concise_support' \"Concise support answers\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayOptimizationRule:GatewayOptimizationRule concise_support' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ee00\"\n```\n\n",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e appends the instruction to the request. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e records that the rule matched and leaves the request unchanged. Defaults to \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e.\n"
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Catalog category of the rule. One of \u003cspan pulumi-lang-nodejs=\"`promptHygiene`\" pulumi-lang-dotnet=\"`PromptHygiene`\" pulumi-lang-go=\"`promptHygiene`\" pulumi-lang-python=\"`prompt_hygiene`\" pulumi-lang-yaml=\"`promptHygiene`\" pulumi-lang-java=\"`promptHygiene`\"\u003e`prompt_hygiene`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`toolUse`\" pulumi-lang-dotnet=\"`ToolUse`\" pulumi-lang-go=\"`toolUse`\" pulumi-lang-python=\"`tool_use`\" pulumi-lang-yaml=\"`toolUse`\" pulumi-lang-java=\"`toolUse`\"\u003e`tool_use`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`verbosity`\" pulumi-lang-dotnet=\"`Verbosity`\" pulumi-lang-go=\"`verbosity`\" pulumi-lang-python=\"`verbosity`\" pulumi-lang-yaml=\"`verbosity`\" pulumi-lang-java=\"`verbosity`\"\u003e`verbosity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`quality`\" pulumi-lang-dotnet=\"`Quality`\" pulumi-lang-go=\"`quality`\" pulumi-lang-python=\"`quality`\" pulumi-lang-yaml=\"`quality`\" pulumi-lang-java=\"`quality`\"\u003e`quality`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`style`\" pulumi-lang-dotnet=\"`Style`\" pulumi-lang-go=\"`style`\" pulumi-lang-python=\"`style`\" pulumi-lang-yaml=\"`style`\" pulumi-lang-java=\"`style`\"\u003e`style`\u003c/span\u003e.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the rule was created.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Rule description.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Gateway applies the rule. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "failureMode": {
+                    "type": "string",
+                    "description": "What the Gateway does when it cannot evaluate the rule. \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e skips the rule and serves the request. \u003cspan pulumi-lang-nodejs=\"`failClosed`\" pulumi-lang-dotnet=\"`FailClosed`\" pulumi-lang-go=\"`failClosed`\" pulumi-lang-python=\"`fail_closed`\" pulumi-lang-yaml=\"`failClosed`\" pulumi-lang-java=\"`failClosed`\"\u003e`fail_closed`\u003c/span\u003e refuses the request. Defaults to \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e.\n"
+                },
+                "instruction": {
+                    "type": "string",
+                    "description": "Text that a \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e rule appends to the message that \u003cspan pulumi-lang-nodejs=\"`messageRole`\" pulumi-lang-dotnet=\"`MessageRole`\" pulumi-lang-go=\"`messageRole`\" pulumi-lang-python=\"`message_role`\" pulumi-lang-yaml=\"`messageRole`\" pulumi-lang-java=\"`messageRole`\"\u003e`message_role`\u003c/span\u003e selects.\n"
+                },
+                "messageRole": {
+                    "type": "string",
+                    "description": "Message that the instruction is appended to. \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e appends to the system prompt and creates one if the request has none. \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique rule name, at most 2,048 bytes in UTF-8.\n"
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.\n"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayOptimizationRuleTarget:GatewayOptimizationRuleTarget"
+                    },
+                    "description": "Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.\n"
+                },
+                "templateSlug": {
+                    "type": "string",
+                    "description": "Catalog template of a \u003cspan pulumi-lang-nodejs=\"`builtin`\" pulumi-lang-dotnet=\"`Builtin`\" pulumi-lang-go=\"`builtin`\" pulumi-lang-python=\"`builtin`\" pulumi-lang-yaml=\"`builtin`\" pulumi-lang-java=\"`builtin`\"\u003e`builtin`\u003c/span\u003e rule. Null for a \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e rule.\n"
+                },
+                "triggerPattern": {
+                    "type": "string",
+                    "description": "Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.\n"
+                }
+            },
+            "required": [
+                "action",
+                "category",
+                "createdAt",
+                "enabled",
+                "failureMode",
+                "instruction",
+                "messageRole",
+                "name",
+                "priority",
+                "source",
+                "targets",
+                "templateSlug"
+            ],
+            "inputProperties": {
+                "action": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e appends the instruction to the request. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e records that the rule matched and leaves the request unchanged. Defaults to \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e.\n"
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Catalog category of the rule. One of \u003cspan pulumi-lang-nodejs=\"`promptHygiene`\" pulumi-lang-dotnet=\"`PromptHygiene`\" pulumi-lang-go=\"`promptHygiene`\" pulumi-lang-python=\"`prompt_hygiene`\" pulumi-lang-yaml=\"`promptHygiene`\" pulumi-lang-java=\"`promptHygiene`\"\u003e`prompt_hygiene`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`toolUse`\" pulumi-lang-dotnet=\"`ToolUse`\" pulumi-lang-go=\"`toolUse`\" pulumi-lang-python=\"`tool_use`\" pulumi-lang-yaml=\"`toolUse`\" pulumi-lang-java=\"`toolUse`\"\u003e`tool_use`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`verbosity`\" pulumi-lang-dotnet=\"`Verbosity`\" pulumi-lang-go=\"`verbosity`\" pulumi-lang-python=\"`verbosity`\" pulumi-lang-yaml=\"`verbosity`\" pulumi-lang-java=\"`verbosity`\"\u003e`verbosity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`quality`\" pulumi-lang-dotnet=\"`Quality`\" pulumi-lang-go=\"`quality`\" pulumi-lang-python=\"`quality`\" pulumi-lang-yaml=\"`quality`\" pulumi-lang-java=\"`quality`\"\u003e`quality`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`style`\" pulumi-lang-dotnet=\"`Style`\" pulumi-lang-go=\"`style`\" pulumi-lang-python=\"`style`\" pulumi-lang-yaml=\"`style`\" pulumi-lang-java=\"`style`\"\u003e`style`\u003c/span\u003e.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Rule description.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Gateway applies the rule. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "failureMode": {
+                    "type": "string",
+                    "description": "What the Gateway does when it cannot evaluate the rule. \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e skips the rule and serves the request. \u003cspan pulumi-lang-nodejs=\"`failClosed`\" pulumi-lang-dotnet=\"`FailClosed`\" pulumi-lang-go=\"`failClosed`\" pulumi-lang-python=\"`fail_closed`\" pulumi-lang-yaml=\"`failClosed`\" pulumi-lang-java=\"`failClosed`\"\u003e`fail_closed`\u003c/span\u003e refuses the request. Defaults to \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e.\n"
+                },
+                "instruction": {
+                    "type": "string",
+                    "description": "Text that a \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e rule appends to the message that \u003cspan pulumi-lang-nodejs=\"`messageRole`\" pulumi-lang-dotnet=\"`MessageRole`\" pulumi-lang-go=\"`messageRole`\" pulumi-lang-python=\"`message_role`\" pulumi-lang-yaml=\"`messageRole`\" pulumi-lang-java=\"`messageRole`\"\u003e`message_role`\u003c/span\u003e selects.\n"
+                },
+                "messageRole": {
+                    "type": "string",
+                    "description": "Message that the instruction is appended to. \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e appends to the system prompt and creates one if the request has none. \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique rule name, at most 2,048 bytes in UTF-8.\n"
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.\n"
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayOptimizationRuleTarget:GatewayOptimizationRuleTarget"
+                    },
+                    "description": "Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.\n"
+                },
+                "triggerPattern": {
+                    "type": "string",
+                    "description": "Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.\n"
+                }
+            },
+            "requiredInputs": [
+                "category",
+                "instruction"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GatewayOptimizationRule resources.\n",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e appends the instruction to the request. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e records that the rule matched and leaves the request unchanged. Defaults to \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e.\n"
+                    },
+                    "category": {
+                        "type": "string",
+                        "description": "Catalog category of the rule. One of \u003cspan pulumi-lang-nodejs=\"`promptHygiene`\" pulumi-lang-dotnet=\"`PromptHygiene`\" pulumi-lang-go=\"`promptHygiene`\" pulumi-lang-python=\"`prompt_hygiene`\" pulumi-lang-yaml=\"`promptHygiene`\" pulumi-lang-java=\"`promptHygiene`\"\u003e`prompt_hygiene`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`toolUse`\" pulumi-lang-dotnet=\"`ToolUse`\" pulumi-lang-go=\"`toolUse`\" pulumi-lang-python=\"`tool_use`\" pulumi-lang-yaml=\"`toolUse`\" pulumi-lang-java=\"`toolUse`\"\u003e`tool_use`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`verbosity`\" pulumi-lang-dotnet=\"`Verbosity`\" pulumi-lang-go=\"`verbosity`\" pulumi-lang-python=\"`verbosity`\" pulumi-lang-yaml=\"`verbosity`\" pulumi-lang-java=\"`verbosity`\"\u003e`verbosity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`quality`\" pulumi-lang-dotnet=\"`Quality`\" pulumi-lang-go=\"`quality`\" pulumi-lang-python=\"`quality`\" pulumi-lang-yaml=\"`quality`\" pulumi-lang-java=\"`quality`\"\u003e`quality`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`style`\" pulumi-lang-dotnet=\"`Style`\" pulumi-lang-go=\"`style`\" pulumi-lang-python=\"`style`\" pulumi-lang-yaml=\"`style`\" pulumi-lang-java=\"`style`\"\u003e`style`\u003c/span\u003e.\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Timestamp when the rule was created.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Rule description.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the Gateway applies the rule. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                    },
+                    "failureMode": {
+                        "type": "string",
+                        "description": "What the Gateway does when it cannot evaluate the rule. \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e skips the rule and serves the request. \u003cspan pulumi-lang-nodejs=\"`failClosed`\" pulumi-lang-dotnet=\"`FailClosed`\" pulumi-lang-go=\"`failClosed`\" pulumi-lang-python=\"`fail_closed`\" pulumi-lang-yaml=\"`failClosed`\" pulumi-lang-java=\"`failClosed`\"\u003e`fail_closed`\u003c/span\u003e refuses the request. Defaults to \u003cspan pulumi-lang-nodejs=\"`failOpen`\" pulumi-lang-dotnet=\"`FailOpen`\" pulumi-lang-go=\"`failOpen`\" pulumi-lang-python=\"`fail_open`\" pulumi-lang-yaml=\"`failOpen`\" pulumi-lang-java=\"`failOpen`\"\u003e`fail_open`\u003c/span\u003e.\n"
+                    },
+                    "instruction": {
+                        "type": "string",
+                        "description": "Text that a \u003cspan pulumi-lang-nodejs=\"`transform`\" pulumi-lang-dotnet=\"`Transform`\" pulumi-lang-go=\"`transform`\" pulumi-lang-python=\"`transform`\" pulumi-lang-yaml=\"`transform`\" pulumi-lang-java=\"`transform`\"\u003e`transform`\u003c/span\u003e rule appends to the message that \u003cspan pulumi-lang-nodejs=\"`messageRole`\" pulumi-lang-dotnet=\"`MessageRole`\" pulumi-lang-go=\"`messageRole`\" pulumi-lang-python=\"`message_role`\" pulumi-lang-yaml=\"`messageRole`\" pulumi-lang-java=\"`messageRole`\"\u003e`message_role`\u003c/span\u003e selects.\n"
+                    },
+                    "messageRole": {
+                        "type": "string",
+                        "description": "Message that the instruction is appended to. \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e appends to the system prompt and creates one if the request has none. \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to \u003cspan pulumi-lang-nodejs=\"`system`\" pulumi-lang-dotnet=\"`System`\" pulumi-lang-go=\"`system`\" pulumi-lang-python=\"`system`\" pulumi-lang-yaml=\"`system`\" pulumi-lang-java=\"`system`\"\u003e`system`\u003c/span\u003e.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Organization-unique rule name, at most 2,048 bytes in UTF-8.\n"
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "description": "When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.\n"
+                    },
+                    "source": {
+                        "type": "string"
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayOptimizationRuleTarget:GatewayOptimizationRuleTarget"
+                        },
+                        "description": "Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.\n"
+                    },
+                    "templateSlug": {
+                        "type": "string",
+                        "description": "Catalog template of a \u003cspan pulumi-lang-nodejs=\"`builtin`\" pulumi-lang-dotnet=\"`Builtin`\" pulumi-lang-go=\"`builtin`\" pulumi-lang-python=\"`builtin`\" pulumi-lang-yaml=\"`builtin`\" pulumi-lang-java=\"`builtin`\"\u003e`builtin`\u003c/span\u003e rule. Null for a \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\"\u003e`user`\u003c/span\u003e rule.\n"
+                    },
+                    "triggerPattern": {
+                        "type": "string",
+                        "description": "Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail": {
+            "description": "\n\n## Import\n\nImport a configured template by its slug:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_prebuilt_guardrail.email_addresses\n\n  id = \"pii-email\"\n\n}\n\nOr use the command line:\n\nImport a configured prebuilt guardrail by its template slug.\n\n```sh\n$ pulumi import logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail email_addresses' \"pii-email\"\n```\n\n",
+            "properties": {
+                "category": {
+                    "type": "string",
+                    "description": "Template category.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Template description.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Template name.\n"
+                },
+                "sampleMessages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailSampleMessage:GatewayPrebuiltGuardrailSampleMessage"
+                    }
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailTarget:GatewayPrebuiltGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                },
+                "templateSlug": {
+                    "type": "string",
+                    "description": "Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.\n"
+                }
+            },
+            "required": [
+                "category",
+                "description",
+                "name",
+                "sampleMessages",
+                "targets",
+                "templateSlug"
+            ],
+            "inputProperties": {
+                "sampleMessages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailSampleMessage:GatewayPrebuiltGuardrailSampleMessage"
+                    }
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailTarget:GatewayPrebuiltGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                },
+                "templateSlug": {
+                    "type": "string",
+                    "description": "Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.\n"
+                }
+            },
+            "requiredInputs": [
+                "targets",
+                "templateSlug"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GatewayPrebuiltGuardrail resources.\n",
+                "properties": {
+                    "category": {
+                        "type": "string",
+                        "description": "Template category.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Template description.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Template name.\n"
+                    },
+                    "sampleMessages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailSampleMessage:GatewayPrebuiltGuardrailSampleMessage"
+                        }
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayPrebuiltGuardrailTarget:GatewayPrebuiltGuardrailTarget"
+                        },
+                        "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                    },
+                    "templateSlug": {
+                        "type": "string",
+                        "description": "Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail": {
+            "description": "\n\n## Import\n\nImport a Presidio guardrail by name or UUID:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_presidio_guardrail.email_addresses\n\n  id = \"email-addresses\"\n\n}\n\nOr use the command line:\n\nImport an existing Presidio guardrail by its organization-unique name, or by its UUID.\n\nBy name:\n\n```sh\n$ pulumi import logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail email_addresses' \"email-addresses\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail email_addresses' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed66\"\n```\n\n",
+            "properties": {
+                "connectionId": {
+                    "type": "string",
+                    "description": "UUID of a \u003cspan pulumi-lang-nodejs=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-dotnet=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-go=\"`GatewayGuardrailConnection`\" pulumi-lang-python=\"`GatewayGuardrailConnection`\" pulumi-lang-yaml=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-java=\"`logfire.GatewayGuardrailConnection`\"\u003e`logfire.GatewayGuardrailConnection`\u003c/span\u003e in the same organization.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the guardrail was created.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Guardrail description.\n"
+                },
+                "entityType": {
+                    "type": "string",
+                    "description": "Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.\n"
+                },
+                "inactiveReason": {
+                    "type": "string",
+                    "description": "Why the guardrail is not active, or null when it is active.\n"
+                },
+                "language": {
+                    "type": "string",
+                    "description": "Language code that Presidio analyzes the text in, for example \u003cspan pulumi-lang-nodejs=\"`en`\" pulumi-lang-dotnet=\"`En`\" pulumi-lang-go=\"`en`\" pulumi-lang-python=\"`en`\" pulumi-lang-yaml=\"`en`\" pulumi-lang-java=\"`en`\"\u003e`en`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                },
+                "onError": {
+                    "type": "string",
+                    "description": "What the Gateway does when Presidio fails or times out: \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e passes the request through, and \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e refuses it.\n"
+                },
+                "operator": {
+                    "$ref": "#/types/logfire:index/GatewayPresidioGuardrailOperator:GatewayPresidioGuardrailOperator",
+                    "description": "How Presidio anonymizes a detected entity when the action is \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e. If you omit it, Presidio replaces the entity with its type name.\n"
+                },
+                "sampleTexts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "scoreThreshold": {
+                    "type": "number",
+                    "description": "Minimum Presidio confidence score, from 0 to 1, for a detection to count.\n"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPresidioGuardrailTarget:GatewayPresidioGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                }
+            },
+            "required": [
+                "connectionId",
+                "createdAt",
+                "entityType",
+                "inactiveReason",
+                "language",
+                "name",
+                "onError",
+                "sampleTexts",
+                "status",
+                "targets"
+            ],
+            "inputProperties": {
+                "connectionId": {
+                    "type": "string",
+                    "description": "UUID of a \u003cspan pulumi-lang-nodejs=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-dotnet=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-go=\"`GatewayGuardrailConnection`\" pulumi-lang-python=\"`GatewayGuardrailConnection`\" pulumi-lang-yaml=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-java=\"`logfire.GatewayGuardrailConnection`\"\u003e`logfire.GatewayGuardrailConnection`\u003c/span\u003e in the same organization.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Guardrail description.\n"
+                },
+                "entityType": {
+                    "type": "string",
+                    "description": "Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.\n"
+                },
+                "language": {
+                    "type": "string",
+                    "description": "Language code that Presidio analyzes the text in, for example \u003cspan pulumi-lang-nodejs=\"`en`\" pulumi-lang-dotnet=\"`En`\" pulumi-lang-go=\"`en`\" pulumi-lang-python=\"`en`\" pulumi-lang-yaml=\"`en`\" pulumi-lang-java=\"`en`\"\u003e`en`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                },
+                "onError": {
+                    "type": "string",
+                    "description": "What the Gateway does when Presidio fails or times out: \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e passes the request through, and \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e refuses it.\n"
+                },
+                "operator": {
+                    "$ref": "#/types/logfire:index/GatewayPresidioGuardrailOperator:GatewayPresidioGuardrailOperator",
+                    "description": "How Presidio anonymizes a detected entity when the action is \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e. If you omit it, Presidio replaces the entity with its type name.\n"
+                },
+                "sampleTexts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "scoreThreshold": {
+                    "type": "number",
+                    "description": "Minimum Presidio confidence score, from 0 to 1, for a detection to count.\n"
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayPresidioGuardrailTarget:GatewayPresidioGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                }
+            },
+            "requiredInputs": [
+                "connectionId",
+                "entityType",
+                "language",
+                "onError",
+                "targets"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GatewayPresidioGuardrail resources.\n",
+                "properties": {
+                    "connectionId": {
+                        "type": "string",
+                        "description": "UUID of a \u003cspan pulumi-lang-nodejs=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-dotnet=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-go=\"`GatewayGuardrailConnection`\" pulumi-lang-python=\"`GatewayGuardrailConnection`\" pulumi-lang-yaml=\"`logfire.GatewayGuardrailConnection`\" pulumi-lang-java=\"`logfire.GatewayGuardrailConnection`\"\u003e`logfire.GatewayGuardrailConnection`\u003c/span\u003e in the same organization.\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Timestamp when the guardrail was created.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Guardrail description.\n"
+                    },
+                    "entityType": {
+                        "type": "string",
+                        "description": "Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.\n"
+                    },
+                    "inactiveReason": {
+                        "type": "string",
+                        "description": "Why the guardrail is not active, or null when it is active.\n"
+                    },
+                    "language": {
+                        "type": "string",
+                        "description": "Language code that Presidio analyzes the text in, for example \u003cspan pulumi-lang-nodejs=\"`en`\" pulumi-lang-dotnet=\"`En`\" pulumi-lang-go=\"`en`\" pulumi-lang-python=\"`en`\" pulumi-lang-yaml=\"`en`\" pulumi-lang-java=\"`en`\"\u003e`en`\u003c/span\u003e.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                    },
+                    "onError": {
+                        "type": "string",
+                        "description": "What the Gateway does when Presidio fails or times out: \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e passes the request through, and \u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e refuses it.\n"
+                    },
+                    "operator": {
+                        "$ref": "#/types/logfire:index/GatewayPresidioGuardrailOperator:GatewayPresidioGuardrailOperator",
+                        "description": "How Presidio anonymizes a detected entity when the action is \u003cspan pulumi-lang-nodejs=\"`redact`\" pulumi-lang-dotnet=\"`Redact`\" pulumi-lang-go=\"`redact`\" pulumi-lang-python=\"`redact`\" pulumi-lang-yaml=\"`redact`\" pulumi-lang-java=\"`redact`\"\u003e`redact`\u003c/span\u003e. If you omit it, Presidio replaces the entity with its type name.\n"
+                    },
+                    "sampleTexts": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "scoreThreshold": {
+                        "type": "number",
+                        "description": "Minimum Presidio confidence score, from 0 to 1, for a detection to count.\n"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayPresidioGuardrailTarget:GatewayPresidioGuardrailTarget"
+                        },
+                        "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits": {
             "description": "\n\n## Import\n\nImport the limits of a project by the lowercase project UUID:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_project_spending_limits.example\n\n  id = \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00\"\n\n}\n\nOr use the command line:\n\nImport the spending limits of a project by the project UUID.\n\n```sh\n$ pulumi import logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits example' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00\"\n```\n\n",
             "properties": {
@@ -1665,6 +2383,126 @@
                     "vendor": {
                         "type": "string",
                         "description": "Upstream vendor: openai, anthropic, azure, bedrock, doubleword, google-vertex, groq, huggingface, or mistral. Changing it replaces the provider.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail": {
+            "description": "\n\n## Import\n\nImport a regex guardrail by name or UUID:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_regex_guardrail.order_ids\n\n  id = \"order-ids\"\n\n}\n\nOr use the command line:\n\nImport an existing regex guardrail by its organization-unique name, or by its UUID.\n\nBy name:\n\n```sh\n$ pulumi import logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail order_ids' \"order-ids\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail order_ids' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed55\"\n```\n\n",
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the guardrail was created.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Guardrail description. At most 1000 characters.\n"
+                },
+                "flags": {
+                    "type": "string",
+                    "description": "Regular expression flags, any of \u003cspan pulumi-lang-nodejs=\"`g`\" pulumi-lang-dotnet=\"`G`\" pulumi-lang-go=\"`g`\" pulumi-lang-python=\"`g`\" pulumi-lang-yaml=\"`g`\" pulumi-lang-java=\"`g`\"\u003e`g`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`i`\" pulumi-lang-dotnet=\"`I`\" pulumi-lang-go=\"`i`\" pulumi-lang-python=\"`i`\" pulumi-lang-yaml=\"`i`\" pulumi-lang-java=\"`i`\"\u003e`i`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`m`\" pulumi-lang-dotnet=\"`M`\" pulumi-lang-go=\"`m`\" pulumi-lang-python=\"`m`\" pulumi-lang-yaml=\"`m`\" pulumi-lang-java=\"`m`\"\u003e`m`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`s`\" pulumi-lang-dotnet=\"`S`\" pulumi-lang-go=\"`s`\" pulumi-lang-python=\"`s`\" pulumi-lang-yaml=\"`s`\" pulumi-lang-java=\"`s`\"\u003e`s`\u003c/span\u003e. Defaults to no flags.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                },
+                "pattern": {
+                    "type": "string",
+                    "description": "Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.\n"
+                },
+                "sampleMessages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayRegexGuardrailSampleMessage:GatewayRegexGuardrailSampleMessage"
+                    }
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayRegexGuardrailTarget:GatewayRegexGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "flags",
+                "name",
+                "pattern",
+                "sampleMessages",
+                "targets"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Guardrail description. At most 1000 characters.\n"
+                },
+                "flags": {
+                    "type": "string",
+                    "description": "Regular expression flags, any of \u003cspan pulumi-lang-nodejs=\"`g`\" pulumi-lang-dotnet=\"`G`\" pulumi-lang-go=\"`g`\" pulumi-lang-python=\"`g`\" pulumi-lang-yaml=\"`g`\" pulumi-lang-java=\"`g`\"\u003e`g`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`i`\" pulumi-lang-dotnet=\"`I`\" pulumi-lang-go=\"`i`\" pulumi-lang-python=\"`i`\" pulumi-lang-yaml=\"`i`\" pulumi-lang-java=\"`i`\"\u003e`i`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`m`\" pulumi-lang-dotnet=\"`M`\" pulumi-lang-go=\"`m`\" pulumi-lang-python=\"`m`\" pulumi-lang-yaml=\"`m`\" pulumi-lang-java=\"`m`\"\u003e`m`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`s`\" pulumi-lang-dotnet=\"`S`\" pulumi-lang-go=\"`s`\" pulumi-lang-python=\"`s`\" pulumi-lang-yaml=\"`s`\" pulumi-lang-java=\"`s`\"\u003e`s`\u003c/span\u003e. Defaults to no flags.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                },
+                "pattern": {
+                    "type": "string",
+                    "description": "Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.\n"
+                },
+                "sampleMessages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayRegexGuardrailSampleMessage:GatewayRegexGuardrailSampleMessage"
+                    }
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayRegexGuardrailTarget:GatewayRegexGuardrailTarget"
+                    },
+                    "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
+                }
+            },
+            "requiredInputs": [
+                "pattern",
+                "targets"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GatewayRegexGuardrail resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Timestamp when the guardrail was created.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Guardrail description. At most 1000 characters.\n"
+                    },
+                    "flags": {
+                        "type": "string",
+                        "description": "Regular expression flags, any of \u003cspan pulumi-lang-nodejs=\"`g`\" pulumi-lang-dotnet=\"`G`\" pulumi-lang-go=\"`g`\" pulumi-lang-python=\"`g`\" pulumi-lang-yaml=\"`g`\" pulumi-lang-java=\"`g`\"\u003e`g`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`i`\" pulumi-lang-dotnet=\"`I`\" pulumi-lang-go=\"`i`\" pulumi-lang-python=\"`i`\" pulumi-lang-yaml=\"`i`\" pulumi-lang-java=\"`i`\"\u003e`i`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`m`\" pulumi-lang-dotnet=\"`M`\" pulumi-lang-go=\"`m`\" pulumi-lang-python=\"`m`\" pulumi-lang-yaml=\"`m`\" pulumi-lang-java=\"`m`\"\u003e`m`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`s`\" pulumi-lang-dotnet=\"`S`\" pulumi-lang-go=\"`s`\" pulumi-lang-python=\"`s`\" pulumi-lang-yaml=\"`s`\" pulumi-lang-java=\"`s`\"\u003e`s`\u003c/span\u003e. Defaults to no flags.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Organization-unique guardrail name. At most 255 characters.\n"
+                    },
+                    "pattern": {
+                        "type": "string",
+                        "description": "Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.\n"
+                    },
+                    "sampleMessages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayRegexGuardrailSampleMessage:GatewayRegexGuardrailSampleMessage"
+                        }
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/logfire:index/GatewayRegexGuardrailTarget:GatewayRegexGuardrailTarget"
+                        },
+                        "description": "Complete set of targets. A change replaces the whole set in one request. A target without \u003cspan pulumi-lang-nodejs=\"`endpointSlug`\" pulumi-lang-dotnet=\"`EndpointSlug`\" pulumi-lang-go=\"`endpointSlug`\" pulumi-lang-python=\"`endpoint_slug`\" pulumi-lang-yaml=\"`endpointSlug`\" pulumi-lang-java=\"`endpointSlug`\"\u003e`endpoint_slug`\u003c/span\u003e has the type \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\"\u003e`all`\u003c/span\u003e. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.\n"
                     }
                 },
                 "type": "object"
