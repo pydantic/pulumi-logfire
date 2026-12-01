@@ -19,16 +19,17 @@ __all__ = ['OrganizationArgs', 'Organization']
 @pulumi.input_type
 class OrganizationArgs:
     def __init__(__self__, *,
-                 avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
-                 deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 github_handle: Optional[pulumi.Input[_builtins.str]] = None,
-                 location: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 avatar: pulumi.Input[Optional[_builtins.str]] = None,
+                 billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+                 location: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Organization resource.
+
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
         :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         :param pulumi.Input[_builtins.bool] deletion_protection: Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
@@ -60,120 +61,121 @@ class OrganizationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def avatar(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def avatar(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Avatar URL.
         """
         return pulumi.get(self, "avatar")
 
     @avatar.setter
-    def avatar(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def avatar(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "avatar", value)
 
     @_builtins.property
     @pulumi.getter(name="billingEmail")
     @_utilities.deprecated("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-    def billing_email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def billing_email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         """
         return pulumi.get(self, "billing_email")
 
     @billing_email.setter
-    def billing_email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def billing_email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "billing_email", value)
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
-    def deletion_protection(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         """
         return pulumi.get(self, "deletion_protection")
 
     @deletion_protection.setter
-    def deletion_protection(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def deletion_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deletion_protection", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="displayName")
-    def display_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name shown in the UI.
         """
         return pulumi.get(self, "display_name")
 
     @display_name.setter
-    def display_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "display_name", value)
 
     @_builtins.property
     @pulumi.getter(name="githubHandle")
-    def github_handle(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def github_handle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization GitHub handle.
         """
         return pulumi.get(self, "github_handle")
 
     @github_handle.setter
-    def github_handle(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def github_handle(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "github_handle", value)
 
     @_builtins.property
     @pulumi.getter
-    def location(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization location.
         """
         return pulumi.get(self, "location")
 
     @location.setter
-    def location(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def location(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "location", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization name/slug.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _OrganizationState:
     def __init__(__self__, *,
-                 ai_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 gateway_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 github_handle: Optional[pulumi.Input[_builtins.str]] = None,
-                 has_admin_panel: Optional[pulumi.Input[_builtins.bool]] = None,
-                 location: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 updated_at: Optional[pulumi.Input[_builtins.str]] = None):
+                 ai_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 avatar: pulumi.Input[Optional[_builtins.str]] = None,
+                 billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 gateway_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_admin_panel: pulumi.Input[Optional[_builtins.bool]] = None,
+                 location: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Organization resources.
+
         :param pulumi.Input[_builtins.bool] ai_enabled: Whether AI features are enabled.
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
         :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
@@ -220,159 +222,159 @@ class _OrganizationState:
 
     @_builtins.property
     @pulumi.getter(name="aiEnabled")
-    def ai_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def ai_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether AI features are enabled.
         """
         return pulumi.get(self, "ai_enabled")
 
     @ai_enabled.setter
-    def ai_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def ai_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ai_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def avatar(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def avatar(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Avatar URL.
         """
         return pulumi.get(self, "avatar")
 
     @avatar.setter
-    def avatar(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def avatar(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "avatar", value)
 
     @_builtins.property
     @pulumi.getter(name="billingEmail")
     @_utilities.deprecated("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-    def billing_email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def billing_email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         """
         return pulumi.get(self, "billing_email")
 
     @billing_email.setter
-    def billing_email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def billing_email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "billing_email", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the organization was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
-    def deletion_protection(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         """
         return pulumi.get(self, "deletion_protection")
 
     @deletion_protection.setter
-    def deletion_protection(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def deletion_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deletion_protection", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="displayName")
-    def display_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name shown in the UI.
         """
         return pulumi.get(self, "display_name")
 
     @display_name.setter
-    def display_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "display_name", value)
 
     @_builtins.property
     @pulumi.getter(name="gatewayEnabled")
-    def gateway_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def gateway_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether gateway features are enabled.
         """
         return pulumi.get(self, "gateway_enabled")
 
     @gateway_enabled.setter
-    def gateway_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def gateway_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "gateway_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="githubHandle")
-    def github_handle(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def github_handle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization GitHub handle.
         """
         return pulumi.get(self, "github_handle")
 
     @github_handle.setter
-    def github_handle(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def github_handle(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "github_handle", value)
 
     @_builtins.property
     @pulumi.getter(name="hasAdminPanel")
-    def has_admin_panel(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def has_admin_panel(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the organization has access to the admin panel.
         """
         return pulumi.get(self, "has_admin_panel")
 
     @has_admin_panel.setter
-    def has_admin_panel(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def has_admin_panel(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "has_admin_panel", value)
 
     @_builtins.property
     @pulumi.getter
-    def location(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization location.
         """
         return pulumi.get(self, "location")
 
     @location.setter
-    def location(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def location(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "location", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization name/slug.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the organization was last updated.
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated_at", value)
 
 
@@ -382,14 +384,14 @@ class Organization(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
-                 deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 github_handle: Optional[pulumi.Input[_builtins.str]] = None,
-                 location: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 avatar: pulumi.Input[Optional[_builtins.str]] = None,
+                 billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+                 location: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Logfire organization. This resource is only available for self-hosted deployments and requires an API key created in the admin organization (the one with the admin panel) carrying the `organization:admin` scope. A key minted inside another organization cannot manage organizations regardless of its scopes. Reading, updating, and deleting an organization authenticates with a short-lived organization-scoped token exchanged from that key, so every operation beyond creating and listing requires a Logfire backend from 2026-06-25 (v2026-06-25.01) or newer; creating and listing organizations require 2026-06-03 (v2026-06-03.01) or newer.
@@ -424,6 +426,7 @@ class Organization(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/organization:Organization example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -476,6 +479,7 @@ class Organization(pulumi.CustomResource):
         $ pulumi import logfire:index/organization:Organization example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param OrganizationArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -491,14 +495,14 @@ class Organization(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
-                 deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 github_handle: Optional[pulumi.Input[_builtins.str]] = None,
-                 location: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 avatar: pulumi.Input[Optional[_builtins.str]] = None,
+                 billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+                 location: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -531,19 +535,19 @@ class Organization(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            ai_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            avatar: Optional[pulumi.Input[_builtins.str]] = None,
-            billing_email: Optional[pulumi.Input[_builtins.str]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            display_name: Optional[pulumi.Input[_builtins.str]] = None,
-            gateway_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            github_handle: Optional[pulumi.Input[_builtins.str]] = None,
-            has_admin_panel: Optional[pulumi.Input[_builtins.bool]] = None,
-            location: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            updated_at: Optional[pulumi.Input[_builtins.str]] = None) -> 'Organization':
+            ai_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            avatar: pulumi.Input[Optional[_builtins.str]] = None,
+            billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            gateway_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+            has_admin_panel: pulumi.Input[Optional[_builtins.bool]] = None,
+            location: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'Organization':
         """
         Get an existing Organization resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -583,6 +587,38 @@ class Organization(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["updated_at"] = updated_at
         return Organization(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            ai_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            avatar: pulumi.Input[Optional[_builtins.str]] = None,
+            billing_email: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            gateway_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            github_handle: pulumi.Input[Optional[_builtins.str]] = None,
+            has_admin_panel: pulumi.Input[Optional[_builtins.bool]] = None,
+            location: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aiEnabled"] = ai_enabled
+        __props__["avatar"] = avatar
+        __props__["billingEmail"] = billing_email
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["description"] = description
+        __props__["displayName"] = display_name
+        __props__["gatewayEnabled"] = gateway_enabled
+        __props__["githubHandle"] = github_handle
+        __props__["hasAdminPanel"] = has_admin_panel
+        __props__["location"] = location
+        __props__["name"] = name
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'logfire:index/organization:Organization', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="aiEnabled")

@@ -21,6 +21,7 @@ from .gateway_presidio_guardrail import *
 from .gateway_project_spending_limits import *
 from .gateway_provider import *
 from .gateway_regex_guardrail import *
+from .gateway_settings import *
 from .gateway_spending_limits import *
 from .get_pagerduty_service import *
 from .group_mappings import *
@@ -162,6 +163,14 @@ _utilities.register(
   "fqn": "pulumi_logfire",
   "classes": {
    "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail": "GatewayRegexGuardrail"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/gatewaySettings",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/gatewaySettings:GatewaySettings": "GatewaySettings"
   }
  },
  {

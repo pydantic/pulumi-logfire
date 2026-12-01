@@ -116,6 +116,12 @@ func (GatewayPrebuiltGuardrailState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayPrebuiltGuardrailState)(nil)).Elem()
 }
 
+// GatewayPrebuiltGuardrailExists checks whether an existing GatewayPrebuiltGuardrail resource with the given ID exists.
+func GatewayPrebuiltGuardrailExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GatewayPrebuiltGuardrailState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail", id, state, "", opts...)
+}
+
 type gatewayPrebuiltGuardrailArgs struct {
 	SampleMessages []GatewayPrebuiltGuardrailSampleMessage `pulumi:"sampleMessages"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.

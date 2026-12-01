@@ -26,13 +26,14 @@ class GatewayPresidioGuardrailArgs:
                  language: pulumi.Input[_builtins.str],
                  on_error: pulumi.Input[_builtins.str],
                  targets: pulumi.Input[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]],
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 operator: Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']] = None,
-                 sample_texts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 score_threshold: Optional[pulumi.Input[_builtins.float]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 operator: pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']] = None,
+                 sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 score_threshold: pulumi.Input[Optional[_builtins.float]] = None):
         """
         The set of arguments for constructing a GatewayPresidioGuardrail resource.
+
         :param pulumi.Input[_builtins.str] connection_id: UUID of a `GatewayGuardrailConnection` in the same organization.
         :param pulumi.Input[_builtins.str] entity_type: Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.
         :param pulumi.Input[_builtins.str] language: Language code that Presidio analyzes the text in, for example `en`.
@@ -121,80 +122,81 @@ class GatewayPresidioGuardrailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization-unique guardrail name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']]:
+    def operator(self) -> pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']]:
         """
         How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']]):
+    def operator(self, value: pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleTexts")
-    def sample_texts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def sample_texts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "sample_texts")
 
     @sample_texts.setter
-    def sample_texts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def sample_texts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "sample_texts", value)
 
     @_builtins.property
     @pulumi.getter(name="scoreThreshold")
-    def score_threshold(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def score_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Minimum Presidio confidence score, from 0 to 1, for a detection to count.
         """
         return pulumi.get(self, "score_threshold")
 
     @score_threshold.setter
-    def score_threshold(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def score_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "score_threshold", value)
 
 
 @pulumi.input_type
 class _GatewayPresidioGuardrailState:
     def __init__(__self__, *,
-                 connection_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 entity_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 inactive_reason: Optional[pulumi.Input[_builtins.str]] = None,
-                 language: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 on_error: Optional[pulumi.Input[_builtins.str]] = None,
-                 operator: Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']] = None,
-                 sample_texts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 score_threshold: Optional[pulumi.Input[_builtins.float]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]] = None):
+                 connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 inactive_reason: pulumi.Input[Optional[_builtins.str]] = None,
+                 language: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 operator: pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']] = None,
+                 sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 score_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]] = None):
         """
         Input properties used for looking up and filtering GatewayPresidioGuardrail resources.
+
         :param pulumi.Input[_builtins.str] connection_id: UUID of a `GatewayGuardrailConnection` in the same organization.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the guardrail was created.
         :param pulumi.Input[_builtins.str] description: Guardrail description.
@@ -236,152 +238,152 @@ class _GatewayPresidioGuardrailState:
 
     @_builtins.property
     @pulumi.getter(name="connectionId")
-    def connection_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of a `GatewayGuardrailConnection` in the same organization.
         """
         return pulumi.get(self, "connection_id")
 
     @connection_id.setter
-    def connection_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def connection_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connection_id", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the guardrail was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="entityType")
-    def entity_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def entity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.
         """
         return pulumi.get(self, "entity_type")
 
     @entity_type.setter
-    def entity_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def entity_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "entity_type", value)
 
     @_builtins.property
     @pulumi.getter(name="inactiveReason")
-    def inactive_reason(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def inactive_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Why the guardrail is not active, or null when it is active.
         """
         return pulumi.get(self, "inactive_reason")
 
     @inactive_reason.setter
-    def inactive_reason(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def inactive_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inactive_reason", value)
 
     @_builtins.property
     @pulumi.getter
-    def language(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def language(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Language code that Presidio analyzes the text in, for example `en`.
         """
         return pulumi.get(self, "language")
 
     @language.setter
-    def language(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def language(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "language", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization-unique guardrail name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="onError")
-    def on_error(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def on_error(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
         """
         return pulumi.get(self, "on_error")
 
     @on_error.setter
-    def on_error(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def on_error(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "on_error", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']]:
+    def operator(self) -> pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']]:
         """
         How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional[pulumi.Input['GatewayPresidioGuardrailOperatorArgs']]):
+    def operator(self, value: pulumi.Input[Optional['GatewayPresidioGuardrailOperatorArgs']]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleTexts")
-    def sample_texts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def sample_texts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "sample_texts")
 
     @sample_texts.setter
-    def sample_texts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def sample_texts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "sample_texts", value)
 
     @_builtins.property
     @pulumi.getter(name="scoreThreshold")
-    def score_threshold(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def score_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Minimum Presidio confidence score, from 0 to 1, for a detection to count.
         """
         return pulumi.get(self, "score_threshold")
 
     @score_threshold.setter
-    def score_threshold(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def score_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "score_threshold", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def targets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]]:
+    def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]]:
         """
         Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         return pulumi.get(self, "targets")
 
     @targets.setter
-    def targets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]]):
+    def targets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]]]):
         pulumi.set(self, "targets", value)
 
 
@@ -391,16 +393,16 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 connection_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 entity_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 language: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 on_error: Optional[pulumi.Input[_builtins.str]] = None,
-                 operator: Optional[pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']]] = None,
-                 sample_texts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 score_threshold: Optional[pulumi.Input[_builtins.float]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]]] = None,
+                 connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 language: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 operator: pulumi.Input[Optional[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']]] = None,
+                 sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 score_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]]] = None,
                  __props__=None):
         """
         ## Import
@@ -433,6 +435,7 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail email_addresses' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ed66"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_id: UUID of a `GatewayGuardrailConnection` in the same organization.
@@ -441,9 +444,9 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] language: Language code that Presidio analyzes the text in, for example `en`.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] on_error: What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
-        :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         ...
     @overload
@@ -482,6 +485,7 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail email_addresses' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ed66"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param GatewayPresidioGuardrailArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -497,16 +501,16 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 connection_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 entity_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 language: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 on_error: Optional[pulumi.Input[_builtins.str]] = None,
-                 operator: Optional[pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']]] = None,
-                 sample_texts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 score_threshold: Optional[pulumi.Input[_builtins.float]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]]] = None,
+                 connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 language: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 operator: pulumi.Input[Optional[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']]] = None,
+                 sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 score_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -549,19 +553,19 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            connection_id: Optional[pulumi.Input[_builtins.str]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            entity_type: Optional[pulumi.Input[_builtins.str]] = None,
-            inactive_reason: Optional[pulumi.Input[_builtins.str]] = None,
-            language: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            on_error: Optional[pulumi.Input[_builtins.str]] = None,
-            operator: Optional[pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']]] = None,
-            sample_texts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            score_threshold: Optional[pulumi.Input[_builtins.float]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]]] = None) -> 'GatewayPresidioGuardrail':
+            connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+            inactive_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            language: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            on_error: pulumi.Input[Optional[_builtins.str]] = None,
+            operator: pulumi.Input[Optional[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']]] = None,
+            sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            score_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]]] = None) -> 'GatewayPresidioGuardrail':
         """
         Get an existing GatewayPresidioGuardrail resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -577,9 +581,9 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] language: Language code that Presidio analyzes the text in, for example `en`.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] on_error: What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
-        :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -599,6 +603,38 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["targets"] = targets
         return GatewayPresidioGuardrail(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+            inactive_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            language: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            on_error: pulumi.Input[Optional[_builtins.str]] = None,
+            operator: pulumi.Input[Optional[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict', 'outputs.GatewayPresidioGuardrailOperator']]] = None,
+            sample_texts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            score_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict', 'outputs.GatewayPresidioGuardrailTarget']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["connectionId"] = connection_id
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["entityType"] = entity_type
+        __props__["inactiveReason"] = inactive_reason
+        __props__["language"] = language
+        __props__["name"] = name
+        __props__["onError"] = on_error
+        __props__["operator"] = operator
+        __props__["sampleTexts"] = sample_texts
+        __props__["scoreThreshold"] = score_threshold
+        __props__["status"] = status
+        __props__["targets"] = targets
+        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="connectionId")

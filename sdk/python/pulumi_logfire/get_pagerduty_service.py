@@ -164,9 +164,9 @@ def get_pagerduty_service(account_subdomain: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         service_id=pulumi.get(__ret__, 'service_id'),
         service_name=pulumi.get(__ret__, 'service_name'))
-def get_pagerduty_service_output(account_subdomain: Optional[pulumi.Input[_builtins.str]] = None,
-                                 pagerduty_service_id: Optional[pulumi.Input[_builtins.str]] = None,
-                                 region: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_pagerduty_service_output(account_subdomain: pulumi.Input[Optional[_builtins.str]] = None,
+                                 pagerduty_service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPagerdutyServiceResult]:
     """
     Resolves a PagerDuty service approved through a Logfire connection to the IDs required by a `pagerduty-integration` channel. PagerDuty's external service ID is resolved to Logfire's internal installation and resource IDs. The provider API key requires the `organization:read_channel` scope.

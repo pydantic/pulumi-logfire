@@ -21,10 +21,11 @@ class FrontendApplicationTokenArgs:
     def __init__(__self__, *,
                  application_id: pulumi.Input[_builtins.str],
                  project_id: pulumi.Input[_builtins.str],
-                 adopt_token_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 revoke_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None):
+                 adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a FrontendApplicationToken resource.
+
         :param pulumi.Input[_builtins.str] application_id: UUID of the frontend application.
         :param pulumi.Input[_builtins.str] project_id: UUID of the project that owns the application.
         :param pulumi.Input[_builtins.str] adopt_token_id: Existing active token to adopt instead of issuing another. Use the application's `token_id` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
@@ -63,42 +64,43 @@ class FrontendApplicationTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="adoptTokenId")
-    def adopt_token_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def adopt_token_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Existing active token to adopt instead of issuing another. Use the application's `token_id` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
         """
         return pulumi.get(self, "adopt_token_id")
 
     @adopt_token_id.setter
-    def adopt_token_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def adopt_token_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "adopt_token_id", value)
 
     @_builtins.property
     @pulumi.getter(name="revokeOnDestroy")
-    def revoke_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def revoke_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Revoke this token when its resource is destroyed. Before destroying the entire application tree, set this to `false` in a separate apply for the last token so application deletion can revoke all attached tokens.
         """
         return pulumi.get(self, "revoke_on_destroy")
 
     @revoke_on_destroy.setter
-    def revoke_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def revoke_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "revoke_on_destroy", value)
 
 
 @pulumi.input_type
 class _FrontendApplicationTokenState:
     def __init__(__self__, *,
-                 adopt_token_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 application_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 last_used_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 revoke_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 token: Optional[pulumi.Input[_builtins.str]] = None):
+                 adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_used_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering FrontendApplicationToken resources.
+
         :param pulumi.Input[_builtins.str] adopt_token_id: Existing active token to adopt instead of issuing another. Use the application's `token_id` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
         :param pulumi.Input[_builtins.str] application_id: UUID of the frontend application.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the token was created.
@@ -127,98 +129,98 @@ class _FrontendApplicationTokenState:
 
     @_builtins.property
     @pulumi.getter(name="adoptTokenId")
-    def adopt_token_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def adopt_token_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Existing active token to adopt instead of issuing another. Use the application's `token_id` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
         """
         return pulumi.get(self, "adopt_token_id")
 
     @adopt_token_id.setter
-    def adopt_token_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def adopt_token_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "adopt_token_id", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
-    def application_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the frontend application.
         """
         return pulumi.get(self, "application_id")
 
     @application_id.setter
-    def application_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the token was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="lastUsedAt")
-    def last_used_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def last_used_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the token was last used, when known.
         """
         return pulumi.get(self, "last_used_at")
 
     @last_used_at.setter
-    def last_used_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def last_used_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "last_used_at", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the project that owns the application.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="revokeOnDestroy")
-    def revoke_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def revoke_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Revoke this token when its resource is destroyed. Before destroying the entire application tree, set this to `false` in a separate apply for the last token so application deletion can revoke all attached tokens.
         """
         return pulumi.get(self, "revoke_on_destroy")
 
     @revoke_on_destroy.setter
-    def revoke_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def revoke_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "revoke_on_destroy", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Token status. A managed token remains in state only while active.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Active restricted browser token. The provider recovers this value on refresh and import.
         """
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
 
@@ -228,10 +230,10 @@ class FrontendApplicationToken(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 adopt_token_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 application_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 revoke_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
+                 adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Experimental: the backing management API is currently enabled only in Logfire staging environments. Manages one active token for a Logfire frontend application. Rotate in two applies with two resource blocks: add the replacement and deploy its `token`, then remove the old resource to revoke it. The provider never revokes an old token while creating a new one. Token issuance is not retried automatically because the operation is not idempotent; after an uncertain failure, list the application's tokens and adopt the one unambiguous new active token. Before destroying the whole application tree, set the last token's `revoke_on_destroy` to `false` in a separate apply; application deletion then revokes every attached token.
@@ -262,6 +264,7 @@ class FrontendApplicationToken(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/frontendApplicationToken:FrontendApplicationToken current "project-id/application-id/token-id"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -306,6 +309,7 @@ class FrontendApplicationToken(pulumi.CustomResource):
         $ pulumi import logfire:index/frontendApplicationToken:FrontendApplicationToken current "project-id/application-id/token-id"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param FrontendApplicationTokenArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -321,10 +325,10 @@ class FrontendApplicationToken(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 adopt_token_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 application_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 revoke_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
+                 adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -358,14 +362,14 @@ class FrontendApplicationToken(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            adopt_token_id: Optional[pulumi.Input[_builtins.str]] = None,
-            application_id: Optional[pulumi.Input[_builtins.str]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            last_used_at: Optional[pulumi.Input[_builtins.str]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            revoke_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            token: Optional[pulumi.Input[_builtins.str]] = None) -> 'FrontendApplicationToken':
+            adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_used_at: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None) -> 'FrontendApplicationToken':
         """
         Get an existing FrontendApplicationToken resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -395,6 +399,28 @@ class FrontendApplicationToken(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["token"] = token
         return FrontendApplicationToken(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            adopt_token_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_used_at: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            revoke_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["adoptTokenId"] = adopt_token_id
+        __props__["applicationId"] = application_id
+        __props__["createdAt"] = created_at
+        __props__["lastUsedAt"] = last_used_at
+        __props__["projectId"] = project_id
+        __props__["revokeOnDestroy"] = revoke_on_destroy
+        __props__["status"] = status
+        __props__["token"] = token
+        return pulumi.runtime.exists_resource(None, 'logfire:index/frontendApplicationToken:FrontendApplicationToken', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="adoptTokenId")

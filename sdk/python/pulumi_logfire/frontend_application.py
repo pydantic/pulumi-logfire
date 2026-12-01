@@ -20,12 +20,13 @@ __all__ = ['FrontendApplicationArgs', 'FrontendApplication']
 class FrontendApplicationArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
-                 adopt_existing_service_name: Optional[pulumi.Input[_builtins.bool]] = None,
-                 environment: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_namespace: Optional[pulumi.Input[_builtins.str]] = None):
+                 adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_namespace: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a FrontendApplication resource.
+
         :param pulumi.Input[_builtins.str] project_id: UUID of the project that owns the application.
         :param pulumi.Input[_builtins.bool] adopt_existing_service_name: Allow creation when telemetry already reports under `name`. Set this before replacing `service_namespace` or `environment` without changing `name`.
         :param pulumi.Input[_builtins.str] environment: Immutable value used to overwrite `deployment.environment.name` when set.
@@ -56,66 +57,67 @@ class FrontendApplicationArgs:
 
     @_builtins.property
     @pulumi.getter(name="adoptExistingServiceName")
-    def adopt_existing_service_name(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def adopt_existing_service_name(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow creation when telemetry already reports under `name`. Set this before replacing `service_namespace` or `environment` without changing `name`.
         """
         return pulumi.get(self, "adopt_existing_service_name")
 
     @adopt_existing_service_name.setter
-    def adopt_existing_service_name(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def adopt_existing_service_name(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "adopt_existing_service_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def environment(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def environment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Immutable value used to overwrite `deployment.environment.name` when set.
         """
         return pulumi.get(self, "environment")
 
     @environment.setter
-    def environment(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def environment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Application name. Logfire overwrites `service.name` with this value. The API cannot rename an application, so changing this replaces it, unless the new value is its current name in Logfire. After a rename in the Logfire UI, Pulumi keeps the configured name and plans no change. Update this value to the new name to follow the rename without a replacement.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceNamespace")
-    def service_namespace(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Immutable value used to overwrite `service.namespace` when set.
         """
         return pulumi.get(self, "service_namespace")
 
     @service_namespace.setter
-    def service_namespace(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_namespace", value)
 
 
 @pulumi.input_type
 class _FrontendApplicationState:
     def __init__(__self__, *,
-                 adopt_existing_service_name: Optional[pulumi.Input[_builtins.bool]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 environment: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_namespace: Optional[pulumi.Input[_builtins.str]] = None,
-                 token: Optional[pulumi.Input[_builtins.str]] = None,
-                 token_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering FrontendApplication resources.
+
         :param pulumi.Input[_builtins.bool] adopt_existing_service_name: Allow creation when telemetry already reports under `name`. Set this before replacing `service_namespace` or `environment` without changing `name`.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the application was created.
         :param pulumi.Input[_builtins.str] environment: Immutable value used to overwrite `deployment.environment.name` when set.
@@ -144,98 +146,98 @@ class _FrontendApplicationState:
 
     @_builtins.property
     @pulumi.getter(name="adoptExistingServiceName")
-    def adopt_existing_service_name(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def adopt_existing_service_name(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow creation when telemetry already reports under `name`. Set this before replacing `service_namespace` or `environment` without changing `name`.
         """
         return pulumi.get(self, "adopt_existing_service_name")
 
     @adopt_existing_service_name.setter
-    def adopt_existing_service_name(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def adopt_existing_service_name(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "adopt_existing_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the application was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def environment(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def environment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Immutable value used to overwrite `deployment.environment.name` when set.
         """
         return pulumi.get(self, "environment")
 
     @environment.setter
-    def environment(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def environment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Application name. Logfire overwrites `service.name` with this value. The API cannot rename an application, so changing this replaces it, unless the new value is its current name in Logfire. After a rename in the Logfire UI, Pulumi keeps the configured name and plans no change. Update this value to the new name to follow the rename without a replacement.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the project that owns the application.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceNamespace")
-    def service_namespace(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Immutable value used to overwrite `service.namespace` when set.
         """
         return pulumi.get(self, "service_namespace")
 
     @service_namespace.setter
-    def service_namespace(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An active restricted browser token. The provider recovers this value on refresh and import.
         """
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenId")
-    def token_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of an active restricted browser token.
         """
         return pulumi.get(self, "token_id")
 
     @token_id.setter
-    def token_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token_id", value)
 
 
@@ -245,11 +247,11 @@ class FrontendApplication(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 adopt_existing_service_name: Optional[pulumi.Input[_builtins.bool]] = None,
-                 environment: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_namespace: Optional[pulumi.Input[_builtins.str]] = None,
+                 adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Experimental: the backing management API is currently enabled only in Logfire staging environments. Manages an immutable Logfire frontend application identity and exposes one active restricted browser token. Use `FrontendApplicationToken` for two-phase rotation. Creation is not retried automatically because the operation is not idempotent; after an uncertain failure, list the applications and import the matching identity instead of applying again.
@@ -275,6 +277,7 @@ class FrontendApplication(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/frontendApplication:FrontendApplication browser "project-id/application-id"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -315,6 +318,7 @@ class FrontendApplication(pulumi.CustomResource):
         $ pulumi import logfire:index/frontendApplication:FrontendApplication browser "project-id/application-id"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param FrontendApplicationArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -330,11 +334,11 @@ class FrontendApplication(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 adopt_existing_service_name: Optional[pulumi.Input[_builtins.bool]] = None,
-                 environment: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_namespace: Optional[pulumi.Input[_builtins.str]] = None,
+                 adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -366,14 +370,14 @@ class FrontendApplication(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            adopt_existing_service_name: Optional[pulumi.Input[_builtins.bool]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            environment: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            service_namespace: Optional[pulumi.Input[_builtins.str]] = None,
-            token: Optional[pulumi.Input[_builtins.str]] = None,
-            token_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'FrontendApplication':
+            adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            environment: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            service_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            token_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'FrontendApplication':
         """
         Get an existing FrontendApplication resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -403,6 +407,28 @@ class FrontendApplication(pulumi.CustomResource):
         __props__.__dict__["token"] = token
         __props__.__dict__["token_id"] = token_id
         return FrontendApplication(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            adopt_existing_service_name: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            environment: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            service_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            token_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["adoptExistingServiceName"] = adopt_existing_service_name
+        __props__["createdAt"] = created_at
+        __props__["environment"] = environment
+        __props__["name"] = name
+        __props__["projectId"] = project_id
+        __props__["serviceNamespace"] = service_namespace
+        __props__["token"] = token
+        __props__["tokenId"] = token_id
+        return pulumi.runtime.exists_resource(None, 'logfire:index/frontendApplication:FrontendApplication', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="adoptExistingServiceName")

@@ -82,6 +82,25 @@ func TestGeneratedSchema(t *testing.T) {
 		}
 	})
 
+	t.Run("gateway settings documentation", func(t *testing.T) {
+		description := generated.PackageSpec.Resources["logfire:index/gatewaySettings:GatewaySettings"].Description
+		for _, want := range []string{
+			"Manages whether the AI Gateway is enabled for the organization.",
+			"## Ownership",
+			"destroying\nthe resource disables it",
+			"set the `retainOnDelete` resource option",
+			"set `dependsOn` on the dependent",
+			`$ pulumi import logfire:index/gatewaySettings:GatewaySettings this "organization"`,
+		} {
+			if !strings.Contains(description, want) {
+				t.Errorf("gateway settings description is missing %q (got %q)", want, description)
+			}
+		}
+		if strings.Contains(description, "Terraform") {
+			t.Errorf("gateway settings description contains %q", "Terraform")
+		}
+	})
+
 	t.Run("project organization", func(t *testing.T) {
 		project := generated.PackageSpec.Resources["logfire:index/project:Project"]
 		description := project.InputProperties["organization"].Description
@@ -173,9 +192,10 @@ func TestDashboardDocsEditRule(t *testing.T) {
 
 func TestImportDocsEditRules(t *testing.T) {
 	tests := map[string]string{
-		"alert.md":     `$ terraform import logfire_alert.example "example-project/error-alert"`,
-		"dashboard.md": `$ terraform import logfire_dashboard.example "example-project/example-dashboard"`,
-		"project.md":   `$ terraform import logfire_project.example "acme/example-project"`,
+		"alert.md":            `$ terraform import logfire_alert.example "example-project/error-alert"`,
+		"dashboard.md":        `$ terraform import logfire_dashboard.example "example-project/example-dashboard"`,
+		"gateway_settings.md": `$ terraform import logfire_gateway_settings.this "organization"`,
+		"project.md":          `$ terraform import logfire_project.example "acme/example-project"`,
 	}
 
 	content := []byte(`## Example Usage

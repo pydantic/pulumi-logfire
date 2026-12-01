@@ -148,6 +148,12 @@ func (GroupMappingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*groupMappingsState)(nil)).Elem()
 }
 
+// GroupMappingsExists checks whether an existing GroupMappings resource with the given ID exists.
+func GroupMappingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GroupMappingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/groupMappings:GroupMappings", id, state, "", opts...)
+}
+
 type groupMappingsArgs struct {
 	// The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
 	Mappings []GroupMappingsMapping `pulumi:"mappings"`

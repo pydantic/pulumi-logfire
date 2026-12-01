@@ -51,6 +51,17 @@ export class GatewayRegexGuardrail extends pulumi.CustomResource {
         return new GatewayRegexGuardrail(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GatewayRegexGuardrail resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayRegexGuardrailState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail';
 
@@ -139,28 +150,28 @@ export interface GatewayRegexGuardrailState {
     /**
      * Timestamp when the guardrail was created.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Guardrail description. At most 1000 characters.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
      */
-    flags?: pulumi.Input<string>;
+    flags?: pulumi.Input<string | undefined>;
     /**
      * Organization-unique guardrail name. At most 255 characters.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
      */
-    pattern?: pulumi.Input<string>;
-    sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[]>;
+    pattern?: pulumi.Input<string | undefined>;
+    sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[] | undefined>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
      */
-    targets?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailTarget>[]>;
+    targets?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailTarget>[] | undefined>;
 }
 
 /**
@@ -170,20 +181,20 @@ export interface GatewayRegexGuardrailArgs {
     /**
      * Guardrail description. At most 1000 characters.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
      */
-    flags?: pulumi.Input<string>;
+    flags?: pulumi.Input<string | undefined>;
     /**
      * Organization-unique guardrail name. At most 255 characters.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
      */
     pattern: pulumi.Input<string>;
-    sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[]>;
+    sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[] | undefined>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
      */

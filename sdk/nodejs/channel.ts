@@ -94,6 +94,17 @@ export class Channel extends pulumi.CustomResource {
         return new Channel(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Channel resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ChannelState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/channel:Channel", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/channel:Channel';
 
@@ -155,15 +166,15 @@ export interface ChannelState {
     /**
      * Whether the channel is active.
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * Required channel configuration.
      */
-    config?: pulumi.Input<inputs.ChannelConfig>;
+    config?: pulumi.Input<inputs.ChannelConfig | undefined>;
     /**
      * Channel name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -173,13 +184,13 @@ export interface ChannelArgs {
     /**
      * Whether the channel is active.
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * Required channel configuration.
      */
-    config?: pulumi.Input<inputs.ChannelConfig>;
+    config?: pulumi.Input<inputs.ChannelConfig | undefined>;
     /**
      * Channel name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

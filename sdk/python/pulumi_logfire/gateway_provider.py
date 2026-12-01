@@ -22,12 +22,13 @@ class GatewayProviderArgs:
                  api_key: pulumi.Input[_builtins.str],
                  slug: pulumi.Input[_builtins.str],
                  vendor: pulumi.Input[_builtins.str],
-                 bedrock_api: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_region: Optional[pulumi.Input[_builtins.str]] = None,
-                 endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 require_pricing: Optional[pulumi.Input[_builtins.bool]] = None):
+                 bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_pricing: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a GatewayProvider resource.
+
         :param pulumi.Input[_builtins.str] slug: Organization-unique provider slug. Changing it replaces the provider.
         :param pulumi.Input[_builtins.str] vendor: Upstream vendor: openai, anthropic, azure, bedrock, doubleword, google-vertex, groq, huggingface, or mistral. Changing it replaces the provider.
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
@@ -82,66 +83,67 @@ class GatewayProviderArgs:
 
     @_builtins.property
     @pulumi.getter(name="bedrockApi")
-    def bedrock_api(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bedrock_api(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         """
         return pulumi.get(self, "bedrock_api")
 
     @bedrock_api.setter
-    def bedrock_api(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bedrock_api(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bedrock_api", value)
 
     @_builtins.property
     @pulumi.getter(name="bedrockRegion")
-    def bedrock_region(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bedrock_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         """
         return pulumi.get(self, "bedrock_region")
 
     @bedrock_region.setter
-    def bedrock_region(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bedrock_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bedrock_region", value)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Upstream endpoint URL, for example https://my-resource.openai.azure.com or https://us-central1-aiplatform.googleapis.com. Required only for azure and google-vertex; can be updated in place.
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="requirePricing")
-    def require_pricing(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def require_pricing(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Require known model pricing before forwarding requests. Defaults to true.
         """
         return pulumi.get(self, "require_pricing")
 
     @require_pricing.setter
-    def require_pricing(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def require_pricing(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_pricing", value)
 
 
 @pulumi.input_type
 class _GatewayProviderState:
     def __init__(__self__, *,
-                 api_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_api: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_region: Optional[pulumi.Input[_builtins.str]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 require_pricing: Optional[pulumi.Input[_builtins.bool]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 vendor: Optional[pulumi.Input[_builtins.str]] = None):
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_pricing: pulumi.Input[Optional[_builtins.bool]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 vendor: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayProvider resources.
+
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] bedrock_region: AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the provider was created.
@@ -169,95 +171,95 @@ class _GatewayProviderState:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="bedrockApi")
-    def bedrock_api(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bedrock_api(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         """
         return pulumi.get(self, "bedrock_api")
 
     @bedrock_api.setter
-    def bedrock_api(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bedrock_api(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bedrock_api", value)
 
     @_builtins.property
     @pulumi.getter(name="bedrockRegion")
-    def bedrock_region(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bedrock_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         """
         return pulumi.get(self, "bedrock_region")
 
     @bedrock_region.setter
-    def bedrock_region(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bedrock_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bedrock_region", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the provider was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Upstream endpoint URL, for example https://my-resource.openai.azure.com or https://us-central1-aiplatform.googleapis.com. Required only for azure and google-vertex; can be updated in place.
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="requirePricing")
-    def require_pricing(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def require_pricing(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Require known model pricing before forwarding requests. Defaults to true.
         """
         return pulumi.get(self, "require_pricing")
 
     @require_pricing.setter
-    def require_pricing(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def require_pricing(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_pricing", value)
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization-unique provider slug. Changing it replaces the provider.
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def vendor(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def vendor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Upstream vendor: openai, anthropic, azure, bedrock, doubleword, google-vertex, groq, huggingface, or mistral. Changing it replaces the provider.
         """
         return pulumi.get(self, "vendor")
 
     @vendor.setter
-    def vendor(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def vendor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vendor", value)
 
 
@@ -267,13 +269,13 @@ class GatewayProvider(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 api_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_api: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_region: Optional[pulumi.Input[_builtins.str]] = None,
-                 endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 require_pricing: Optional[pulumi.Input[_builtins.bool]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 vendor: Optional[pulumi.Input[_builtins.str]] = None,
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_pricing: pulumi.Input[Optional[_builtins.bool]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 vendor: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         ## Import
@@ -317,6 +319,7 @@ class GatewayProvider(pulumi.CustomResource):
         the next apply writes that key to the imported provider. Import does not recover
 
         the existing secret.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -376,6 +379,7 @@ class GatewayProvider(pulumi.CustomResource):
 
         the existing secret.
 
+
         :param str resource_name: The name of the resource.
         :param GatewayProviderArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -391,13 +395,13 @@ class GatewayProvider(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 api_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_api: Optional[pulumi.Input[_builtins.str]] = None,
-                 bedrock_region: Optional[pulumi.Input[_builtins.str]] = None,
-                 endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 require_pricing: Optional[pulumi.Input[_builtins.bool]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 vendor: Optional[pulumi.Input[_builtins.str]] = None,
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+                 bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_pricing: pulumi.Input[Optional[_builtins.bool]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 vendor: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -433,14 +437,14 @@ class GatewayProvider(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            api_key: Optional[pulumi.Input[_builtins.str]] = None,
-            bedrock_api: Optional[pulumi.Input[_builtins.str]] = None,
-            bedrock_region: Optional[pulumi.Input[_builtins.str]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-            require_pricing: Optional[pulumi.Input[_builtins.bool]] = None,
-            slug: Optional[pulumi.Input[_builtins.str]] = None,
-            vendor: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayProvider':
+            api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+            bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            require_pricing: pulumi.Input[Optional[_builtins.bool]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            vendor: pulumi.Input[Optional[_builtins.str]] = None) -> 'GatewayProvider':
         """
         Get an existing GatewayProvider resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -469,6 +473,28 @@ class GatewayProvider(pulumi.CustomResource):
         __props__.__dict__["slug"] = slug
         __props__.__dict__["vendor"] = vendor
         return GatewayProvider(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            bedrock_api: pulumi.Input[Optional[_builtins.str]] = None,
+            bedrock_region: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            require_pricing: pulumi.Input[Optional[_builtins.bool]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            vendor: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["apiKey"] = api_key
+        __props__["bedrockApi"] = bedrock_api
+        __props__["bedrockRegion"] = bedrock_region
+        __props__["createdAt"] = created_at
+        __props__["endpoint"] = endpoint
+        __props__["requirePricing"] = require_pricing
+        __props__["slug"] = slug
+        __props__["vendor"] = vendor
+        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayProvider:GatewayProvider', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="apiKey")

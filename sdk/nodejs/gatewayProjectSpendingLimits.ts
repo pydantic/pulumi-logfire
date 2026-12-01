@@ -41,6 +41,17 @@ export class GatewayProjectSpendingLimits extends pulumi.CustomResource {
         return new GatewayProjectSpendingLimits(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GatewayProjectSpendingLimits resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayProjectSpendingLimitsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayProjectSpendingLimits:GatewayProjectSpendingLimits';
 
@@ -111,19 +122,19 @@ export interface GatewayProjectSpendingLimitsState {
     /**
      * The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
      */
-    dailyUsd?: pulumi.Input<number>;
+    dailyUsd?: pulumi.Input<number | undefined>;
     /**
      * The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
      */
-    monthlyUsd?: pulumi.Input<number>;
+    monthlyUsd?: pulumi.Input<number | undefined>;
     /**
      * The UUID of the project that the limits apply to. Changing it replaces the resource.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
      */
-    weeklyUsd?: pulumi.Input<number>;
+    weeklyUsd?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -133,11 +144,11 @@ export interface GatewayProjectSpendingLimitsArgs {
     /**
      * The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
      */
-    dailyUsd?: pulumi.Input<number>;
+    dailyUsd?: pulumi.Input<number | undefined>;
     /**
      * The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
      */
-    monthlyUsd?: pulumi.Input<number>;
+    monthlyUsd?: pulumi.Input<number | undefined>;
     /**
      * The UUID of the project that the limits apply to. Changing it replaces the resource.
      */
@@ -145,5 +156,5 @@ export interface GatewayProjectSpendingLimitsArgs {
     /**
      * The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
      */
-    weeklyUsd?: pulumi.Input<number>;
+    weeklyUsd?: pulumi.Input<number | undefined>;
 }

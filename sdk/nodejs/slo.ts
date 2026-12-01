@@ -211,6 +211,17 @@ export class Slo extends pulumi.CustomResource {
         return new Slo(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Slo resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SloState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/slo:Slo", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/slo:Slo';
 
@@ -353,94 +364,94 @@ export class Slo extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Slo resources.
  */
 export interface SloState {
-    alerts?: pulumi.Input<inputs.SloAlerts>;
+    alerts?: pulumi.Input<inputs.SloAlerts | undefined>;
     /**
      * SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
      */
-    badQuery?: pulumi.Input<string>;
+    badQuery?: pulumi.Input<string | undefined>;
     /**
      * For `metricAggregation = "histogramThreshold"`: the good side of the `threshold`. `lessThan` (good is below the threshold, the latency case) or `greaterThan`. Required for that mode, and must be omitted otherwise.
      */
-    comparison?: pulumi.Input<string>;
+    comparison?: pulumi.Input<string | undefined>;
     /**
      * SLO description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Deployment environments the SLO is scoped to. Omit to cover all environments.
      */
-    environments?: pulumi.Input<pulumi.Input<string>[]>;
+    environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * How a `metrics` SLO aggregates its SLI: `additive` (sum of scalar values, for delta-count metrics), `gaugeFraction` (fraction of samples meeting the condition, for gauges), `counterRate` (sum of per-series increases, for cumulative counters), or `histogramThreshold` (fraction of histogram observations past a threshold; uses `threshold` and `comparison` instead of `badQuery`, and requires `source = "metrics"`). Ignored when `source = "records"`. Defaults to `additive`.
      */
-    metricAggregation?: pulumi.Input<string>;
+    metricAggregation?: pulumi.Input<string | undefined>;
     /**
      * SLO name (unique per project).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Project ID (UUID) used for SLO API paths.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * Rolling evaluation window as a duration string (e.g. `"24h"`, `"30d"`). Must be between 1h and 90d. The API enforces a lower effective cap: the window cannot exceed your subscription plan's maximum SLO window, nor the project's data retention for the SLO source (`records` or `metrics`) — a longer window would compute against missing data. Requests over either cap are rejected with a validation error.
      */
-    rollingWindow?: pulumi.Input<string>;
+    rollingWindow?: pulumi.Input<string | undefined>;
     /**
      * What the SLO is anchored to: a service (`service`) or an LLM provider (`provider`). Defaults to `service`. Changing it forces a new SLO.
      */
-    scopeKind?: pulumi.Input<string>;
+    scopeKind?: pulumi.Input<string | undefined>;
     /**
      * The service name (`scopeKind = "service"`) or provider slug like `openai` (`scopeKind = "provider"`). Changing it forces a new SLO.
      */
-    scopeValue?: pulumi.Input<string>;
+    scopeValue?: pulumi.Input<string | undefined>;
     /**
      * Whether the SLO ratio is computed over span events (`records`) or metric values (`metrics`). Defaults to `records`.
      */
-    source?: pulumi.Input<string>;
+    source?: pulumi.Input<string | undefined>;
     /**
      * Target percentage as a decimal string, exclusively between 0 and 100 (e.g. `"99.9"`).
      */
-    targetPercent?: pulumi.Input<string>;
+    targetPercent?: pulumi.Input<string | undefined>;
     /**
      * For `metricAggregation = "histogramThreshold"`: the cutoff in the metric's native unit, as a decimal string (e.g. `"60000"` on a `_ms` latency metric). Required for that mode, and must be omitted otherwise.
      */
-    threshold?: pulumi.Input<string>;
+    threshold?: pulumi.Input<string | undefined>;
     /**
      * SQL boolean expression selecting all events counted by the SLO.
      */
-    totalQuery?: pulumi.Input<string>;
+    totalQuery?: pulumi.Input<string | undefined>;
 }
 
 /**
  * The set of arguments for constructing a Slo resource.
  */
 export interface SloArgs {
-    alerts?: pulumi.Input<inputs.SloAlerts>;
+    alerts?: pulumi.Input<inputs.SloAlerts | undefined>;
     /**
      * SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
      */
-    badQuery?: pulumi.Input<string>;
+    badQuery?: pulumi.Input<string | undefined>;
     /**
      * For `metricAggregation = "histogramThreshold"`: the good side of the `threshold`. `lessThan` (good is below the threshold, the latency case) or `greaterThan`. Required for that mode, and must be omitted otherwise.
      */
-    comparison?: pulumi.Input<string>;
+    comparison?: pulumi.Input<string | undefined>;
     /**
      * SLO description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Deployment environments the SLO is scoped to. Omit to cover all environments.
      */
-    environments?: pulumi.Input<pulumi.Input<string>[]>;
+    environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * How a `metrics` SLO aggregates its SLI: `additive` (sum of scalar values, for delta-count metrics), `gaugeFraction` (fraction of samples meeting the condition, for gauges), `counterRate` (sum of per-series increases, for cumulative counters), or `histogramThreshold` (fraction of histogram observations past a threshold; uses `threshold` and `comparison` instead of `badQuery`, and requires `source = "metrics"`). Ignored when `source = "records"`. Defaults to `additive`.
      */
-    metricAggregation?: pulumi.Input<string>;
+    metricAggregation?: pulumi.Input<string | undefined>;
     /**
      * SLO name (unique per project).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Project ID (UUID) used for SLO API paths.
      */
@@ -452,7 +463,7 @@ export interface SloArgs {
     /**
      * What the SLO is anchored to: a service (`service`) or an LLM provider (`provider`). Defaults to `service`. Changing it forces a new SLO.
      */
-    scopeKind?: pulumi.Input<string>;
+    scopeKind?: pulumi.Input<string | undefined>;
     /**
      * The service name (`scopeKind = "service"`) or provider slug like `openai` (`scopeKind = "provider"`). Changing it forces a new SLO.
      */
@@ -460,7 +471,7 @@ export interface SloArgs {
     /**
      * Whether the SLO ratio is computed over span events (`records`) or metric values (`metrics`). Defaults to `records`.
      */
-    source?: pulumi.Input<string>;
+    source?: pulumi.Input<string | undefined>;
     /**
      * Target percentage as a decimal string, exclusively between 0 and 100 (e.g. `"99.9"`).
      */
@@ -468,7 +479,7 @@ export interface SloArgs {
     /**
      * For `metricAggregation = "histogramThreshold"`: the cutoff in the metric's native unit, as a decimal string (e.g. `"60000"` on a `_ms` latency metric). Required for that mode, and must be omitted otherwise.
      */
-    threshold?: pulumi.Input<string>;
+    threshold?: pulumi.Input<string | undefined>;
     /**
      * SQL boolean expression selecting all events counted by the SLO.
      */

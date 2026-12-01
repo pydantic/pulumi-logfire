@@ -51,6 +51,17 @@ export class GatewayPresidioGuardrail extends pulumi.CustomResource {
         return new GatewayPresidioGuardrail(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GatewayPresidioGuardrail resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayPresidioGuardrailState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail';
 
@@ -181,49 +192,49 @@ export interface GatewayPresidioGuardrailState {
     /**
      * UUID of a `logfire.GatewayGuardrailConnection` in the same organization.
      */
-    connectionId?: pulumi.Input<string>;
+    connectionId?: pulumi.Input<string | undefined>;
     /**
      * Timestamp when the guardrail was created.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Guardrail description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.
      */
-    entityType?: pulumi.Input<string>;
+    entityType?: pulumi.Input<string | undefined>;
     /**
      * Why the guardrail is not active, or null when it is active.
      */
-    inactiveReason?: pulumi.Input<string>;
+    inactiveReason?: pulumi.Input<string | undefined>;
     /**
      * Language code that Presidio analyzes the text in, for example `en`.
      */
-    language?: pulumi.Input<string>;
+    language?: pulumi.Input<string | undefined>;
     /**
      * Organization-unique guardrail name. At most 255 characters.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
      */
-    onError?: pulumi.Input<string>;
+    onError?: pulumi.Input<string | undefined>;
     /**
      * How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
      */
-    operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator>;
-    sampleTexts?: pulumi.Input<pulumi.Input<string>[]>;
+    operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator | undefined>;
+    sampleTexts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Minimum Presidio confidence score, from 0 to 1, for a detection to count.
      */
-    scoreThreshold?: pulumi.Input<number>;
-    status?: pulumi.Input<string>;
+    scoreThreshold?: pulumi.Input<number | undefined>;
+    status?: pulumi.Input<string | undefined>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
      */
-    targets?: pulumi.Input<pulumi.Input<inputs.GatewayPresidioGuardrailTarget>[]>;
+    targets?: pulumi.Input<pulumi.Input<inputs.GatewayPresidioGuardrailTarget>[] | undefined>;
 }
 
 /**
@@ -237,7 +248,7 @@ export interface GatewayPresidioGuardrailArgs {
     /**
      * Guardrail description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Presidio entity type to detect, for example `EMAIL_ADDRESS` or `CREDIT_CARD`.
      */
@@ -249,7 +260,7 @@ export interface GatewayPresidioGuardrailArgs {
     /**
      * Organization-unique guardrail name. At most 255 characters.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
      */
@@ -257,12 +268,12 @@ export interface GatewayPresidioGuardrailArgs {
     /**
      * How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
      */
-    operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator>;
-    sampleTexts?: pulumi.Input<pulumi.Input<string>[]>;
+    operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator | undefined>;
+    sampleTexts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Minimum Presidio confidence score, from 0 to 1, for a detection to count.
      */
-    scoreThreshold?: pulumi.Input<number>;
+    scoreThreshold?: pulumi.Input<number | undefined>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
      */

@@ -51,6 +51,17 @@ export class GatewayOptimizationRule extends pulumi.CustomResource {
         return new GatewayOptimizationRule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GatewayOptimizationRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayOptimizationRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/gatewayOptimizationRule:GatewayOptimizationRule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayOptimizationRule:GatewayOptimizationRule';
 
@@ -181,56 +192,56 @@ export interface GatewayOptimizationRuleState {
     /**
      * `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
      */
-    action?: pulumi.Input<string>;
+    action?: pulumi.Input<string | undefined>;
     /**
      * Catalog category of the rule. One of `promptHygiene`, `toolUse`, `verbosity`, `quality`, or `style`.
      */
-    category?: pulumi.Input<string>;
+    category?: pulumi.Input<string | undefined>;
     /**
      * Timestamp when the rule was created.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Rule description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the Gateway applies the rule. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * What the Gateway does when it cannot evaluate the rule. `failOpen` skips the rule and serves the request. `failClosed` refuses the request. Defaults to `failOpen`.
      */
-    failureMode?: pulumi.Input<string>;
+    failureMode?: pulumi.Input<string | undefined>;
     /**
      * Text that a `transform` rule appends to the message that `messageRole` selects.
      */
-    instruction?: pulumi.Input<string>;
+    instruction?: pulumi.Input<string | undefined>;
     /**
      * Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
      */
-    messageRole?: pulumi.Input<string>;
+    messageRole?: pulumi.Input<string | undefined>;
     /**
      * Organization-unique rule name, at most 2,048 bytes in UTF-8.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
      */
-    priority?: pulumi.Input<number>;
-    source?: pulumi.Input<string>;
+    priority?: pulumi.Input<number | undefined>;
+    source?: pulumi.Input<string | undefined>;
     /**
      * Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
      */
-    targets?: pulumi.Input<pulumi.Input<inputs.GatewayOptimizationRuleTarget>[]>;
+    targets?: pulumi.Input<pulumi.Input<inputs.GatewayOptimizationRuleTarget>[] | undefined>;
     /**
      * Catalog template of a `builtin` rule. Null for a `user` rule.
      */
-    templateSlug?: pulumi.Input<string>;
+    templateSlug?: pulumi.Input<string | undefined>;
     /**
      * Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
      */
-    triggerPattern?: pulumi.Input<string>;
+    triggerPattern?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -240,7 +251,7 @@ export interface GatewayOptimizationRuleArgs {
     /**
      * `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
      */
-    action?: pulumi.Input<string>;
+    action?: pulumi.Input<string | undefined>;
     /**
      * Catalog category of the rule. One of `promptHygiene`, `toolUse`, `verbosity`, `quality`, or `style`.
      */
@@ -248,15 +259,15 @@ export interface GatewayOptimizationRuleArgs {
     /**
      * Rule description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the Gateway applies the rule. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * What the Gateway does when it cannot evaluate the rule. `failOpen` skips the rule and serves the request. `failClosed` refuses the request. Defaults to `failOpen`.
      */
-    failureMode?: pulumi.Input<string>;
+    failureMode?: pulumi.Input<string | undefined>;
     /**
      * Text that a `transform` rule appends to the message that `messageRole` selects.
      */
@@ -264,21 +275,21 @@ export interface GatewayOptimizationRuleArgs {
     /**
      * Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
      */
-    messageRole?: pulumi.Input<string>;
+    messageRole?: pulumi.Input<string | undefined>;
     /**
      * Organization-unique rule name, at most 2,048 bytes in UTF-8.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
     /**
      * Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
      */
-    targets?: pulumi.Input<pulumi.Input<inputs.GatewayOptimizationRuleTarget>[]>;
+    targets?: pulumi.Input<pulumi.Input<inputs.GatewayOptimizationRuleTarget>[] | undefined>;
     /**
      * Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
      */
-    triggerPattern?: pulumi.Input<string>;
+    triggerPattern?: pulumi.Input<string | undefined>;
 }

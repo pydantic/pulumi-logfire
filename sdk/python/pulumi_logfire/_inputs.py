@@ -63,26 +63,21 @@ __all__ = [
     'SloAlertsSlowChannelAssignmentArgsDict',
 ]
 
-MYPY = False
-
-if not MYPY:
-    class AlertChannelAssignmentArgsDict(TypedDict):
-        channel_id: pulumi.Input[_builtins.str]
-        """
-        ID of the `Channel` to notify.
-        """
-        schedule_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
-        """
-elif False:
-    AlertChannelAssignmentArgsDict: TypeAlias = Mapping[str, Any]
+class AlertChannelAssignmentArgsDict(TypedDict):
+    channel_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `Channel` to notify.
+    """
+    schedule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
+    """
 
 @pulumi.input_type
 class AlertChannelAssignmentArgs:
     def __init__(__self__, *,
                  channel_id: pulumi.Input[_builtins.str],
-                 schedule_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 schedule_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: ID of the `Channel` to notify.
         :param pulumi.Input[_builtins.str] schedule_id: ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
@@ -105,37 +100,34 @@ class AlertChannelAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="scheduleId")
-    def schedule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
         """
         return pulumi.get(self, "schedule_id")
 
     @schedule_id.setter
-    def schedule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_id", value)
 
 
-if not MYPY:
-    class AlertInstancePolicyArgsDict(TypedDict):
-        identity_columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-        """
-        Result columns whose values identify an occurrence. One to 8 unique names of 1 to 128 characters.
-        """
-        missing_behavior: pulumi.Input[_builtins.str]
-        """
-        The close reason of an occurrence that is missing for `missing_runs` runs. One of 'no_longer_matching' or 'expire'.
-        """
-        missing_runs: pulumi.Input[_builtins.int]
-        """
-        Consecutive runs without the occurrence, 1 to 100, before it closes.
-        """
-        pending_runs: pulumi.Input[_builtins.int]
-        """
-        Consecutive matching runs, 1 to 100, before a new occurrence fires.
-        """
-elif False:
-    AlertInstancePolicyArgsDict: TypeAlias = Mapping[str, Any]
+class AlertInstancePolicyArgsDict(TypedDict):
+    identity_columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Result columns whose values identify an occurrence. One to 8 unique names of 1 to 128 characters.
+    """
+    missing_behavior: pulumi.Input[_builtins.str]
+    """
+    The close reason of an occurrence that is missing for `missing_runs` runs. One of 'no_longer_matching' or 'expire'.
+    """
+    missing_runs: pulumi.Input[_builtins.int]
+    """
+    Consecutive runs without the occurrence, 1 to 100, before it closes.
+    """
+    pending_runs: pulumi.Input[_builtins.int]
+    """
+    Consecutive matching runs, 1 to 100, before a new occurrence fires.
+    """
 
 @pulumi.input_type
 class AlertInstancePolicyArgs:
@@ -204,39 +196,36 @@ class AlertInstancePolicyArgs:
         pulumi.set(self, "pending_runs", value)
 
 
-if not MYPY:
-    class ApiKeyGatewayArgsDict(TypedDict):
-        cache_enabled: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        Whether gateway responses are cached. Null inherits the project default.
-        """
-        spending_limit_daily: NotRequired[pulumi.Input[_builtins.int]]
-        """
-        Maximum gateway spend in whole US dollars per day. Null means no limit.
-        """
-        spending_limit_monthly: NotRequired[pulumi.Input[_builtins.int]]
-        """
-        Maximum gateway spend in whole US dollars per month. Null means no limit.
-        """
-        spending_limit_total: NotRequired[pulumi.Input[_builtins.int]]
-        """
-        Maximum lifetime gateway spend in whole US dollars. Null means no limit.
-        """
-        spending_limit_weekly: NotRequired[pulumi.Input[_builtins.int]]
-        """
-        Maximum gateway spend in whole US dollars per week. Null means no limit.
-        """
-elif False:
-    ApiKeyGatewayArgsDict: TypeAlias = Mapping[str, Any]
+class ApiKeyGatewayArgsDict(TypedDict):
+    cache_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether gateway responses are cached. Null inherits the project default.
+    """
+    spending_limit_daily: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum gateway spend in whole US dollars per day. Null means no limit.
+    """
+    spending_limit_monthly: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum gateway spend in whole US dollars per month. Null means no limit.
+    """
+    spending_limit_total: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+    """
+    spending_limit_weekly: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum gateway spend in whole US dollars per week. Null means no limit.
+    """
 
 @pulumi.input_type
 class ApiKeyGatewayArgs:
     def __init__(__self__, *,
-                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None):
+                 cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default.
         :param pulumi.Input[_builtins.int] spending_limit_daily: Maximum gateway spend in whole US dollars per day. Null means no limit.
@@ -257,133 +246,130 @@ class ApiKeyGatewayArgs:
 
     @_builtins.property
     @pulumi.getter(name="cacheEnabled")
-    def cache_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def cache_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether gateway responses are cached. Null inherits the project default.
         """
         return pulumi.get(self, "cache_enabled")
 
     @cache_enabled.setter
-    def cache_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def cache_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "cache_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitDaily")
-    def spending_limit_daily(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_daily(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per day. Null means no limit.
         """
         return pulumi.get(self, "spending_limit_daily")
 
     @spending_limit_daily.setter
-    def spending_limit_daily(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_daily(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_daily", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitMonthly")
-    def spending_limit_monthly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_monthly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per month. Null means no limit.
         """
         return pulumi.get(self, "spending_limit_monthly")
 
     @spending_limit_monthly.setter
-    def spending_limit_monthly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_monthly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_monthly", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitTotal")
-    def spending_limit_total(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_total(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum lifetime gateway spend in whole US dollars. Null means no limit.
         """
         return pulumi.get(self, "spending_limit_total")
 
     @spending_limit_total.setter
-    def spending_limit_total(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_total(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_total", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitWeekly")
-    def spending_limit_weekly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_weekly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per week. Null means no limit.
         """
         return pulumi.get(self, "spending_limit_weekly")
 
     @spending_limit_weekly.setter
-    def spending_limit_weekly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_weekly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_weekly", value)
 
 
-if not MYPY:
-    class ChannelConfigArgsDict(TypedDict):
-        type: pulumi.Input[_builtins.str]
-        """
-        Channel type (`webhook`, `email`, `opsgenie`, `pagerduty`, `pagerduty-integration`, or `slack-integration`).
-        """
-        auth_key: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Opsgenie API key.
-        """
-        base_url: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Opsgenie API base URL, for example `https://api.eu.opsgenie.com` for an EU account. Only for `opsgenie` channels. Omitting it on an existing channel retains the current value; set it to `https://api.opsgenie.com` explicitly to return to the default US endpoint.
-        """
-        channel_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Slack channel ID (for example `C0123456789`) the notifications are posted to. The Logfire Slack bot must already be a member of the channel.
-        """
-        format: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Webhook payload format.
-        """
-        include_agent_prompt: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        Whether Slack issue notifications include the "Ask your agent" MCP prompt line. Defaults to `true` for new Slack channels. Omitting it on an existing channel retains the current setting; set it to `true` explicitly to re-enable the prompt.
-        """
-        install_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of the organization's Slack App or PagerDuty App installation, created by connecting the platform in the Logfire UI (Organization Settings > Connections). The installation must belong to the same organization, be active, and match the channel type.
-        """
-        recipients: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
-        """
-        Email addresses the channel notifies, 1 to 50. Required for `email` channels, which need a Logfire plan with custom email recipients. Logfire normalizes each address, for example by lowercasing its domain. The provider keeps the configured spelling when Logfire stores an equivalent one. A recipient who unsubscribes leaves the channel, and Logfire rejects an update that adds them back until you remove the address from the configuration.
-        """
-        region: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        PagerDuty account region (`us` or `eu`). When omitted, Logfire uses the US Events API endpoint. Only for `pagerduty` channels; a `pagerduty-integration` channel takes its region from the connected account.
-        """
-        routing_key: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        PagerDuty Events API v2 integration routing key. Only for `pagerduty` channels; `pagerduty-integration` channels resolve the key from the installation instead.
-        """
-        service_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Logfire's ID (a UUID) for the PagerDuty service incidents are opened on, as approved for the installation when connecting PagerDuty. This is not PagerDuty's own service ID. Required for `pagerduty-integration` channels.
-        """
-        url: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Webhook URL endpoint.
-        """
-elif False:
-    ChannelConfigArgsDict: TypeAlias = Mapping[str, Any]
+class ChannelConfigArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    Channel type (`webhook`, `email`, `opsgenie`, `pagerduty`, `pagerduty-integration`, or `slack-integration`).
+    """
+    auth_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Opsgenie API key.
+    """
+    base_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Opsgenie API base URL, for example `https://api.eu.opsgenie.com` for an EU account. Only for `opsgenie` channels. Omitting it on an existing channel retains the current value; set it to `https://api.opsgenie.com` explicitly to return to the default US endpoint.
+    """
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Slack channel ID (for example `C0123456789`) the notifications are posted to. The Logfire Slack bot must already be a member of the channel.
+    """
+    format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Webhook payload format.
+    """
+    include_agent_prompt: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether Slack issue notifications include the "Ask your agent" MCP prompt line. Defaults to `true` for new Slack channels. Omitting it on an existing channel retains the current setting; set it to `true` explicitly to re-enable the prompt.
+    """
+    install_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the organization's Slack App or PagerDuty App installation, created by connecting the platform in the Logfire UI (Organization Settings > Connections). The installation must belong to the same organization, be active, and match the channel type.
+    """
+    recipients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Email addresses the channel notifies, 1 to 50. Required for `email` channels, which need a Logfire plan with custom email recipients. Logfire normalizes each address, for example by lowercasing its domain. The provider keeps the configured spelling when Logfire stores an equivalent one. A recipient who unsubscribes leaves the channel, and Logfire rejects an update that adds them back until you remove the address from the configuration.
+    """
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    PagerDuty account region (`us` or `eu`). When omitted, Logfire uses the US Events API endpoint. Only for `pagerduty` channels; a `pagerduty-integration` channel takes its region from the connected account.
+    """
+    routing_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    PagerDuty Events API v2 integration routing key. Only for `pagerduty` channels; `pagerduty-integration` channels resolve the key from the installation instead.
+    """
+    service_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Logfire's ID (a UUID) for the PagerDuty service incidents are opened on, as approved for the installation when connecting PagerDuty. This is not PagerDuty's own service ID. Required for `pagerduty-integration` channels.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Webhook URL endpoint.
+    """
 
 @pulumi.input_type
 class ChannelConfigArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
-                 auth_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 base_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 format: Optional[pulumi.Input[_builtins.str]] = None,
-                 include_agent_prompt: Optional[pulumi.Input[_builtins.bool]] = None,
-                 install_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 recipients: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
-                 routing_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 auth_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 base_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 format: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_agent_prompt: pulumi.Input[Optional[_builtins.bool]] = None,
+                 install_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] type: Channel type (`webhook`, `email`, `opsgenie`, `pagerduty`, `pagerduty-integration`, or `slack-integration`).
         :param pulumi.Input[_builtins.str] auth_key: Opsgenie API key.
@@ -436,165 +422,162 @@ class ChannelConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="authKey")
-    def auth_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def auth_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opsgenie API key.
         """
         return pulumi.get(self, "auth_key")
 
     @auth_key.setter
-    def auth_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def auth_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "auth_key", value)
 
     @_builtins.property
     @pulumi.getter(name="baseUrl")
-    def base_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def base_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opsgenie API base URL, for example `https://api.eu.opsgenie.com` for an EU account. Only for `opsgenie` channels. Omitting it on an existing channel retains the current value; set it to `https://api.opsgenie.com` explicitly to return to the default US endpoint.
         """
         return pulumi.get(self, "base_url")
 
     @base_url.setter
-    def base_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def base_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "base_url", value)
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel ID (for example `C0123456789`) the notifications are posted to. The Logfire Slack bot must already be a member of the channel.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def format(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Webhook payload format.
         """
         return pulumi.get(self, "format")
 
     @format.setter
-    def format(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def format(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "format", value)
 
     @_builtins.property
     @pulumi.getter(name="includeAgentPrompt")
-    def include_agent_prompt(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_agent_prompt(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether Slack issue notifications include the "Ask your agent" MCP prompt line. Defaults to `true` for new Slack channels. Omitting it on an existing channel retains the current setting; set it to `true` explicitly to re-enable the prompt.
         """
         return pulumi.get(self, "include_agent_prompt")
 
     @include_agent_prompt.setter
-    def include_agent_prompt(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_agent_prompt(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_agent_prompt", value)
 
     @_builtins.property
     @pulumi.getter(name="installId")
-    def install_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def install_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the organization's Slack App or PagerDuty App installation, created by connecting the platform in the Logfire UI (Organization Settings > Connections). The installation must belong to the same organization, be active, and match the channel type.
         """
         return pulumi.get(self, "install_id")
 
     @install_id.setter
-    def install_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def install_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "install_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def recipients(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Email addresses the channel notifies, 1 to 50. Required for `email` channels, which need a Logfire plan with custom email recipients. Logfire normalizes each address, for example by lowercasing its domain. The provider keeps the configured spelling when Logfire stores an equivalent one. A recipient who unsubscribes leaves the channel, and Logfire rejects an update that adds them back until you remove the address from the configuration.
         """
         return pulumi.get(self, "recipients")
 
     @recipients.setter
-    def recipients(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "recipients", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         PagerDuty account region (`us` or `eu`). When omitted, Logfire uses the US Events API endpoint. Only for `pagerduty` channels; a `pagerduty-integration` channel takes its region from the connected account.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="routingKey")
-    def routing_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def routing_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         PagerDuty Events API v2 integration routing key. Only for `pagerduty` channels; `pagerduty-integration` channels resolve the key from the installation instead.
         """
         return pulumi.get(self, "routing_key")
 
     @routing_key.setter
-    def routing_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def routing_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "routing_key", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceId")
-    def service_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logfire's ID (a UUID) for the PagerDuty service incidents are opened on, as approved for the installation when connecting PagerDuty. This is not PagerDuty's own service ID. Required for `pagerduty-integration` channels.
         """
         return pulumi.get(self, "service_id")
 
     @service_id.setter
-    def service_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Webhook URL endpoint.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
-if not MYPY:
-    class GatewayEndpointProviderArgsDict(TypedDict):
-        provider_id: pulumi.Input[_builtins.str]
-        """
-        UUID of a `GatewayProvider` in the same organization.
-        """
-        active: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        Whether the Gateway routes to this provider. Defaults to true.
-        """
-        priority: NotRequired[pulumi.Input[_builtins.int]]
-        """
-        The Gateway tries providers with a higher priority first. Providers with the same priority are tried in a random order that follows their weights. Defaults to 0.
-        """
-        weight: NotRequired[pulumi.Input[_builtins.float]]
-        """
-        Positive relative weight among providers with the same priority. Defaults to 1.
-        """
-elif False:
-    GatewayEndpointProviderArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayEndpointProviderArgsDict(TypedDict):
+    provider_id: pulumi.Input[_builtins.str]
+    """
+    UUID of a `GatewayProvider` in the same organization.
+    """
+    active: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the Gateway routes to this provider. Defaults to true.
+    """
+    priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The Gateway tries providers with a higher priority first. Providers with the same priority are tried in a random order that follows their weights. Defaults to 0.
+    """
+    weight: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Positive relative weight among providers with the same priority. Defaults to 1.
+    """
 
 @pulumi.input_type
 class GatewayEndpointProviderArgs:
     def __init__(__self__, *,
                  provider_id: pulumi.Input[_builtins.str],
-                 active: Optional[pulumi.Input[_builtins.bool]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 weight: Optional[pulumi.Input[_builtins.float]] = None):
+                 active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 weight: pulumi.Input[Optional[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.str] provider_id: UUID of a `GatewayProvider` in the same organization.
         :param pulumi.Input[_builtins.bool] active: Whether the Gateway routes to this provider. Defaults to true.
@@ -623,69 +606,66 @@ class GatewayEndpointProviderArgs:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the Gateway routes to this provider. Defaults to true.
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Gateway tries providers with a higher priority first. Providers with the same priority are tried in a random order that follows their weights. Defaults to 0.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def weight(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def weight(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Positive relative weight among providers with the same priority. Defaults to 1.
         """
         return pulumi.get(self, "weight")
 
     @weight.setter
-    def weight(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def weight(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "weight", value)
 
 
-if not MYPY:
-    class GatewayOptimizationRuleTargetArgsDict(TypedDict):
-        endpoint_slug: pulumi.Input[_builtins.str]
-        """
-        Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
-        """
-        agent_name: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Agent name that the request must carry. Omit it to match every agent.
-        """
-        model_pattern: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
-        """
-        system_prompt_pattern: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Regular expression that the system prompt must match. Omit it to match every system prompt.
-        """
-elif False:
-    GatewayOptimizationRuleTargetArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayOptimizationRuleTargetArgsDict(TypedDict):
+    endpoint_slug: pulumi.Input[_builtins.str]
+    """
+    Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
+    """
+    agent_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Agent name that the request must carry. Omit it to match every agent.
+    """
+    model_pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
+    """
+    system_prompt_pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Regular expression that the system prompt must match. Omit it to match every system prompt.
+    """
 
 @pulumi.input_type
 class GatewayOptimizationRuleTargetArgs:
     def __init__(__self__, *,
                  endpoint_slug: pulumi.Input[_builtins.str],
-                 agent_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 model_pattern: Optional[pulumi.Input[_builtins.str]] = None,
-                 system_prompt_pattern: Optional[pulumi.Input[_builtins.str]] = None):
+                 agent_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 model_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 system_prompt_pattern: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] endpoint_slug: Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
         :param pulumi.Input[_builtins.str] agent_name: Agent name that the request must carry. Omit it to match every agent.
@@ -714,53 +694,50 @@ class GatewayOptimizationRuleTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="agentName")
-    def agent_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def agent_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Agent name that the request must carry. Omit it to match every agent.
         """
         return pulumi.get(self, "agent_name")
 
     @agent_name.setter
-    def agent_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def agent_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_name", value)
 
     @_builtins.property
     @pulumi.getter(name="modelPattern")
-    def model_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def model_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
         """
         return pulumi.get(self, "model_pattern")
 
     @model_pattern.setter
-    def model_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def model_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "model_pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="systemPromptPattern")
-    def system_prompt_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def system_prompt_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Regular expression that the system prompt must match. Omit it to match every system prompt.
         """
         return pulumi.get(self, "system_prompt_pattern")
 
     @system_prompt_pattern.setter
-    def system_prompt_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def system_prompt_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "system_prompt_pattern", value)
 
 
-if not MYPY:
-    class GatewayPrebuiltGuardrailSampleMessageArgsDict(TypedDict):
-        content: pulumi.Input[_builtins.str]
-        """
-        Message text. At most 4000 characters.
-        """
-        role: pulumi.Input[_builtins.str]
-        """
-        Message role: `system`, `user`, `assistant`, or `tool`.
-        """
-elif False:
-    GatewayPrebuiltGuardrailSampleMessageArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayPrebuiltGuardrailSampleMessageArgsDict(TypedDict):
+    content: pulumi.Input[_builtins.str]
+    """
+    Message text. At most 4000 characters.
+    """
+    role: pulumi.Input[_builtins.str]
+    """
+    Message role: `system`, `user`, `assistant`, or `tool`.
+    """
 
 @pulumi.input_type
 class GatewayPrebuiltGuardrailSampleMessageArgs:
@@ -799,24 +776,21 @@ class GatewayPrebuiltGuardrailSampleMessageArgs:
         pulumi.set(self, "role", value)
 
 
-if not MYPY:
-    class GatewayPrebuiltGuardrailTargetArgsDict(TypedDict):
-        action: pulumi.Input[_builtins.str]
-        """
-        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
-        """
-        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
-        """
-elif False:
-    GatewayPrebuiltGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayPrebuiltGuardrailTargetArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    """
+    What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+    """
+    endpoint_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+    """
 
 @pulumi.input_type
 class GatewayPrebuiltGuardrailTargetArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
-                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 endpoint_slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
         :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
@@ -839,35 +813,32 @@ class GatewayPrebuiltGuardrailTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="endpointSlug")
-    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def endpoint_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
         """
         return pulumi.get(self, "endpoint_slug")
 
     @endpoint_slug.setter
-    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def endpoint_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint_slug", value)
 
 
-if not MYPY:
-    class GatewayPresidioGuardrailOperatorArgsDict(TypedDict):
-        type: pulumi.Input[_builtins.str]
-        """
-        `redact` removes the entity. `replace` puts `new_value` in its place.
-        """
-        new_value: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Replacement text. Required when `type` is `replace`, and not allowed otherwise.
-        """
-elif False:
-    GatewayPresidioGuardrailOperatorArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayPresidioGuardrailOperatorArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    `redact` removes the entity. `replace` puts `new_value` in its place.
+    """
+    new_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Replacement text. Required when `type` is `replace`, and not allowed otherwise.
+    """
 
 @pulumi.input_type
 class GatewayPresidioGuardrailOperatorArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
-                 new_value: Optional[pulumi.Input[_builtins.str]] = None):
+                 new_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] type: `redact` removes the entity. `replace` puts `new_value` in its place.
         :param pulumi.Input[_builtins.str] new_value: Replacement text. Required when `type` is `replace`, and not allowed otherwise.
@@ -890,35 +861,32 @@ class GatewayPresidioGuardrailOperatorArgs:
 
     @_builtins.property
     @pulumi.getter(name="newValue")
-    def new_value(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def new_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Replacement text. Required when `type` is `replace`, and not allowed otherwise.
         """
         return pulumi.get(self, "new_value")
 
     @new_value.setter
-    def new_value(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def new_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "new_value", value)
 
 
-if not MYPY:
-    class GatewayPresidioGuardrailTargetArgsDict(TypedDict):
-        action: pulumi.Input[_builtins.str]
-        """
-        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
-        """
-        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
-        """
-elif False:
-    GatewayPresidioGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayPresidioGuardrailTargetArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    """
+    What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+    """
+    endpoint_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+    """
 
 @pulumi.input_type
 class GatewayPresidioGuardrailTargetArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
-                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 endpoint_slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
         :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
@@ -941,29 +909,26 @@ class GatewayPresidioGuardrailTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="endpointSlug")
-    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def endpoint_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
         """
         return pulumi.get(self, "endpoint_slug")
 
     @endpoint_slug.setter
-    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def endpoint_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint_slug", value)
 
 
-if not MYPY:
-    class GatewayRegexGuardrailSampleMessageArgsDict(TypedDict):
-        content: pulumi.Input[_builtins.str]
-        """
-        Message text. At most 20000 characters.
-        """
-        role: pulumi.Input[_builtins.str]
-        """
-        Message role: `system`, `user`, `assistant`, or `tool`.
-        """
-elif False:
-    GatewayRegexGuardrailSampleMessageArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayRegexGuardrailSampleMessageArgsDict(TypedDict):
+    content: pulumi.Input[_builtins.str]
+    """
+    Message text. At most 20000 characters.
+    """
+    role: pulumi.Input[_builtins.str]
+    """
+    Message role: `system`, `user`, `assistant`, or `tool`.
+    """
 
 @pulumi.input_type
 class GatewayRegexGuardrailSampleMessageArgs:
@@ -1002,24 +967,21 @@ class GatewayRegexGuardrailSampleMessageArgs:
         pulumi.set(self, "role", value)
 
 
-if not MYPY:
-    class GatewayRegexGuardrailTargetArgsDict(TypedDict):
-        action: pulumi.Input[_builtins.str]
-        """
-        What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
-        """
-        endpoint_slug: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
-        """
-elif False:
-    GatewayRegexGuardrailTargetArgsDict: TypeAlias = Mapping[str, Any]
+class GatewayRegexGuardrailTargetArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    """
+    What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
+    """
+    endpoint_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
+    """
 
 @pulumi.input_type
 class GatewayRegexGuardrailTargetArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
-                 endpoint_slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 endpoint_slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: What the Gateway does on a match: `observe`, `flag`, `redact`, or `block`. Every action other than `observe` needs a plan with guardrail enforcement.
         :param pulumi.Input[_builtins.str] endpoint_slug: Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
@@ -1042,29 +1004,26 @@ class GatewayRegexGuardrailTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="endpointSlug")
-    def endpoint_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def endpoint_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
         """
         return pulumi.get(self, "endpoint_slug")
 
     @endpoint_slug.setter
-    def endpoint_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def endpoint_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint_slug", value)
 
 
-if not MYPY:
-    class GroupMappingsMappingArgsDict(TypedDict):
-        group_id: pulumi.Input[_builtins.str]
-        """
-        The identity-provider group ID. Each group ID appears once.
-        """
-        organization_roles: pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleArgsDict']]]
-        """
-        The roles that members of the group get in organizations.
-        """
-elif False:
-    GroupMappingsMappingArgsDict: TypeAlias = Mapping[str, Any]
+class GroupMappingsMappingArgsDict(TypedDict):
+    group_id: pulumi.Input[_builtins.str]
+    """
+    The identity-provider group ID. Each group ID appears once.
+    """
+    organization_roles: pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleArgsDict']]]
+    """
+    The roles that members of the group get in organizations.
+    """
 
 @pulumi.input_type
 class GroupMappingsMappingArgs:
@@ -1103,29 +1062,26 @@ class GroupMappingsMappingArgs:
         pulumi.set(self, "organization_roles", value)
 
 
-if not MYPY:
-    class GroupMappingsMappingOrganizationRoleArgsDict(TypedDict):
-        organization: pulumi.Input[_builtins.str]
-        """
-        The organization name. The organization must exist.
-        """
-        role: pulumi.Input[_builtins.str]
-        """
-        The built-in or custom organization role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
-        """
-        project_roles: NotRequired[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgsDict']]]]
-        """
-        The roles that members of the group get in projects of this organization. Only listed projects are managed. Omit it or use an empty list for none.
-        """
-elif False:
-    GroupMappingsMappingOrganizationRoleArgsDict: TypeAlias = Mapping[str, Any]
+class GroupMappingsMappingOrganizationRoleArgsDict(TypedDict):
+    organization: pulumi.Input[_builtins.str]
+    """
+    The organization name. The organization must exist.
+    """
+    role: pulumi.Input[_builtins.str]
+    """
+    The built-in or custom organization role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
+    """
+    project_roles: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgsDict']]]]]
+    """
+    The roles that members of the group get in projects of this organization. Only listed projects are managed. Omit it or use an empty list for none.
+    """
 
 @pulumi.input_type
 class GroupMappingsMappingOrganizationRoleArgs:
     def __init__(__self__, *,
                  organization: pulumi.Input[_builtins.str],
                  role: pulumi.Input[_builtins.str],
-                 project_roles: Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]] = None):
+                 project_roles: pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] organization: The organization name. The organization must exist.
         :param pulumi.Input[_builtins.str] role: The built-in or custom organization role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
@@ -1162,29 +1118,26 @@ class GroupMappingsMappingOrganizationRoleArgs:
 
     @_builtins.property
     @pulumi.getter(name="projectRoles")
-    def project_roles(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]]:
+    def project_roles(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]]:
         """
         The roles that members of the group get in projects of this organization. Only listed projects are managed. Omit it or use an empty list for none.
         """
         return pulumi.get(self, "project_roles")
 
     @project_roles.setter
-    def project_roles(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]]):
+    def project_roles(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingOrganizationRoleProjectRoleArgs']]]]):
         pulumi.set(self, "project_roles", value)
 
 
-if not MYPY:
-    class GroupMappingsMappingOrganizationRoleProjectRoleArgsDict(TypedDict):
-        project: pulumi.Input[_builtins.str]
-        """
-        The project name. The project must exist in the organization.
-        """
-        role: pulumi.Input[_builtins.str]
-        """
-        The built-in or custom project role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
-        """
-elif False:
-    GroupMappingsMappingOrganizationRoleProjectRoleArgsDict: TypeAlias = Mapping[str, Any]
+class GroupMappingsMappingOrganizationRoleProjectRoleArgsDict(TypedDict):
+    project: pulumi.Input[_builtins.str]
+    """
+    The project name. The project must exist in the organization.
+    """
+    role: pulumi.Input[_builtins.str]
+    """
+    The built-in or custom project role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
+    """
 
 @pulumi.input_type
 class GroupMappingsMappingOrganizationRoleProjectRoleArgs:
@@ -1223,22 +1176,19 @@ class GroupMappingsMappingOrganizationRoleProjectRoleArgs:
         pulumi.set(self, "role", value)
 
 
-if not MYPY:
-    class ScheduleWindowArgsDict(TypedDict):
-        days: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
-        """
-        ISO weekday numbers: `1` is Monday and `7` is Sunday.
-        """
-        end_time: pulumi.Input[_builtins.str]
-        """
-        End of the window, as 24-hour `HH:MM` or `HH:MM:SS` in `timezone`. A read keeps your spelling when it denotes the same time, and shows seconds only when they are not zero.
-        """
-        start_time: pulumi.Input[_builtins.str]
-        """
-        Start of the window, as 24-hour `HH:MM` or `HH:MM:SS` in `timezone`. A read keeps your spelling when it denotes the same time, and shows seconds only when they are not zero.
-        """
-elif False:
-    ScheduleWindowArgsDict: TypeAlias = Mapping[str, Any]
+class ScheduleWindowArgsDict(TypedDict):
+    days: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
+    """
+    ISO weekday numbers: `1` is Monday and `7` is Sunday.
+    """
+    end_time: pulumi.Input[_builtins.str]
+    """
+    End of the window, as 24-hour `HH:MM` or `HH:MM:SS` in `timezone`. A read keeps your spelling when it denotes the same time, and shows seconds only when they are not zero.
+    """
+    start_time: pulumi.Input[_builtins.str]
+    """
+    Start of the window, as 24-hour `HH:MM` or `HH:MM:SS` in `timezone`. A read keeps your spelling when it denotes the same time, and shows seconds only when they are not zero.
+    """
 
 @pulumi.input_type
 class ScheduleWindowArgs:
@@ -1292,29 +1242,26 @@ class ScheduleWindowArgs:
         pulumi.set(self, "start_time", value)
 
 
-if not MYPY:
-    class SloAlertsArgsDict(TypedDict):
-        fast: NotRequired[pulumi.Input['SloAlertsFastArgsDict']]
-        """
-        The `fast` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
-        """
-        medium: NotRequired[pulumi.Input['SloAlertsMediumArgsDict']]
-        """
-        The `medium` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
-        """
-        slow: NotRequired[pulumi.Input['SloAlertsSlowArgsDict']]
-        """
-        The `slow` burn-rate tier's alert (severity `ticket`). Omit it to leave that alert's channels as they are.
-        """
-elif False:
-    SloAlertsArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsArgsDict(TypedDict):
+    fast: NotRequired[pulumi.Input[Optional['SloAlertsFastArgsDict']]]
+    """
+    The `fast` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
+    """
+    medium: NotRequired[pulumi.Input[Optional['SloAlertsMediumArgsDict']]]
+    """
+    The `medium` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
+    """
+    slow: NotRequired[pulumi.Input[Optional['SloAlertsSlowArgsDict']]]
+    """
+    The `slow` burn-rate tier's alert (severity `ticket`). Omit it to leave that alert's channels as they are.
+    """
 
 @pulumi.input_type
 class SloAlertsArgs:
     def __init__(__self__, *,
-                 fast: Optional[pulumi.Input['SloAlertsFastArgs']] = None,
-                 medium: Optional[pulumi.Input['SloAlertsMediumArgs']] = None,
-                 slow: Optional[pulumi.Input['SloAlertsSlowArgs']] = None):
+                 fast: pulumi.Input[Optional['SloAlertsFastArgs']] = None,
+                 medium: pulumi.Input[Optional['SloAlertsMediumArgs']] = None,
+                 slow: pulumi.Input[Optional['SloAlertsSlowArgs']] = None):
         """
         :param pulumi.Input['SloAlertsFastArgs'] fast: The `fast` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
         :param pulumi.Input['SloAlertsMediumArgs'] medium: The `medium` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
@@ -1329,69 +1276,66 @@ class SloAlertsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def fast(self) -> Optional[pulumi.Input['SloAlertsFastArgs']]:
+    def fast(self) -> pulumi.Input[Optional['SloAlertsFastArgs']]:
         """
         The `fast` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
         """
         return pulumi.get(self, "fast")
 
     @fast.setter
-    def fast(self, value: Optional[pulumi.Input['SloAlertsFastArgs']]):
+    def fast(self, value: pulumi.Input[Optional['SloAlertsFastArgs']]):
         pulumi.set(self, "fast", value)
 
     @_builtins.property
     @pulumi.getter
-    def medium(self) -> Optional[pulumi.Input['SloAlertsMediumArgs']]:
+    def medium(self) -> pulumi.Input[Optional['SloAlertsMediumArgs']]:
         """
         The `medium` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
         """
         return pulumi.get(self, "medium")
 
     @medium.setter
-    def medium(self, value: Optional[pulumi.Input['SloAlertsMediumArgs']]):
+    def medium(self, value: pulumi.Input[Optional['SloAlertsMediumArgs']]):
         pulumi.set(self, "medium", value)
 
     @_builtins.property
     @pulumi.getter
-    def slow(self) -> Optional[pulumi.Input['SloAlertsSlowArgs']]:
+    def slow(self) -> pulumi.Input[Optional['SloAlertsSlowArgs']]:
         """
         The `slow` burn-rate tier's alert (severity `ticket`). Omit it to leave that alert's channels as they are.
         """
         return pulumi.get(self, "slow")
 
     @slow.setter
-    def slow(self, value: Optional[pulumi.Input['SloAlertsSlowArgs']]):
+    def slow(self, value: pulumi.Input[Optional['SloAlertsSlowArgs']]):
         pulumi.set(self, "slow", value)
 
 
-if not MYPY:
-    class SloAlertsFastArgsDict(TypedDict):
-        alert_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
-        """
-        channel_assignments: NotRequired[pulumi.Input[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgsDict']]]]
-        """
-        Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
-        """
-        severity: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
-        """
-        viable: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
-        """
-elif False:
-    SloAlertsFastArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsFastArgsDict(TypedDict):
+    alert_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
+    """
+    channel_assignments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgsDict']]]]]
+    """
+    Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
+    """
+    severity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
+    """
+    viable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
+    """
 
 @pulumi.input_type
 class SloAlertsFastArgs:
     def __init__(__self__, *,
-                 alert_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 viable: Optional[pulumi.Input[_builtins.bool]] = None):
+                 alert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 viable: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] alert_id: ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         :param pulumi.Input[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]] channel_assignments: Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
@@ -1409,71 +1353,68 @@ class SloAlertsFastArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertId")
-    def alert_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         """
         return pulumi.get(self, "alert_id")
 
     @alert_id.setter
-    def alert_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_id", value)
 
     @_builtins.property
     @pulumi.getter(name="channelAssignments")
-    def channel_assignments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]]:
+    def channel_assignments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]]:
         """
         Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
         """
         return pulumi.get(self, "channel_assignments")
 
     @channel_assignments.setter
-    def channel_assignments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]]):
+    def channel_assignments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsFastChannelAssignmentArgs']]]]):
         pulumi.set(self, "channel_assignments", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def severity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def severity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity", value)
 
     @_builtins.property
     @pulumi.getter
-    def viable(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def viable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
         """
         return pulumi.get(self, "viable")
 
     @viable.setter
-    def viable(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def viable(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "viable", value)
 
 
-if not MYPY:
-    class SloAlertsFastChannelAssignmentArgsDict(TypedDict):
-        channel_id: pulumi.Input[_builtins.str]
-        """
-        ID of the `Channel` to notify.
-        """
-        schedule_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
-        """
-elif False:
-    SloAlertsFastChannelAssignmentArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsFastChannelAssignmentArgsDict(TypedDict):
+    channel_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `Channel` to notify.
+    """
+    schedule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
+    """
 
 @pulumi.input_type
 class SloAlertsFastChannelAssignmentArgs:
     def __init__(__self__, *,
                  channel_id: pulumi.Input[_builtins.str],
-                 schedule_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 schedule_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: ID of the `Channel` to notify.
         :param pulumi.Input[_builtins.str] schedule_id: ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
@@ -1496,45 +1437,42 @@ class SloAlertsFastChannelAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="scheduleId")
-    def schedule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
         """
         return pulumi.get(self, "schedule_id")
 
     @schedule_id.setter
-    def schedule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_id", value)
 
 
-if not MYPY:
-    class SloAlertsMediumArgsDict(TypedDict):
-        alert_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
-        """
-        channel_assignments: NotRequired[pulumi.Input[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgsDict']]]]
-        """
-        Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
-        """
-        severity: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
-        """
-        viable: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
-        """
-elif False:
-    SloAlertsMediumArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsMediumArgsDict(TypedDict):
+    alert_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
+    """
+    channel_assignments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgsDict']]]]]
+    """
+    Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
+    """
+    severity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
+    """
+    viable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
+    """
 
 @pulumi.input_type
 class SloAlertsMediumArgs:
     def __init__(__self__, *,
-                 alert_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 viable: Optional[pulumi.Input[_builtins.bool]] = None):
+                 alert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 viable: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] alert_id: ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         :param pulumi.Input[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]] channel_assignments: Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
@@ -1552,71 +1490,68 @@ class SloAlertsMediumArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertId")
-    def alert_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         """
         return pulumi.get(self, "alert_id")
 
     @alert_id.setter
-    def alert_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_id", value)
 
     @_builtins.property
     @pulumi.getter(name="channelAssignments")
-    def channel_assignments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]]:
+    def channel_assignments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]]:
         """
         Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
         """
         return pulumi.get(self, "channel_assignments")
 
     @channel_assignments.setter
-    def channel_assignments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]]):
+    def channel_assignments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsMediumChannelAssignmentArgs']]]]):
         pulumi.set(self, "channel_assignments", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def severity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def severity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity", value)
 
     @_builtins.property
     @pulumi.getter
-    def viable(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def viable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
         """
         return pulumi.get(self, "viable")
 
     @viable.setter
-    def viable(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def viable(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "viable", value)
 
 
-if not MYPY:
-    class SloAlertsMediumChannelAssignmentArgsDict(TypedDict):
-        channel_id: pulumi.Input[_builtins.str]
-        """
-        ID of the `Channel` to notify.
-        """
-        schedule_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
-        """
-elif False:
-    SloAlertsMediumChannelAssignmentArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsMediumChannelAssignmentArgsDict(TypedDict):
+    channel_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `Channel` to notify.
+    """
+    schedule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
+    """
 
 @pulumi.input_type
 class SloAlertsMediumChannelAssignmentArgs:
     def __init__(__self__, *,
                  channel_id: pulumi.Input[_builtins.str],
-                 schedule_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 schedule_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: ID of the `Channel` to notify.
         :param pulumi.Input[_builtins.str] schedule_id: ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
@@ -1639,45 +1574,42 @@ class SloAlertsMediumChannelAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="scheduleId")
-    def schedule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
         """
         return pulumi.get(self, "schedule_id")
 
     @schedule_id.setter
-    def schedule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_id", value)
 
 
-if not MYPY:
-    class SloAlertsSlowArgsDict(TypedDict):
-        alert_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
-        """
-        channel_assignments: NotRequired[pulumi.Input[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgsDict']]]]
-        """
-        Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
-        """
-        severity: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
-        """
-        viable: NotRequired[pulumi.Input[_builtins.bool]]
-        """
-        False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
-        """
-elif False:
-    SloAlertsSlowArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsSlowArgsDict(TypedDict):
+    alert_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
+    """
+    channel_assignments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgsDict']]]]]
+    """
+    Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
+    """
+    severity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
+    """
+    viable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
+    """
 
 @pulumi.input_type
 class SloAlertsSlowArgs:
     def __init__(__self__, *,
-                 alert_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 viable: Optional[pulumi.Input[_builtins.bool]] = None):
+                 alert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 viable: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] alert_id: ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         :param pulumi.Input[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]] channel_assignments: Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
@@ -1695,71 +1627,68 @@ class SloAlertsSlowArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertId")
-    def alert_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
         """
         return pulumi.get(self, "alert_id")
 
     @alert_id.setter
-    def alert_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_id", value)
 
     @_builtins.property
     @pulumi.getter(name="channelAssignments")
-    def channel_assignments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]]:
+    def channel_assignments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]]:
         """
         Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
         """
         return pulumi.get(self, "channel_assignments")
 
     @channel_assignments.setter
-    def channel_assignments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]]):
+    def channel_assignments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SloAlertsSlowChannelAssignmentArgs']]]]):
         pulumi.set(self, "channel_assignments", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def severity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def severity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity", value)
 
     @_builtins.property
     @pulumi.getter
-    def viable(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def viable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         False when the tier cannot fire at the SLO's `target_percent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
         """
         return pulumi.get(self, "viable")
 
     @viable.setter
-    def viable(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def viable(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "viable", value)
 
 
-if not MYPY:
-    class SloAlertsSlowChannelAssignmentArgsDict(TypedDict):
-        channel_id: pulumi.Input[_builtins.str]
-        """
-        ID of the `Channel` to notify.
-        """
-        schedule_id: NotRequired[pulumi.Input[_builtins.str]]
-        """
-        ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
-        """
-elif False:
-    SloAlertsSlowChannelAssignmentArgsDict: TypeAlias = Mapping[str, Any]
+class SloAlertsSlowChannelAssignmentArgsDict(TypedDict):
+    channel_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `Channel` to notify.
+    """
+    schedule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
+    """
 
 @pulumi.input_type
 class SloAlertsSlowChannelAssignmentArgs:
     def __init__(__self__, *,
                  channel_id: pulumi.Input[_builtins.str],
-                 schedule_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 schedule_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: ID of the `Channel` to notify.
         :param pulumi.Input[_builtins.str] schedule_id: ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
@@ -1782,14 +1711,14 @@ class SloAlertsSlowChannelAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="scheduleId")
-    def schedule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a `Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
         """
         return pulumi.get(self, "schedule_id")
 
     @schedule_id.setter
-    def schedule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_id", value)
 
 

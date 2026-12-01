@@ -41,6 +41,17 @@ export class GatewayApiKey extends pulumi.CustomResource {
         return new GatewayApiKey(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GatewayApiKey resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayApiKeyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/gatewayApiKey:GatewayApiKey", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayApiKey:GatewayApiKey';
 
@@ -161,55 +172,55 @@ export class GatewayApiKey extends pulumi.CustomResource {
  * Input properties used for looking up and filtering GatewayApiKey resources.
  */
 export interface GatewayApiKeyState {
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
      */
-    cacheEnabled?: pulumi.Input<boolean>;
+    cacheEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Timestamp when the key was created.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Free-form description. Can be updated in place; setting it to null clears it.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Display name for the key. Can be updated in place.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * UUID of the project the key proxies for. Gateway keys always require a project. Changing it replaces the key.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * Name of the project the key proxies for.
      */
-    projectName?: pulumi.Input<string>;
+    projectName?: pulumi.Input<string | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per day. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitDaily?: pulumi.Input<number>;
+    spendingLimitDaily?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per month. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitMonthly?: pulumi.Input<number>;
+    spendingLimitMonthly?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per lifetime. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitTotal?: pulumi.Input<number>;
+    spendingLimitTotal?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per week. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitWeekly?: pulumi.Input<number>;
+    spendingLimitWeekly?: pulumi.Input<number | undefined>;
     /**
      * The plaintext gateway API key. Only returned on creation; never returned again by the API.
      */
-    token?: pulumi.Input<string>;
+    token?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -219,19 +230,19 @@ export interface GatewayApiKeyArgs {
     /**
      * Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
      */
-    cacheEnabled?: pulumi.Input<boolean>;
+    cacheEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Free-form description. Can be updated in place; setting it to null clears it.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Display name for the key. Can be updated in place.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * UUID of the project the key proxies for. Gateway keys always require a project. Changing it replaces the key.
      */
@@ -239,17 +250,17 @@ export interface GatewayApiKeyArgs {
     /**
      * Maximum gateway spend in whole US dollars per day. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitDaily?: pulumi.Input<number>;
+    spendingLimitDaily?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per month. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitMonthly?: pulumi.Input<number>;
+    spendingLimitMonthly?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per lifetime. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitTotal?: pulumi.Input<number>;
+    spendingLimitTotal?: pulumi.Input<number | undefined>;
     /**
      * Maximum gateway spend in whole US dollars per week. Null means no limit. Can be updated in place; setting it to null clears it.
      */
-    spendingLimitWeekly?: pulumi.Input<number>;
+    spendingLimitWeekly?: pulumi.Input<number | undefined>;
 }

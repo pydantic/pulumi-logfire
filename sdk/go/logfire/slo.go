@@ -424,6 +424,12 @@ func (SloState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sloState)(nil)).Elem()
 }
 
+// SloExists checks whether an existing Slo resource with the given ID exists.
+func SloExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SloState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/slo:Slo", id, state, "", opts...)
+}
+
 type sloArgs struct {
 	Alerts *SloAlerts `pulumi:"alerts"`
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.

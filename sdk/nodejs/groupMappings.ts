@@ -99,6 +99,17 @@ export class GroupMappings extends pulumi.CustomResource {
         return new GroupMappings(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GroupMappings resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GroupMappingsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/groupMappings:GroupMappings", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/groupMappings:GroupMappings';
 
@@ -157,11 +168,11 @@ export interface GroupMappingsState {
     /**
      * 'active' when sign-in uses the stored mapping. 'overridden_by_environment' when the Helm value `groupOrganizationMapping` is set, which makes the stored mapping unused.
      */
-    apiMappingStatus?: pulumi.Input<string>;
+    apiMappingStatus?: pulumi.Input<string | undefined>;
     /**
      * The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
      */
-    mappings?: pulumi.Input<pulumi.Input<inputs.GroupMappingsMapping>[]>;
+    mappings?: pulumi.Input<pulumi.Input<inputs.GroupMappingsMapping>[] | undefined>;
 }
 
 /**

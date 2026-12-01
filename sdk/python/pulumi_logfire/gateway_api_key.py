@@ -20,16 +20,17 @@ __all__ = ['GatewayApiKeyArgs', 'GatewayApiKey']
 class GatewayApiKeyArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
-                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None):
+                 cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a GatewayApiKey resource.
+
         :param pulumi.Input[_builtins.str] project_id: UUID of the project the key proxies for. Gateway keys always require a project. Changing it replaces the key.
         :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         :param pulumi.Input[_builtins.str] description: Free-form description. Can be updated in place; setting it to null clears it.
@@ -72,119 +73,120 @@ class GatewayApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="cacheEnabled")
-    def cache_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def cache_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         """
         return pulumi.get(self, "cache_enabled")
 
     @cache_enabled.setter
-    def cache_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def cache_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "cache_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-form description. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="expiresAt")
-    def expires_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key.
         """
         return pulumi.get(self, "expires_at")
 
     @expires_at.setter
-    def expires_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expires_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name for the key. Can be updated in place.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitDaily")
-    def spending_limit_daily(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_daily(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per day. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_daily")
 
     @spending_limit_daily.setter
-    def spending_limit_daily(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_daily(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_daily", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitMonthly")
-    def spending_limit_monthly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_monthly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per month. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_monthly")
 
     @spending_limit_monthly.setter
-    def spending_limit_monthly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_monthly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_monthly", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitTotal")
-    def spending_limit_total(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_total(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per lifetime. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_total")
 
     @spending_limit_total.setter
-    def spending_limit_total(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_total(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_total", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitWeekly")
-    def spending_limit_weekly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_weekly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per week. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_weekly")
 
     @spending_limit_weekly.setter
-    def spending_limit_weekly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_weekly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_weekly", value)
 
 
 @pulumi.input_type
 class _GatewayApiKeyState:
     def __init__(__self__, *,
-                 active: Optional[pulumi.Input[_builtins.bool]] = None,
-                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None,
-                 token: Optional[pulumi.Input[_builtins.str]] = None):
+                 active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayApiKey resources.
+
         :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the key was created.
         :param pulumi.Input[_builtins.str] description: Free-form description. Can be updated in place; setting it to null clears it.
@@ -227,155 +229,155 @@ class _GatewayApiKeyState:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter(name="cacheEnabled")
-    def cache_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def cache_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         """
         return pulumi.get(self, "cache_enabled")
 
     @cache_enabled.setter
-    def cache_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def cache_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "cache_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timestamp when the key was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-form description. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="expiresAt")
-    def expires_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key.
         """
         return pulumi.get(self, "expires_at")
 
     @expires_at.setter
-    def expires_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expires_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name for the key. Can be updated in place.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the project the key proxies for. Gateway keys always require a project. Changing it replaces the key.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="projectName")
-    def project_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the project the key proxies for.
         """
         return pulumi.get(self, "project_name")
 
     @project_name.setter
-    def project_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_name", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitDaily")
-    def spending_limit_daily(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_daily(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per day. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_daily")
 
     @spending_limit_daily.setter
-    def spending_limit_daily(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_daily(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_daily", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitMonthly")
-    def spending_limit_monthly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_monthly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per month. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_monthly")
 
     @spending_limit_monthly.setter
-    def spending_limit_monthly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_monthly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_monthly", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitTotal")
-    def spending_limit_total(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_total(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per lifetime. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_total")
 
     @spending_limit_total.setter
-    def spending_limit_total(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_total(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_total", value)
 
     @_builtins.property
     @pulumi.getter(name="spendingLimitWeekly")
-    def spending_limit_weekly(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def spending_limit_weekly(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum gateway spend in whole US dollars per week. Null means no limit. Can be updated in place; setting it to null clears it.
         """
         return pulumi.get(self, "spending_limit_weekly")
 
     @spending_limit_weekly.setter
-    def spending_limit_weekly(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def spending_limit_weekly(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "spending_limit_weekly", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The plaintext gateway API key. Only returned on creation; never returned again by the API.
         """
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
 
@@ -385,15 +387,15 @@ class GatewayApiKey(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None,
+                 cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages a project-scoped AI Gateway API key (`project:gateway_proxy` scope). Do not confuse this with `GatewayProvider`, which configures an upstream LLM provider credential. The provider credential needs `organization:create_api_key` plus `project:gateway_proxy` delegation; a project-scoped operator key for this is minted from the organization-level API keys page with the project selected. On self-hosted Logfire v2026-11-27.01 or newer, a provider with `organization` set exchanges its `instance:admin` key for those scopes automatically.
@@ -417,6 +419,7 @@ class GatewayApiKey(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/gatewayApiKey:GatewayApiKey example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -459,6 +462,7 @@ class GatewayApiKey(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayApiKey:GatewayApiKey example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param GatewayApiKeyArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -474,15 +478,15 @@ class GatewayApiKey(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None,
+                 cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+                 spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -519,19 +523,19 @@ class GatewayApiKey(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            active: Optional[pulumi.Input[_builtins.bool]] = None,
-            cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            project_name: Optional[pulumi.Input[_builtins.str]] = None,
-            spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
-            spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
-            spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
-            spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None,
-            token: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayApiKey':
+            active: pulumi.Input[Optional[_builtins.bool]] = None,
+            cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None) -> 'GatewayApiKey':
         """
         Get an existing GatewayApiKey resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -570,6 +574,38 @@ class GatewayApiKey(pulumi.CustomResource):
         __props__.__dict__["spending_limit_weekly"] = spending_limit_weekly
         __props__.__dict__["token"] = token
         return GatewayApiKey(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            active: pulumi.Input[Optional[_builtins.bool]] = None,
+            cache_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            spending_limit_daily: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_monthly: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_total: pulumi.Input[Optional[_builtins.int]] = None,
+            spending_limit_weekly: pulumi.Input[Optional[_builtins.int]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["active"] = active
+        __props__["cacheEnabled"] = cache_enabled
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["expiresAt"] = expires_at
+        __props__["name"] = name
+        __props__["projectId"] = project_id
+        __props__["projectName"] = project_name
+        __props__["spendingLimitDaily"] = spending_limit_daily
+        __props__["spendingLimitMonthly"] = spending_limit_monthly
+        __props__["spendingLimitTotal"] = spending_limit_total
+        __props__["spendingLimitWeekly"] = spending_limit_weekly
+        __props__["token"] = token
+        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayApiKey:GatewayApiKey', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

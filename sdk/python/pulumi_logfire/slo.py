@@ -26,18 +26,19 @@ class SloArgs:
                  scope_value: pulumi.Input[_builtins.str],
                  target_percent: pulumi.Input[_builtins.str],
                  total_query: pulumi.Input[_builtins.str],
-                 alerts: Optional[pulumi.Input['SloAlertsArgs']] = None,
-                 bad_query: Optional[pulumi.Input[_builtins.str]] = None,
-                 comparison: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metric_aggregation: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_kind: Optional[pulumi.Input[_builtins.str]] = None,
-                 source: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None):
+                 alerts: pulumi.Input[Optional['SloAlertsArgs']] = None,
+                 bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Slo resource.
+
         :param pulumi.Input[_builtins.str] project_id: Project ID (UUID) used for SLO API paths.
         :param pulumi.Input[_builtins.str] rolling_window: Rolling evaluation window as a duration string (e.g. `"24h"`, `"30d"`). Must be between 1h and 90d. The API enforces a lower effective cap: the window cannot exceed your subscription plan's maximum SLO window, nor the project's data retention for the SLO source (`records` or `metrics`) — a longer window would compute against missing data. Requests over either cap are rejected with a validation error.
         :param pulumi.Input[_builtins.str] scope_value: The service name (`scope_kind = "service"`) or provider slug like `openai` (`scope_kind = "provider"`). Changing it forces a new SLO.
@@ -141,142 +142,143 @@ class SloArgs:
 
     @_builtins.property
     @pulumi.getter
-    def alerts(self) -> Optional[pulumi.Input['SloAlertsArgs']]:
+    def alerts(self) -> pulumi.Input[Optional['SloAlertsArgs']]:
         return pulumi.get(self, "alerts")
 
     @alerts.setter
-    def alerts(self, value: Optional[pulumi.Input['SloAlertsArgs']]):
+    def alerts(self, value: pulumi.Input[Optional['SloAlertsArgs']]):
         pulumi.set(self, "alerts", value)
 
     @_builtins.property
     @pulumi.getter(name="badQuery")
-    def bad_query(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bad_query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         """
         return pulumi.get(self, "bad_query")
 
     @bad_query.setter
-    def bad_query(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bad_query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bad_query", value)
 
     @_builtins.property
     @pulumi.getter
-    def comparison(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def comparison(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         """
         return pulumi.get(self, "comparison")
 
     @comparison.setter
-    def comparison(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def comparison(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "comparison", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SLO description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def environments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deployment environments the SLO is scoped to. Omit to cover all environments.
         """
         return pulumi.get(self, "environments")
 
     @environments.setter
-    def environments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter(name="metricAggregation")
-    def metric_aggregation(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metric_aggregation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How a `metrics` SLO aggregates its SLI: `additive` (sum of scalar values, for delta-count metrics), `gauge_fraction` (fraction of samples meeting the condition, for gauges), `counter_rate` (sum of per-series increases, for cumulative counters), or `histogram_threshold` (fraction of histogram observations past a threshold; uses `threshold` and `comparison` instead of `bad_query`, and requires `source = "metrics"`). Ignored when `source = "records"`. Defaults to `additive`.
         """
         return pulumi.get(self, "metric_aggregation")
 
     @metric_aggregation.setter
-    def metric_aggregation(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metric_aggregation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metric_aggregation", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SLO name (unique per project).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="scopeKind")
-    def scope_kind(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         What the SLO is anchored to: a service (`service`) or an LLM provider (`provider`). Defaults to `service`. Changing it forces a new SLO.
         """
         return pulumi.get(self, "scope_kind")
 
     @scope_kind.setter
-    def scope_kind(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope_kind", value)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether the SLO ratio is computed over span events (`records`) or metric values (`metrics`). Defaults to `records`.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter
-    def threshold(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def threshold(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         For `metric_aggregation = "histogram_threshold"`: the cutoff in the metric's native unit, as a decimal string (e.g. `"60000"` on a `_ms` latency metric). Required for that mode, and must be omitted otherwise.
         """
         return pulumi.get(self, "threshold")
 
     @threshold.setter
-    def threshold(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def threshold(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "threshold", value)
 
 
 @pulumi.input_type
 class _SloState:
     def __init__(__self__, *,
-                 alerts: Optional[pulumi.Input['SloAlertsArgs']] = None,
-                 bad_query: Optional[pulumi.Input[_builtins.str]] = None,
-                 comparison: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metric_aggregation: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_kind: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_value: Optional[pulumi.Input[_builtins.str]] = None,
-                 source: Optional[pulumi.Input[_builtins.str]] = None,
-                 target_percent: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 total_query: Optional[pulumi.Input[_builtins.str]] = None):
+                 alerts: pulumi.Input[Optional['SloAlertsArgs']] = None,
+                 bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_percent: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 total_query: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Slo resources.
+
         :param pulumi.Input[_builtins.str] bad_query: SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         :param pulumi.Input[_builtins.str] comparison: For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         :param pulumi.Input[_builtins.str] description: SLO description.
@@ -325,179 +327,179 @@ class _SloState:
 
     @_builtins.property
     @pulumi.getter
-    def alerts(self) -> Optional[pulumi.Input['SloAlertsArgs']]:
+    def alerts(self) -> pulumi.Input[Optional['SloAlertsArgs']]:
         return pulumi.get(self, "alerts")
 
     @alerts.setter
-    def alerts(self, value: Optional[pulumi.Input['SloAlertsArgs']]):
+    def alerts(self, value: pulumi.Input[Optional['SloAlertsArgs']]):
         pulumi.set(self, "alerts", value)
 
     @_builtins.property
     @pulumi.getter(name="badQuery")
-    def bad_query(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def bad_query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         """
         return pulumi.get(self, "bad_query")
 
     @bad_query.setter
-    def bad_query(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def bad_query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bad_query", value)
 
     @_builtins.property
     @pulumi.getter
-    def comparison(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def comparison(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         """
         return pulumi.get(self, "comparison")
 
     @comparison.setter
-    def comparison(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def comparison(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "comparison", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SLO description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def environments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deployment environments the SLO is scoped to. Omit to cover all environments.
         """
         return pulumi.get(self, "environments")
 
     @environments.setter
-    def environments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter(name="metricAggregation")
-    def metric_aggregation(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metric_aggregation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How a `metrics` SLO aggregates its SLI: `additive` (sum of scalar values, for delta-count metrics), `gauge_fraction` (fraction of samples meeting the condition, for gauges), `counter_rate` (sum of per-series increases, for cumulative counters), or `histogram_threshold` (fraction of histogram observations past a threshold; uses `threshold` and `comparison` instead of `bad_query`, and requires `source = "metrics"`). Ignored when `source = "records"`. Defaults to `additive`.
         """
         return pulumi.get(self, "metric_aggregation")
 
     @metric_aggregation.setter
-    def metric_aggregation(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metric_aggregation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metric_aggregation", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SLO name (unique per project).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project ID (UUID) used for SLO API paths.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="rollingWindow")
-    def rolling_window(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def rolling_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Rolling evaluation window as a duration string (e.g. `"24h"`, `"30d"`). Must be between 1h and 90d. The API enforces a lower effective cap: the window cannot exceed your subscription plan's maximum SLO window, nor the project's data retention for the SLO source (`records` or `metrics`) — a longer window would compute against missing data. Requests over either cap are rejected with a validation error.
         """
         return pulumi.get(self, "rolling_window")
 
     @rolling_window.setter
-    def rolling_window(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def rolling_window(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "rolling_window", value)
 
     @_builtins.property
     @pulumi.getter(name="scopeKind")
-    def scope_kind(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         What the SLO is anchored to: a service (`service`) or an LLM provider (`provider`). Defaults to `service`. Changing it forces a new SLO.
         """
         return pulumi.get(self, "scope_kind")
 
     @scope_kind.setter
-    def scope_kind(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope_kind", value)
 
     @_builtins.property
     @pulumi.getter(name="scopeValue")
-    def scope_value(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The service name (`scope_kind = "service"`) or provider slug like `openai` (`scope_kind = "provider"`). Changing it forces a new SLO.
         """
         return pulumi.get(self, "scope_value")
 
     @scope_value.setter
-    def scope_value(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope_value", value)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether the SLO ratio is computed over span events (`records`) or metric values (`metrics`). Defaults to `records`.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter(name="targetPercent")
-    def target_percent(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def target_percent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target percentage as a decimal string, exclusively between 0 and 100 (e.g. `"99.9"`).
         """
         return pulumi.get(self, "target_percent")
 
     @target_percent.setter
-    def target_percent(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def target_percent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_percent", value)
 
     @_builtins.property
     @pulumi.getter
-    def threshold(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def threshold(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         For `metric_aggregation = "histogram_threshold"`: the cutoff in the metric's native unit, as a decimal string (e.g. `"60000"` on a `_ms` latency metric). Required for that mode, and must be omitted otherwise.
         """
         return pulumi.get(self, "threshold")
 
     @threshold.setter
-    def threshold(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def threshold(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="totalQuery")
-    def total_query(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def total_query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SQL boolean expression selecting all events counted by the SLO.
         """
         return pulumi.get(self, "total_query")
 
     @total_query.setter
-    def total_query(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def total_query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "total_query", value)
 
 
@@ -507,21 +509,21 @@ class Slo(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts: Optional[pulumi.Input[Union['SloAlertsArgs', 'SloAlertsArgsDict']]] = None,
-                 bad_query: Optional[pulumi.Input[_builtins.str]] = None,
-                 comparison: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metric_aggregation: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_kind: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_value: Optional[pulumi.Input[_builtins.str]] = None,
-                 source: Optional[pulumi.Input[_builtins.str]] = None,
-                 target_percent: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 total_query: Optional[pulumi.Input[_builtins.str]] = None,
+                 alerts: pulumi.Input[Optional[Union['SloAlertsArgs', 'SloAlertsArgsDict', 'outputs.SloAlerts']]] = None,
+                 bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_percent: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 total_query: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Logfire SLO (Service Level Objective).
@@ -707,6 +709,7 @@ class Slo(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/slo:Slo example "example-project/payments-availability"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -916,6 +919,7 @@ class Slo(pulumi.CustomResource):
         $ pulumi import logfire:index/slo:Slo example "example-project/payments-availability"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param SloArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -931,21 +935,21 @@ class Slo(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts: Optional[pulumi.Input[Union['SloAlertsArgs', 'SloAlertsArgsDict']]] = None,
-                 bad_query: Optional[pulumi.Input[_builtins.str]] = None,
-                 comparison: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metric_aggregation: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_kind: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope_value: Optional[pulumi.Input[_builtins.str]] = None,
-                 source: Optional[pulumi.Input[_builtins.str]] = None,
-                 target_percent: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 total_query: Optional[pulumi.Input[_builtins.str]] = None,
+                 alerts: pulumi.Input[Optional[Union['SloAlertsArgs', 'SloAlertsArgsDict', 'outputs.SloAlerts']]] = None,
+                 bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_percent: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 total_query: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -990,21 +994,21 @@ class Slo(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alerts: Optional[pulumi.Input[Union['SloAlertsArgs', 'SloAlertsArgsDict']]] = None,
-            bad_query: Optional[pulumi.Input[_builtins.str]] = None,
-            comparison: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            metric_aggregation: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            rolling_window: Optional[pulumi.Input[_builtins.str]] = None,
-            scope_kind: Optional[pulumi.Input[_builtins.str]] = None,
-            scope_value: Optional[pulumi.Input[_builtins.str]] = None,
-            source: Optional[pulumi.Input[_builtins.str]] = None,
-            target_percent: Optional[pulumi.Input[_builtins.str]] = None,
-            threshold: Optional[pulumi.Input[_builtins.str]] = None,
-            total_query: Optional[pulumi.Input[_builtins.str]] = None) -> 'Slo':
+            alerts: pulumi.Input[Optional[Union['SloAlertsArgs', 'SloAlertsArgsDict', 'outputs.SloAlerts']]] = None,
+            bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+            comparison: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            rolling_window: pulumi.Input[Optional[_builtins.str]] = None,
+            scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+            scope_value: pulumi.Input[Optional[_builtins.str]] = None,
+            source: pulumi.Input[Optional[_builtins.str]] = None,
+            target_percent: pulumi.Input[Optional[_builtins.str]] = None,
+            threshold: pulumi.Input[Optional[_builtins.str]] = None,
+            total_query: pulumi.Input[Optional[_builtins.str]] = None) -> 'Slo':
         """
         Get an existing Slo resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1047,6 +1051,42 @@ class Slo(pulumi.CustomResource):
         __props__.__dict__["threshold"] = threshold
         __props__.__dict__["total_query"] = total_query
         return Slo(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alerts: pulumi.Input[Optional[Union['SloAlertsArgs', 'SloAlertsArgsDict', 'outputs.SloAlerts']]] = None,
+            bad_query: pulumi.Input[Optional[_builtins.str]] = None,
+            comparison: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            metric_aggregation: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            rolling_window: pulumi.Input[Optional[_builtins.str]] = None,
+            scope_kind: pulumi.Input[Optional[_builtins.str]] = None,
+            scope_value: pulumi.Input[Optional[_builtins.str]] = None,
+            source: pulumi.Input[Optional[_builtins.str]] = None,
+            target_percent: pulumi.Input[Optional[_builtins.str]] = None,
+            threshold: pulumi.Input[Optional[_builtins.str]] = None,
+            total_query: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alerts"] = alerts
+        __props__["badQuery"] = bad_query
+        __props__["comparison"] = comparison
+        __props__["description"] = description
+        __props__["environments"] = environments
+        __props__["metricAggregation"] = metric_aggregation
+        __props__["name"] = name
+        __props__["projectId"] = project_id
+        __props__["rollingWindow"] = rolling_window
+        __props__["scopeKind"] = scope_kind
+        __props__["scopeValue"] = scope_value
+        __props__["source"] = source
+        __props__["targetPercent"] = target_percent
+        __props__["threshold"] = threshold
+        __props__["totalQuery"] = total_query
+        return pulumi.runtime.exists_resource(None, 'logfire:index/slo:Slo', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

@@ -32,6 +32,17 @@ export class WriteToken extends pulumi.CustomResource {
         return new WriteToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing WriteToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: WriteTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/writeToken:WriteToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/writeToken:WriteToken';
 
@@ -128,35 +139,35 @@ export interface WriteTokenState {
     /**
      * Timestamp when the token was created.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Display name of the user that created the token.
      */
-    createdByName?: pulumi.Input<string>;
+    createdByName?: pulumi.Input<string | undefined>;
     /**
      * Description is fixed to "Created by Public API" for provider-managed tokens.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * UUID of the project that owns the token.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * Name of the project that owns the token.
      */
-    projectName?: pulumi.Input<string>;
+    projectName?: pulumi.Input<string | undefined>;
     /**
      * The generated write token. Only returned on creation.
      */
-    token?: pulumi.Input<string>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * Prefix of the generated write token.
      */
-    tokenPrefix?: pulumi.Input<string>;
+    tokenPrefix?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -166,7 +177,7 @@ export interface WriteTokenArgs {
     /**
      * Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * UUID of the project that owns the token.
      */

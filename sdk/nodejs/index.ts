@@ -80,6 +80,11 @@ export type GatewayRegexGuardrail = import("./gatewayRegexGuardrail").GatewayReg
 export const GatewayRegexGuardrail: typeof import("./gatewayRegexGuardrail").GatewayRegexGuardrail = null as any;
 utilities.lazyLoad(exports, ["GatewayRegexGuardrail"], () => require("./gatewayRegexGuardrail"));
 
+export { GatewaySettingsArgs, GatewaySettingsState } from "./gatewaySettings";
+export type GatewaySettings = import("./gatewaySettings").GatewaySettings;
+export const GatewaySettings: typeof import("./gatewaySettings").GatewaySettings = null as any;
+utilities.lazyLoad(exports, ["GatewaySettings"], () => require("./gatewaySettings"));
+
 export { GatewaySpendingLimitsArgs, GatewaySpendingLimitsState } from "./gatewaySpendingLimits";
 export type GatewaySpendingLimits = import("./gatewaySpendingLimits").GatewaySpendingLimits;
 export const GatewaySpendingLimits: typeof import("./gatewaySpendingLimits").GatewaySpendingLimits = null as any;
@@ -172,6 +177,8 @@ const _module = {
                 return new GatewayProvider(name, <any>undefined, { urn })
             case "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail":
                 return new GatewayRegexGuardrail(name, <any>undefined, { urn })
+            case "logfire:index/gatewaySettings:GatewaySettings":
+                return new GatewaySettings(name, <any>undefined, { urn })
             case "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits":
                 return new GatewaySpendingLimits(name, <any>undefined, { urn })
             case "logfire:index/groupMappings:GroupMappings":
@@ -208,6 +215,7 @@ pulumi.runtime.registerResourceModule("logfire", "index/gatewayPresidioGuardrail
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayProjectSpendingLimits", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayProvider", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewayRegexGuardrail", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/gatewaySettings", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/gatewaySpendingLimits", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/groupMappings", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/organization", _module)

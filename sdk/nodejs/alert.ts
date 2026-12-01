@@ -92,6 +92,17 @@ export class Alert extends pulumi.CustomResource {
         return new Alert(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Alert resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AlertState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("logfire:index/alert:Alert", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/alert:Alert';
 
@@ -225,51 +236,51 @@ export interface AlertState {
     /**
      * Whether the alert is active (defaults to true on creation).
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `logfire.Slo`, so one value (for example a `locals` entry) can configure both.
      */
-    channelAssignments?: pulumi.Input<pulumi.Input<inputs.AlertChannelAssignment>[]>;
+    channelAssignments?: pulumi.Input<pulumi.Input<inputs.AlertChannelAssignment>[] | undefined>;
     /**
      * Alert description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Deployment environments to scope the query to. Empty = all environments (no filter).
      */
-    environments?: pulumi.Input<pulumi.Input<string>[]>;
+    environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
      */
-    frequency?: pulumi.Input<string>;
+    frequency?: pulumi.Input<string | undefined>;
     /**
      * Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alertInstancesNotEnabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuityRuns` is not exposed. A new policy gets the value of `missingRuns`, and a change keeps the stored value unless it is lower than `missingRuns`.
      */
-    instancePolicy?: pulumi.Input<inputs.AlertInstancePolicy>;
+    instancePolicy?: pulumi.Input<inputs.AlertInstancePolicy | undefined>;
     /**
      * Alert name (unique per project).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Notification rule. Must match API enum. 'instances_changed' needs `instancePolicy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
      */
-    notifyWhen?: pulumi.Input<string>;
+    notifyWhen?: pulumi.Input<string | undefined>;
     /**
      * Project ID (UUID) used for alert API paths.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * SQL / query string used by the alert.
      */
-    query?: pulumi.Input<string>;
+    query?: pulumi.Input<string | undefined>;
     /**
      * Lookback window, as a duration from `1m` to `30d` (for example `20m`, `1h30m`, `7d`). The API caps this relative to `frequency` - a longer window requires a less frequent evaluation - and reports that itself. Equivalent spellings are accepted and kept as written.
      */
-    timeWindow?: pulumi.Input<string>;
+    timeWindow?: pulumi.Input<string | undefined>;
     /**
      * Provider-managed watermark (lateness tolerance) sent to the API.
      */
-    watermark?: pulumi.Input<string>;
+    watermark?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -279,7 +290,7 @@ export interface AlertArgs {
     /**
      * Whether the alert is active (defaults to true on creation).
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `logfire.Slo`, so one value (for example a `locals` entry) can configure both.
      */
@@ -287,11 +298,11 @@ export interface AlertArgs {
     /**
      * Alert description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Deployment environments to scope the query to. Empty = all environments (no filter).
      */
-    environments?: pulumi.Input<pulumi.Input<string>[]>;
+    environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
      */
@@ -299,11 +310,11 @@ export interface AlertArgs {
     /**
      * Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alertInstancesNotEnabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuityRuns` is not exposed. A new policy gets the value of `missingRuns`, and a change keeps the stored value unless it is lower than `missingRuns`.
      */
-    instancePolicy?: pulumi.Input<inputs.AlertInstancePolicy>;
+    instancePolicy?: pulumi.Input<inputs.AlertInstancePolicy | undefined>;
     /**
      * Alert name (unique per project).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Notification rule. Must match API enum. 'instances_changed' needs `instancePolicy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
      */

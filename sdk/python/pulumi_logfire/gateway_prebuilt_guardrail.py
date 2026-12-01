@@ -23,9 +23,10 @@ class GatewayPrebuiltGuardrailArgs:
     def __init__(__self__, *,
                  targets: pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]],
                  template_slug: pulumi.Input[_builtins.str],
-                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]] = None):
+                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]] = None):
         """
         The set of arguments for constructing a GatewayPrebuiltGuardrail resource.
+
         :param pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
@@ -60,25 +61,26 @@ class GatewayPrebuiltGuardrailArgs:
 
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
-    def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
+    def sample_messages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
-    def sample_messages(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]):
+    def sample_messages(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]):
         pulumi.set(self, "sample_messages", value)
 
 
 @pulumi.input_type
 class _GatewayPrebuiltGuardrailState:
     def __init__(__self__, *,
-                 category: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]] = None,
-                 template_slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]] = None,
+                 template_slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayPrebuiltGuardrail resources.
+
         :param pulumi.Input[_builtins.str] category: Template category.
         :param pulumi.Input[_builtins.str] description: Template description.
         :param pulumi.Input[_builtins.str] name: Template name.
@@ -100,71 +102,71 @@ class _GatewayPrebuiltGuardrailState:
 
     @_builtins.property
     @pulumi.getter
-    def category(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template category.
         """
         return pulumi.get(self, "category")
 
     @category.setter
-    def category(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "category", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
-    def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
+    def sample_messages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
-    def sample_messages(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]):
+    def sample_messages(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]):
         pulumi.set(self, "sample_messages", value)
 
     @_builtins.property
     @pulumi.getter
-    def targets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]]:
+    def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]]:
         """
         Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         return pulumi.get(self, "targets")
 
     @targets.setter
-    def targets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]]):
+    def targets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]]]):
         pulumi.set(self, "targets", value)
 
     @_builtins.property
     @pulumi.getter(name="templateSlug")
-    def template_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def template_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
         return pulumi.get(self, "template_slug")
 
     @template_slug.setter
-    def template_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def template_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "template_slug", value)
 
 
@@ -174,9 +176,9 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict']]]]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]]] = None,
-                 template_slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict', 'outputs.GatewayPrebuiltGuardrailSampleMessage']]]]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]]] = None,
+                 template_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         ## Import
@@ -201,9 +203,10 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail email_addresses' "pii-email"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
         ...
@@ -235,6 +238,7 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail email_addresses' "pii-email"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param GatewayPrebuiltGuardrailArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -250,9 +254,9 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict']]]]] = None,
-                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]]] = None,
-                 template_slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict', 'outputs.GatewayPrebuiltGuardrailSampleMessage']]]]] = None,
+                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]]] = None,
+                 template_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -282,12 +286,12 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            category: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict']]]]] = None,
-            targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]]] = None,
-            template_slug: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayPrebuiltGuardrail':
+            category: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict', 'outputs.GatewayPrebuiltGuardrailSampleMessage']]]]] = None,
+            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]]] = None,
+            template_slug: pulumi.Input[Optional[_builtins.str]] = None) -> 'GatewayPrebuiltGuardrail':
         """
         Get an existing GatewayPrebuiltGuardrail resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -298,7 +302,7 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] category: Template category.
         :param pulumi.Input[_builtins.str] description: Template description.
         :param pulumi.Input[_builtins.str] name: Template name.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -312,6 +316,24 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
         __props__.__dict__["targets"] = targets
         __props__.__dict__["template_slug"] = template_slug
         return GatewayPrebuiltGuardrail(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            category: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict', 'outputs.GatewayPrebuiltGuardrailSampleMessage']]]]] = None,
+            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict', 'outputs.GatewayPrebuiltGuardrailTarget']]]]] = None,
+            template_slug: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["category"] = category
+        __props__["description"] = description
+        __props__["name"] = name
+        __props__["sampleMessages"] = sample_messages
+        __props__["targets"] = targets
+        __props__["templateSlug"] = template_slug
+        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayPrebuiltGuardrail:GatewayPrebuiltGuardrail', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

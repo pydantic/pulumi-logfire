@@ -181,6 +181,12 @@ func (ChannelState) ElementType() reflect.Type {
 	return reflect.TypeOf((*channelState)(nil)).Elem()
 }
 
+// ChannelExists checks whether an existing Channel resource with the given ID exists.
+func ChannelExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ChannelState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/channel:Channel", id, state, "", opts...)
+}
+
 type channelArgs struct {
 	// Whether the channel is active.
 	Active *bool `pulumi:"active"`

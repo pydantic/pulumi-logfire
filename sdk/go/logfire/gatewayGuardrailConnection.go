@@ -146,6 +146,12 @@ func (GatewayGuardrailConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayGuardrailConnectionState)(nil)).Elem()
 }
 
+// GatewayGuardrailConnectionExists checks whether an existing GatewayGuardrailConnection resource with the given ID exists.
+func GatewayGuardrailConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GatewayGuardrailConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection", id, state, "", opts...)
+}
+
 type gatewayGuardrailConnectionArgs struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType *string `pulumi:"authType"`

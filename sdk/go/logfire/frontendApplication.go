@@ -153,6 +153,12 @@ func (FrontendApplicationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontendApplicationState)(nil)).Elem()
 }
 
+// FrontendApplicationExists checks whether an existing FrontendApplication resource with the given ID exists.
+func FrontendApplicationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontendApplicationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/frontendApplication:FrontendApplication", id, state, "", opts...)
+}
+
 type frontendApplicationArgs struct {
 	// Allow creation when telemetry already reports under `name`. Set this before replacing `serviceNamespace` or `environment` without changing `name`.
 	AdoptExistingServiceName *bool `pulumi:"adoptExistingServiceName"`

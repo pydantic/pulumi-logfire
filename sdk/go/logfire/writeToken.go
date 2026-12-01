@@ -141,6 +141,12 @@ func (WriteTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*writeTokenState)(nil)).Elem()
 }
 
+// WriteTokenExists checks whether an existing WriteToken resource with the given ID exists.
+func WriteTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WriteTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/writeToken:WriteToken", id, state, "", opts...)
+}
+
 type writeTokenArgs struct {
 	// Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
 	ExpiresAt *string `pulumi:"expiresAt"`

@@ -19,11 +19,12 @@ __all__ = ['GatewaySpendingLimitsArgs', 'GatewaySpendingLimits']
 @pulumi.input_type
 class GatewaySpendingLimitsArgs:
     def __init__(__self__, *,
-                 daily_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 monthly_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 weekly_usd: Optional[pulumi.Input[_builtins.int]] = None):
+                 daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekly_usd: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a GatewaySpendingLimits resource.
+
         :param pulumi.Input[_builtins.int] daily_usd: The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
         :param pulumi.Input[_builtins.int] monthly_usd: The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
         :param pulumi.Input[_builtins.int] weekly_usd: The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
@@ -37,49 +38,50 @@ class GatewaySpendingLimitsArgs:
 
     @_builtins.property
     @pulumi.getter(name="dailyUsd")
-    def daily_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def daily_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
         """
         return pulumi.get(self, "daily_usd")
 
     @daily_usd.setter
-    def daily_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def daily_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "daily_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="monthlyUsd")
-    def monthly_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def monthly_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
         """
         return pulumi.get(self, "monthly_usd")
 
     @monthly_usd.setter
-    def monthly_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def monthly_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "monthly_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="weeklyUsd")
-    def weekly_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def weekly_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
         """
         return pulumi.get(self, "weekly_usd")
 
     @weekly_usd.setter
-    def weekly_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def weekly_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "weekly_usd", value)
 
 
 @pulumi.input_type
 class _GatewaySpendingLimitsState:
     def __init__(__self__, *,
-                 daily_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 monthly_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 weekly_usd: Optional[pulumi.Input[_builtins.int]] = None):
+                 daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekly_usd: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering GatewaySpendingLimits resources.
+
         :param pulumi.Input[_builtins.int] daily_usd: The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
         :param pulumi.Input[_builtins.int] monthly_usd: The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
         :param pulumi.Input[_builtins.int] weekly_usd: The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
@@ -93,38 +95,38 @@ class _GatewaySpendingLimitsState:
 
     @_builtins.property
     @pulumi.getter(name="dailyUsd")
-    def daily_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def daily_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
         """
         return pulumi.get(self, "daily_usd")
 
     @daily_usd.setter
-    def daily_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def daily_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "daily_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="monthlyUsd")
-    def monthly_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def monthly_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
         """
         return pulumi.get(self, "monthly_usd")
 
     @monthly_usd.setter
-    def monthly_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def monthly_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "monthly_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="weeklyUsd")
-    def weekly_usd(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def weekly_usd(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
         """
         return pulumi.get(self, "weekly_usd")
 
     @weekly_usd.setter
-    def weekly_usd(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def weekly_usd(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "weekly_usd", value)
 
 
@@ -134,9 +136,9 @@ class GatewaySpendingLimits(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 daily_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 monthly_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 weekly_usd: Optional[pulumi.Input[_builtins.int]] = None,
+                 daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekly_usd: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages the AI Gateway spending limits of the organization. An organization limit caps the Gateway spend of every project and credential in the organization. Requires a plan that includes the AI Gateway and a token with `organization:read_gateway` and `organization:write_gateway` scopes (`organization:read` and `organization:write` are also accepted).
@@ -189,6 +191,7 @@ class GatewaySpendingLimits(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/gatewaySpendingLimits:GatewaySpendingLimits this' "organization"
         ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -254,6 +257,7 @@ class GatewaySpendingLimits(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewaySpendingLimits:GatewaySpendingLimits this' "organization"
         ```
 
+
         :param str resource_name: The name of the resource.
         :param GatewaySpendingLimitsArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -269,9 +273,9 @@ class GatewaySpendingLimits(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 daily_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 monthly_usd: Optional[pulumi.Input[_builtins.int]] = None,
-                 weekly_usd: Optional[pulumi.Input[_builtins.int]] = None,
+                 daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekly_usd: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -294,9 +298,9 @@ class GatewaySpendingLimits(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            daily_usd: Optional[pulumi.Input[_builtins.int]] = None,
-            monthly_usd: Optional[pulumi.Input[_builtins.int]] = None,
-            weekly_usd: Optional[pulumi.Input[_builtins.int]] = None) -> 'GatewaySpendingLimits':
+            daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+            monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+            weekly_usd: pulumi.Input[Optional[_builtins.int]] = None) -> 'GatewaySpendingLimits':
         """
         Get an existing GatewaySpendingLimits resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -316,6 +320,18 @@ class GatewaySpendingLimits(pulumi.CustomResource):
         __props__.__dict__["monthly_usd"] = monthly_usd
         __props__.__dict__["weekly_usd"] = weekly_usd
         return GatewaySpendingLimits(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            daily_usd: pulumi.Input[Optional[_builtins.int]] = None,
+            monthly_usd: pulumi.Input[Optional[_builtins.int]] = None,
+            weekly_usd: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["dailyUsd"] = daily_usd
+        __props__["monthlyUsd"] = monthly_usd
+        __props__["weeklyUsd"] = weekly_usd
+        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewaySpendingLimits:GatewaySpendingLimits', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="dailyUsd")

@@ -192,6 +192,12 @@ func (GatewayEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayEndpointState)(nil)).Elem()
 }
 
+// GatewayEndpointExists checks whether an existing GatewayEndpoint resource with the given ID exists.
+func GatewayEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GatewayEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("logfire:index/gatewayEndpoint:GatewayEndpoint", id, state, "", opts...)
+}
+
 type gatewayEndpointArgs struct {
 	// Endpoint description.
 	Description *string `pulumi:"description"`
