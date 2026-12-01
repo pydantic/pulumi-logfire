@@ -1,0 +1,5 @@
+# Loaded on top of .config/mise.toml by the publish_sdk job (MISE_ENV=publish).
+# Pins Pulumi CLI >= 3.274.1 for npm trusted publishing without changing SDK codegen.
+
+[tools]
+pulumi = "3.278.0"

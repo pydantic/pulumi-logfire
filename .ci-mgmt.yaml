@@ -22,9 +22,11 @@ languages:
     - nodejs
     - python
 # Disable Java publishing and pushing the provider binary to the CDN as these only work internally within Pulumi.
+npmTrustedPublishing: true
 publish:
     sdk: "nodejs,python"
     cdn: false
+    pulumiVersion: 3.278.0
 # Enables automatic generation of basic docs pages for the registry.
 # registryDocs: true
 
