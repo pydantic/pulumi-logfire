@@ -141,12 +141,6 @@ func (ReadTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*readTokenState)(nil)).Elem()
 }
 
-// ReadTokenExists checks whether an existing ReadToken resource with the given ID exists.
-func ReadTokenExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *ReadTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/readToken:ReadToken", id, state, "", opts...)
-}
-
 type readTokenArgs struct {
 	// Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
 	ExpiresAt *string `pulumi:"expiresAt"`

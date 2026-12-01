@@ -257,12 +257,6 @@ func (AlertState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertState)(nil)).Elem()
 }
 
-// AlertExists checks whether an existing Alert resource with the given ID exists.
-func AlertExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *AlertState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/alert:Alert", id, state, "", opts...)
-}
-
 type alertArgs struct {
 	// Whether the alert is active (defaults to true on creation).
 	Active *bool `pulumi:"active"`

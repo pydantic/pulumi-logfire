@@ -24,7 +24,6 @@ class GroupMappingsArgs:
                  mappings: pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]):
         """
         The set of arguments for constructing a GroupMappings resource.
-
         :param pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
         """
         pulumi.set(__self__, "mappings", mappings)
@@ -45,11 +44,10 @@ class GroupMappingsArgs:
 @pulumi.input_type
 class _GroupMappingsState:
     def __init__(__self__, *,
-                 api_mapping_status: pulumi.Input[Optional[_builtins.str]] = None,
-                 mappings: pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]] = None):
+                 api_mapping_status: Optional[pulumi.Input[_builtins.str]] = None,
+                 mappings: Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]] = None):
         """
         Input properties used for looking up and filtering GroupMappings resources.
-
         :param pulumi.Input[_builtins.str] api_mapping_status: 'active' when sign-in uses the stored mapping. 'overridden_by_environment' when the Helm value `groupOrganizationMapping` is set, which makes the stored mapping unused.
         :param pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
         """
@@ -60,26 +58,26 @@ class _GroupMappingsState:
 
     @_builtins.property
     @pulumi.getter(name="apiMappingStatus")
-    def api_mapping_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def api_mapping_status(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         'active' when sign-in uses the stored mapping. 'overridden_by_environment' when the Helm value `groupOrganizationMapping` is set, which makes the stored mapping unused.
         """
         return pulumi.get(self, "api_mapping_status")
 
     @api_mapping_status.setter
-    def api_mapping_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def api_mapping_status(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "api_mapping_status", value)
 
     @_builtins.property
     @pulumi.getter
-    def mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]]:
+    def mappings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]]:
         """
         The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
         """
         return pulumi.get(self, "mappings")
 
     @mappings.setter
-    def mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]]):
+    def mappings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GroupMappingsMappingArgs']]]]):
         pulumi.set(self, "mappings", value)
 
 
@@ -89,7 +87,7 @@ class GroupMappings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]]] = None,
+                 mappings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict']]]]] = None,
                  __props__=None):
         """
         Manages the identity-provider group mapping of a self-hosted Logfire instance. The mapping assigns organization and project roles to the members of identity-provider groups at their next sign-in. The instance has one mapping, so declare this resource once. It conflicts with the Helm value `groupOrganizationMapping`, which overrides the mapping that the API stores. The provider credential must be an API key from the admin organization with the `instance:admin` scope (`organization:admin` is equivalent).
@@ -170,10 +168,9 @@ class GroupMappings(pulumi.CustomResource):
         $ pulumi import logfire:index/groupMappings:GroupMappings this "instance"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict']]]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
         """
         ...
     @overload
@@ -260,7 +257,6 @@ class GroupMappings(pulumi.CustomResource):
         $ pulumi import logfire:index/groupMappings:GroupMappings this "instance"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param GroupMappingsArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -276,7 +272,7 @@ class GroupMappings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]]] = None,
+                 mappings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -300,8 +296,8 @@ class GroupMappings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            api_mapping_status: pulumi.Input[Optional[_builtins.str]] = None,
-            mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]]] = None) -> 'GroupMappings':
+            api_mapping_status: Optional[pulumi.Input[_builtins.str]] = None,
+            mappings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict']]]]] = None) -> 'GroupMappings':
         """
         Get an existing GroupMappings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -310,7 +306,7 @@ class GroupMappings(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api_mapping_status: 'active' when sign-in uses the stored mapping. 'overridden_by_environment' when the Helm value `groupOrganizationMapping` is set, which makes the stored mapping unused.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict']]]] mappings: The complete mapping, in the order that the instance stores it. An empty list stores no mapping.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -319,16 +315,6 @@ class GroupMappings(pulumi.CustomResource):
         __props__.__dict__["api_mapping_status"] = api_mapping_status
         __props__.__dict__["mappings"] = mappings
         return GroupMappings(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            api_mapping_status: pulumi.Input[Optional[_builtins.str]] = None,
-            mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GroupMappingsMappingArgs', 'GroupMappingsMappingArgsDict', 'outputs.GroupMappingsMapping']]]]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["apiMappingStatus"] = api_mapping_status
-        __props__["mappings"] = mappings
-        return pulumi.runtime.exists_resource(None, 'logfire:index/groupMappings:GroupMappings', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="apiMappingStatus")

@@ -77,19 +77,19 @@ export interface ProviderArgs {
     /**
      * Bearer token. If omitted, the LOGFIRE_API_KEY environment variable is used.
      */
-    apiKey?: pulumi.Input<string | undefined>;
+    apiKey?: pulumi.Input<string>;
     /**
      * Base URL for the Logfire API. If omitted, the provider uses LOGFIRE_BASE_URL or infers the SaaS endpoint from the apiKey region. Self-hosted customers should set this explicitly.
      */
-    baseUrl?: pulumi.Input<string | undefined>;
+    baseUrl?: pulumi.Input<string>;
     /**
      * Additional HTTP headers to include on every Logfire API request. Intended for proxy, gateway, or edge authentication. Provider-managed headers cannot be overridden.
      */
-    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     /**
      * Name of the organization that resources act in. Self-hosted instances only. The provider exchanges the instance-admin `apiKey` for a short-lived token for this organization. If omitted, the provider uses LOGFIRE_ORGANIZATION. If neither is set, resources act in the organization of the `apiKey`. The `organization` argument of `logfire.Project` overrides this value.
      */
-    organization?: pulumi.Input<string | undefined>;
+    organization?: pulumi.Input<string>;
 }
 
 export namespace Provider {

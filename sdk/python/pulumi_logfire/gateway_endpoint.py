@@ -23,10 +23,9 @@ class GatewayEndpointArgs:
     def __init__(__self__, *,
                  providers: pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]],
                  slug: pulumi.Input[_builtins.str],
-                 description: pulumi.Input[Optional[_builtins.str]] = None):
+                 description: Optional[pulumi.Input[_builtins.str]] = None):
         """
         The set of arguments for constructing a GatewayEndpoint resource.
-
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
@@ -62,27 +61,26 @@ class GatewayEndpointArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Endpoint description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
 
 @pulumi.input_type
 class _GatewayEndpointState:
     def __init__(__self__, *,
-                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 providers: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]] = None,
-                 slug: pulumi.Input[Optional[_builtins.str]] = None):
+                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 providers: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]] = None,
+                 slug: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayEndpoint resources.
-
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
@@ -99,50 +97,50 @@ class _GatewayEndpointState:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Timestamp when the endpoint was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Endpoint description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]]:
+    def providers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]]:
         """
         Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         """
         return pulumi.get(self, "providers")
 
     @providers.setter
-    def providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]]):
+    def providers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]]):
         pulumi.set(self, "providers", value)
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
 
@@ -152,9 +150,9 @@ class GatewayEndpoint(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 providers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]]] = None,
-                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+                 slug: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
         Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Import accepts the endpoint UUID or its organization-unique slug.
@@ -248,11 +246,10 @@ class GatewayEndpoint(pulumi.CustomResource):
 
         the same providers again and changes nothing.
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         ...
@@ -353,7 +350,6 @@ class GatewayEndpoint(pulumi.CustomResource):
 
         the same providers again and changes nothing.
 
-
         :param str resource_name: The name of the resource.
         :param GatewayEndpointArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -369,9 +365,9 @@ class GatewayEndpoint(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 providers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]]] = None,
-                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+                 slug: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -399,10 +395,10 @@ class GatewayEndpoint(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            providers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]]] = None,
-            slug: pulumi.Input[Optional[_builtins.str]] = None) -> 'GatewayEndpoint':
+            created_at: Optional[pulumi.Input[_builtins.str]] = None,
+            description: Optional[pulumi.Input[_builtins.str]] = None,
+            providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+            slug: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayEndpoint':
         """
         Get an existing GatewayEndpoint resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -412,7 +408,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -424,20 +420,6 @@ class GatewayEndpoint(pulumi.CustomResource):
         __props__.__dict__["providers"] = providers
         __props__.__dict__["slug"] = slug
         return GatewayEndpoint(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            providers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict', 'outputs.GatewayEndpointProvider']]]]] = None,
-            slug: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["createdAt"] = created_at
-        __props__["description"] = description
-        __props__["providers"] = providers
-        __props__["slug"] = slug
-        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayEndpoint:GatewayEndpoint', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

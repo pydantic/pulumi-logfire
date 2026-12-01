@@ -61,17 +61,6 @@ export class GatewayProvider extends pulumi.CustomResource {
         return new GatewayProvider(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing GatewayProvider resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: GatewayProviderState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/gatewayProvider:GatewayProvider", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayProvider:GatewayProvider';
 
@@ -168,35 +157,35 @@ export class GatewayProvider extends pulumi.CustomResource {
  * Input properties used for looking up and filtering GatewayProvider resources.
  */
 export interface GatewayProviderState {
-    apiKey?: pulumi.Input<string | undefined>;
+    apiKey?: pulumi.Input<string>;
     /**
      * Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
      */
-    bedrockApi?: pulumi.Input<string | undefined>;
+    bedrockApi?: pulumi.Input<string>;
     /**
      * AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
      */
-    bedrockRegion?: pulumi.Input<string | undefined>;
+    bedrockRegion?: pulumi.Input<string>;
     /**
      * Timestamp when the provider was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Upstream endpoint URL, for example https://my-resource.openai.azure.com or https://us-central1-aiplatform.googleapis.com. Required only for azure and google-vertex; can be updated in place.
      */
-    endpoint?: pulumi.Input<string | undefined>;
+    endpoint?: pulumi.Input<string>;
     /**
      * Require known model pricing before forwarding requests. Defaults to true.
      */
-    requirePricing?: pulumi.Input<boolean | undefined>;
+    requirePricing?: pulumi.Input<boolean>;
     /**
      * Organization-unique provider slug. Changing it replaces the provider.
      */
-    slug?: pulumi.Input<string | undefined>;
+    slug?: pulumi.Input<string>;
     /**
      * Upstream vendor: openai, anthropic, azure, bedrock, doubleword, google-vertex, groq, huggingface, or mistral. Changing it replaces the provider.
      */
-    vendor?: pulumi.Input<string | undefined>;
+    vendor?: pulumi.Input<string>;
 }
 
 /**
@@ -207,19 +196,19 @@ export interface GatewayProviderArgs {
     /**
      * Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
      */
-    bedrockApi?: pulumi.Input<string | undefined>;
+    bedrockApi?: pulumi.Input<string>;
     /**
      * AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
      */
-    bedrockRegion?: pulumi.Input<string | undefined>;
+    bedrockRegion?: pulumi.Input<string>;
     /**
      * Upstream endpoint URL, for example https://my-resource.openai.azure.com or https://us-central1-aiplatform.googleapis.com. Required only for azure and google-vertex; can be updated in place.
      */
-    endpoint?: pulumi.Input<string | undefined>;
+    endpoint?: pulumi.Input<string>;
     /**
      * Require known model pricing before forwarding requests. Defaults to true.
      */
-    requirePricing?: pulumi.Input<boolean | undefined>;
+    requirePricing?: pulumi.Input<boolean>;
     /**
      * Organization-unique provider slug. Changing it replaces the provider.
      */

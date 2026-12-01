@@ -159,12 +159,6 @@ func (GatewayApiKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayApiKeyState)(nil)).Elem()
 }
 
-// GatewayApiKeyExists checks whether an existing GatewayApiKey resource with the given ID exists.
-func GatewayApiKeyExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewayApiKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewayApiKey:GatewayApiKey", id, state, "", opts...)
-}
-
 type gatewayApiKeyArgs struct {
 	// Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
 	CacheEnabled *bool `pulumi:"cacheEnabled"`

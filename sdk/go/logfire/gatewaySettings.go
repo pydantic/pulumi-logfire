@@ -123,12 +123,6 @@ func (GatewaySettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewaySettingsState)(nil)).Elem()
 }
 
-// GatewaySettingsExists checks whether an existing GatewaySettings resource with the given ID exists.
-func GatewaySettingsExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewaySettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewaySettings:GatewaySettings", id, state, "", opts...)
-}
-
 type gatewaySettingsArgs struct {
 	// Whether the AI Gateway is enabled for the organization. Set to `true` to switch the AI Gateway on, or `false` to switch it off.
 	Enabled bool `pulumi:"enabled"`

@@ -23,18 +23,17 @@ class GatewayOptimizationRuleArgs:
     def __init__(__self__, *,
                  category: pulumi.Input[_builtins.str],
                  instruction: pulumi.Input[_builtins.str],
-                 action: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_role: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 priority: pulumi.Input[Optional[_builtins.int]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]] = None,
-                 trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None):
+                 action: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 failure_mode: Optional[pulumi.Input[_builtins.str]] = None,
+                 message_role: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]] = None,
+                 trigger_pattern: Optional[pulumi.Input[_builtins.str]] = None):
         """
         The set of arguments for constructing a GatewayOptimizationRule resource.
-
         :param pulumi.Input[_builtins.str] category: Catalog category of the rule. One of `prompt_hygiene`, `tool_use`, `verbosity`, `quality`, or `style`.
         :param pulumi.Input[_builtins.str] instruction: Text that a `transform` rule appends to the message that `message_role` selects.
         :param pulumi.Input[_builtins.str] action: `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
@@ -94,133 +93,132 @@ class GatewayOptimizationRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def action(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
         """
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def action(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Rule description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the Gateway applies the rule. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="failureMode")
-    def failure_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def failure_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         What the Gateway does when it cannot evaluate the rule. `fail_open` skips the rule and serves the request. `fail_closed` refuses the request. Defaults to `fail_open`.
         """
         return pulumi.get(self, "failure_mode")
 
     @failure_mode.setter
-    def failure_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def failure_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "failure_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="messageRole")
-    def message_role(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def message_role(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         """
         return pulumi.get(self, "message_role")
 
     @message_role.setter
-    def message_role(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def message_role(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "message_role", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique rule name, at most 2,048 bytes in UTF-8.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]:
+    def targets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]:
         """
         Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         """
         return pulumi.get(self, "targets")
 
     @targets.setter
-    def targets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]):
+    def targets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]):
         pulumi.set(self, "targets", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerPattern")
-    def trigger_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def trigger_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
         """
         return pulumi.get(self, "trigger_pattern")
 
     @trigger_pattern.setter
-    def trigger_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def trigger_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "trigger_pattern", value)
 
 
 @pulumi.input_type
 class _GatewayOptimizationRuleState:
     def __init__(__self__, *,
-                 action: pulumi.Input[Optional[_builtins.str]] = None,
-                 category: pulumi.Input[Optional[_builtins.str]] = None,
-                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 instruction: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_role: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 priority: pulumi.Input[Optional[_builtins.int]] = None,
-                 source: pulumi.Input[Optional[_builtins.str]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]] = None,
-                 template_slug: pulumi.Input[Optional[_builtins.str]] = None,
-                 trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None):
+                 action: Optional[pulumi.Input[_builtins.str]] = None,
+                 category: Optional[pulumi.Input[_builtins.str]] = None,
+                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 failure_mode: Optional[pulumi.Input[_builtins.str]] = None,
+                 instruction: Optional[pulumi.Input[_builtins.str]] = None,
+                 message_role: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 source: Optional[pulumi.Input[_builtins.str]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]] = None,
+                 template_slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 trigger_pattern: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayOptimizationRule resources.
-
         :param pulumi.Input[_builtins.str] action: `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
         :param pulumi.Input[_builtins.str] category: Catalog category of the rule. One of `prompt_hygiene`, `tool_use`, `verbosity`, `quality`, or `style`.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the rule was created.
@@ -266,167 +264,167 @@ class _GatewayOptimizationRuleState:
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def action(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
         """
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def action(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter
-    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def category(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Catalog category of the rule. One of `prompt_hygiene`, `tool_use`, `verbosity`, `quality`, or `style`.
         """
         return pulumi.get(self, "category")
 
     @category.setter
-    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def category(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "category", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Timestamp when the rule was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Rule description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the Gateway applies the rule. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="failureMode")
-    def failure_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def failure_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         What the Gateway does when it cannot evaluate the rule. `fail_open` skips the rule and serves the request. `fail_closed` refuses the request. Defaults to `fail_open`.
         """
         return pulumi.get(self, "failure_mode")
 
     @failure_mode.setter
-    def failure_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def failure_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "failure_mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def instruction(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def instruction(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Text that a `transform` rule appends to the message that `message_role` selects.
         """
         return pulumi.get(self, "instruction")
 
     @instruction.setter
-    def instruction(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def instruction(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "instruction", value)
 
     @_builtins.property
     @pulumi.getter(name="messageRole")
-    def message_role(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def message_role(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         """
         return pulumi.get(self, "message_role")
 
     @message_role.setter
-    def message_role(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def message_role(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "message_role", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique rule name, at most 2,048 bytes in UTF-8.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def source(self) -> Optional[pulumi.Input[_builtins.str]]:
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def source(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter
-    def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]:
+    def targets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]:
         """
         Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         """
         return pulumi.get(self, "targets")
 
     @targets.setter
-    def targets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]):
+    def targets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]]]):
         pulumi.set(self, "targets", value)
 
     @_builtins.property
     @pulumi.getter(name="templateSlug")
-    def template_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def template_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Catalog template of a `builtin` rule. Null for a `user` rule.
         """
         return pulumi.get(self, "template_slug")
 
     @template_slug.setter
-    def template_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def template_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "template_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerPattern")
-    def trigger_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def trigger_pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
         """
         return pulumi.get(self, "trigger_pattern")
 
     @trigger_pattern.setter
-    def trigger_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def trigger_pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "trigger_pattern", value)
 
 
@@ -436,17 +434,17 @@ class GatewayOptimizationRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action: pulumi.Input[Optional[_builtins.str]] = None,
-                 category: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 instruction: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_role: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 priority: pulumi.Input[Optional[_builtins.int]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]]] = None,
-                 trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 action: Optional[pulumi.Input[_builtins.str]] = None,
+                 category: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 failure_mode: Optional[pulumi.Input[_builtins.str]] = None,
+                 instruction: Optional[pulumi.Input[_builtins.str]] = None,
+                 message_role: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]]] = None,
+                 trigger_pattern: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
         ## Import
@@ -479,7 +477,6 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayOptimizationRule:GatewayOptimizationRule concise_support' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ee00"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
@@ -491,7 +488,7 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] message_role: Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         :param pulumi.Input[_builtins.str] name: Organization-unique rule name, at most 2,048 bytes in UTF-8.
         :param pulumi.Input[_builtins.int] priority: When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         :param pulumi.Input[_builtins.str] trigger_pattern: Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
         """
         ...
@@ -531,7 +528,6 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayOptimizationRule:GatewayOptimizationRule concise_support' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ee00"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param GatewayOptimizationRuleArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -547,17 +543,17 @@ class GatewayOptimizationRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action: pulumi.Input[Optional[_builtins.str]] = None,
-                 category: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 instruction: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_role: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 priority: pulumi.Input[Optional[_builtins.int]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]]] = None,
-                 trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 action: Optional[pulumi.Input[_builtins.str]] = None,
+                 category: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 failure_mode: Optional[pulumi.Input[_builtins.str]] = None,
+                 instruction: Optional[pulumi.Input[_builtins.str]] = None,
+                 message_role: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]]] = None,
+                 trigger_pattern: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -595,20 +591,20 @@ class GatewayOptimizationRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            action: pulumi.Input[Optional[_builtins.str]] = None,
-            category: pulumi.Input[Optional[_builtins.str]] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            instruction: pulumi.Input[Optional[_builtins.str]] = None,
-            message_role: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            priority: pulumi.Input[Optional[_builtins.int]] = None,
-            source: pulumi.Input[Optional[_builtins.str]] = None,
-            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]]] = None,
-            template_slug: pulumi.Input[Optional[_builtins.str]] = None,
-            trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None) -> 'GatewayOptimizationRule':
+            action: Optional[pulumi.Input[_builtins.str]] = None,
+            category: Optional[pulumi.Input[_builtins.str]] = None,
+            created_at: Optional[pulumi.Input[_builtins.str]] = None,
+            description: Optional[pulumi.Input[_builtins.str]] = None,
+            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+            failure_mode: Optional[pulumi.Input[_builtins.str]] = None,
+            instruction: Optional[pulumi.Input[_builtins.str]] = None,
+            message_role: Optional[pulumi.Input[_builtins.str]] = None,
+            name: Optional[pulumi.Input[_builtins.str]] = None,
+            priority: Optional[pulumi.Input[_builtins.int]] = None,
+            source: Optional[pulumi.Input[_builtins.str]] = None,
+            targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]]] = None,
+            template_slug: Optional[pulumi.Input[_builtins.str]] = None,
+            trigger_pattern: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayOptimizationRule':
         """
         Get an existing GatewayOptimizationRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -626,7 +622,7 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] message_role: Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         :param pulumi.Input[_builtins.str] name: Organization-unique rule name, at most 2,048 bytes in UTF-8.
         :param pulumi.Input[_builtins.int] priority: When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         :param pulumi.Input[_builtins.str] template_slug: Catalog template of a `builtin` rule. Null for a `user` rule.
         :param pulumi.Input[_builtins.str] trigger_pattern: Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
         """
@@ -649,40 +645,6 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         __props__.__dict__["template_slug"] = template_slug
         __props__.__dict__["trigger_pattern"] = trigger_pattern
         return GatewayOptimizationRule(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            action: pulumi.Input[Optional[_builtins.str]] = None,
-            category: pulumi.Input[Optional[_builtins.str]] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            failure_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            instruction: pulumi.Input[Optional[_builtins.str]] = None,
-            message_role: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            priority: pulumi.Input[Optional[_builtins.int]] = None,
-            source: pulumi.Input[Optional[_builtins.str]] = None,
-            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict', 'outputs.GatewayOptimizationRuleTarget']]]]] = None,
-            template_slug: pulumi.Input[Optional[_builtins.str]] = None,
-            trigger_pattern: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["action"] = action
-        __props__["category"] = category
-        __props__["createdAt"] = created_at
-        __props__["description"] = description
-        __props__["enabled"] = enabled
-        __props__["failureMode"] = failure_mode
-        __props__["instruction"] = instruction
-        __props__["messageRole"] = message_role
-        __props__["name"] = name
-        __props__["priority"] = priority
-        __props__["source"] = source
-        __props__["targets"] = targets
-        __props__["templateSlug"] = template_slug
-        __props__["triggerPattern"] = trigger_pattern
-        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayOptimizationRule:GatewayOptimizationRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

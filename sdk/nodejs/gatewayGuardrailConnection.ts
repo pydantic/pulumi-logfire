@@ -55,17 +55,6 @@ export class GatewayGuardrailConnection extends pulumi.CustomResource {
         return new GatewayGuardrailConnection(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing GatewayGuardrailConnection resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: GatewayGuardrailConnectionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection';
 
@@ -159,32 +148,32 @@ export interface GatewayGuardrailConnectionState {
     /**
      * Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
      */
-    authType?: pulumi.Input<string | undefined>;
+    authType?: pulumi.Input<string>;
     /**
      * Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
      */
-    baseUrl?: pulumi.Input<string | undefined>;
-    bearerToken?: pulumi.Input<string | undefined>;
+    baseUrl?: pulumi.Input<string>;
+    bearerToken?: pulumi.Input<string>;
     /**
      * Timestamp when the connection was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Whether the Gateway uses the connection. Defaults to true.
      */
-    enabled?: pulumi.Input<boolean | undefined>;
+    enabled?: pulumi.Input<boolean>;
     /**
      * Number of Presidio guardrails that use the connection.
      */
-    guardrailCount?: pulumi.Input<number | undefined>;
+    guardrailCount?: pulumi.Input<number>;
     /**
      * Organization-unique connection name. At most 255 characters.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
      */
-    timeoutMs?: pulumi.Input<number | undefined>;
+    timeoutMs?: pulumi.Input<number>;
 }
 
 /**
@@ -194,22 +183,22 @@ export interface GatewayGuardrailConnectionArgs {
     /**
      * Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
      */
-    authType?: pulumi.Input<string | undefined>;
+    authType?: pulumi.Input<string>;
     /**
      * Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
      */
     baseUrl: pulumi.Input<string>;
-    bearerToken?: pulumi.Input<string | undefined>;
+    bearerToken?: pulumi.Input<string>;
     /**
      * Whether the Gateway uses the connection. Defaults to true.
      */
-    enabled?: pulumi.Input<boolean | undefined>;
+    enabled?: pulumi.Input<boolean>;
     /**
      * Organization-unique connection name. At most 255 characters.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
      */
-    timeoutMs?: pulumi.Input<number | undefined>;
+    timeoutMs?: pulumi.Input<number>;
 }

@@ -44,17 +44,6 @@ export class FrontendApplication extends pulumi.CustomResource {
         return new FrontendApplication(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing FrontendApplication resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: FrontendApplicationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/frontendApplication:FrontendApplication", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/frontendApplication:FrontendApplication';
 
@@ -151,35 +140,35 @@ export interface FrontendApplicationState {
     /**
      * Allow creation when telemetry already reports under `name`. Set this before replacing `serviceNamespace` or `environment` without changing `name`.
      */
-    adoptExistingServiceName?: pulumi.Input<boolean | undefined>;
+    adoptExistingServiceName?: pulumi.Input<boolean>;
     /**
      * Timestamp when the application was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Immutable value used to overwrite `deployment.environment.name` when set.
      */
-    environment?: pulumi.Input<string | undefined>;
+    environment?: pulumi.Input<string>;
     /**
      * Application name. Logfire overwrites `service.name` with this value. The API cannot rename an application, so changing this replaces it, unless the new value is its current name in Logfire. After a rename in the Logfire UI, Pulumi keeps the configured name and plans no change. Update this value to the new name to follow the rename without a replacement.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * UUID of the project that owns the application.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * Immutable value used to overwrite `service.namespace` when set.
      */
-    serviceNamespace?: pulumi.Input<string | undefined>;
+    serviceNamespace?: pulumi.Input<string>;
     /**
      * An active restricted browser token. The provider recovers this value on refresh and import.
      */
-    token?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string>;
     /**
      * Identifier of an active restricted browser token.
      */
-    tokenId?: pulumi.Input<string | undefined>;
+    tokenId?: pulumi.Input<string>;
 }
 
 /**
@@ -189,15 +178,15 @@ export interface FrontendApplicationArgs {
     /**
      * Allow creation when telemetry already reports under `name`. Set this before replacing `serviceNamespace` or `environment` without changing `name`.
      */
-    adoptExistingServiceName?: pulumi.Input<boolean | undefined>;
+    adoptExistingServiceName?: pulumi.Input<boolean>;
     /**
      * Immutable value used to overwrite `deployment.environment.name` when set.
      */
-    environment?: pulumi.Input<string | undefined>;
+    environment?: pulumi.Input<string>;
     /**
      * Application name. Logfire overwrites `service.name` with this value. The API cannot rename an application, so changing this replaces it, unless the new value is its current name in Logfire. After a rename in the Logfire UI, Pulumi keeps the configured name and plans no change. Update this value to the new name to follow the rename without a replacement.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * UUID of the project that owns the application.
      */
@@ -205,5 +194,5 @@ export interface FrontendApplicationArgs {
     /**
      * Immutable value used to overwrite `service.namespace` when set.
      */
-    serviceNamespace?: pulumi.Input<string | undefined>;
+    serviceNamespace?: pulumi.Input<string>;
 }

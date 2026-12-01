@@ -172,12 +172,6 @@ func (GatewayPresidioGuardrailState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayPresidioGuardrailState)(nil)).Elem()
 }
 
-// GatewayPresidioGuardrailExists checks whether an existing GatewayPresidioGuardrail resource with the given ID exists.
-func GatewayPresidioGuardrailExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewayPresidioGuardrailState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewayPresidioGuardrail:GatewayPresidioGuardrail", id, state, "", opts...)
-}
-
 type gatewayPresidioGuardrailArgs struct {
 	// UUID of a `GatewayGuardrailConnection` in the same organization.
 	ConnectionId string `pulumi:"connectionId"`

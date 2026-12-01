@@ -22,7 +22,6 @@ class GatewaySettingsArgs:
                  enabled: pulumi.Input[_builtins.bool]):
         """
         The set of arguments for constructing a GatewaySettings resource.
-
         :param pulumi.Input[_builtins.bool] enabled: Whether the AI Gateway is enabled for the organization. Set to `true` to switch the AI Gateway on, or `false` to switch it off.
         """
         pulumi.set(__self__, "enabled", enabled)
@@ -43,10 +42,9 @@ class GatewaySettingsArgs:
 @pulumi.input_type
 class _GatewaySettingsState:
     def __init__(__self__, *,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering GatewaySettings resources.
-
         :param pulumi.Input[_builtins.bool] enabled: Whether the AI Gateway is enabled for the organization. Set to `true` to switch the AI Gateway on, or `false` to switch it off.
         """
         if enabled is not None:
@@ -54,14 +52,14 @@ class _GatewaySettingsState:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the AI Gateway is enabled for the organization. Set to `true` to switch the AI Gateway on, or `false` to switch it off.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
@@ -71,7 +69,7 @@ class GatewaySettings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages whether the AI Gateway is enabled for the organization. New Logfire organizations start with the AI Gateway disabled. Requires a Growth or Enterprise Cloud plan, or a self-hosted deployment (Logfire v2026-11-27.01 or newer), and a token with `organization:read` to read and `organization:write_gateway` (`organization:write` is also accepted) to write. Works with both a direct organization API key and an `instance:admin` key through the provider `organization` setting.
@@ -115,7 +113,6 @@ class GatewaySettings(pulumi.CustomResource):
         ```sh
         $ pulumi import logfire:index/gatewaySettings:GatewaySettings this "organization"
         ```
-
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -170,7 +167,6 @@ class GatewaySettings(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewaySettings:GatewaySettings this "organization"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param GatewaySettingsArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -186,7 +182,7 @@ class GatewaySettings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -209,7 +205,7 @@ class GatewaySettings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> 'GatewaySettings':
+            enabled: Optional[pulumi.Input[_builtins.bool]] = None) -> 'GatewaySettings':
         """
         Get an existing GatewaySettings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -225,14 +221,6 @@ class GatewaySettings(pulumi.CustomResource):
 
         __props__.__dict__["enabled"] = enabled
         return GatewaySettings(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["enabled"] = enabled
-        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewaySettings:GatewaySettings', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

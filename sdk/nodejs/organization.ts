@@ -53,17 +53,6 @@ export class Organization extends pulumi.CustomResource {
         return new Organization(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing Organization resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: OrganizationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/organization:Organization", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/organization:Organization';
 
@@ -187,57 +176,57 @@ export interface OrganizationState {
     /**
      * Whether AI features are enabled.
      */
-    aiEnabled?: pulumi.Input<boolean | undefined>;
+    aiEnabled?: pulumi.Input<boolean>;
     /**
      * Avatar URL.
      */
-    avatar?: pulumi.Input<string | undefined>;
+    avatar?: pulumi.Input<string>;
     /**
      * Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
      *
      * @deprecated Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
      */
-    billingEmail?: pulumi.Input<string | undefined>;
+    billingEmail?: pulumi.Input<string>;
     /**
      * Timestamp when the organization was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
      */
-    deletionProtection?: pulumi.Input<boolean | undefined>;
+    deletionProtection?: pulumi.Input<boolean>;
     /**
      * Organization description.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Display name shown in the UI.
      */
-    displayName?: pulumi.Input<string | undefined>;
+    displayName?: pulumi.Input<string>;
     /**
      * Whether gateway features are enabled.
      */
-    gatewayEnabled?: pulumi.Input<boolean | undefined>;
+    gatewayEnabled?: pulumi.Input<boolean>;
     /**
      * Organization GitHub handle.
      */
-    githubHandle?: pulumi.Input<string | undefined>;
+    githubHandle?: pulumi.Input<string>;
     /**
      * Whether the organization has access to the admin panel.
      */
-    hasAdminPanel?: pulumi.Input<boolean | undefined>;
+    hasAdminPanel?: pulumi.Input<boolean>;
     /**
      * Organization location.
      */
-    location?: pulumi.Input<string | undefined>;
+    location?: pulumi.Input<string>;
     /**
      * Organization name/slug.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * Timestamp when the organization was last updated.
      */
-    updatedAt?: pulumi.Input<string | undefined>;
+    updatedAt?: pulumi.Input<string>;
 }
 
 /**
@@ -247,35 +236,35 @@ export interface OrganizationArgs {
     /**
      * Avatar URL.
      */
-    avatar?: pulumi.Input<string | undefined>;
+    avatar?: pulumi.Input<string>;
     /**
      * Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
      *
      * @deprecated Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
      */
-    billingEmail?: pulumi.Input<string | undefined>;
+    billingEmail?: pulumi.Input<string>;
     /**
      * Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
      */
-    deletionProtection?: pulumi.Input<boolean | undefined>;
+    deletionProtection?: pulumi.Input<boolean>;
     /**
      * Organization description.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Display name shown in the UI.
      */
-    displayName?: pulumi.Input<string | undefined>;
+    displayName?: pulumi.Input<string>;
     /**
      * Organization GitHub handle.
      */
-    githubHandle?: pulumi.Input<string | undefined>;
+    githubHandle?: pulumi.Input<string>;
     /**
      * Organization location.
      */
-    location?: pulumi.Input<string | undefined>;
+    location?: pulumi.Input<string>;
     /**
      * Organization name/slug.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
 }

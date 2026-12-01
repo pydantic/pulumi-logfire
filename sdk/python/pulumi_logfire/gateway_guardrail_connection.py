@@ -20,14 +20,13 @@ __all__ = ['GatewayGuardrailConnectionArgs', 'GatewayGuardrailConnection']
 class GatewayGuardrailConnectionArgs:
     def __init__(__self__, *,
                  base_url: pulumi.Input[_builtins.str],
-                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout_ms: pulumi.Input[Optional[_builtins.int]] = None):
+                 auth_type: Optional[pulumi.Input[_builtins.str]] = None,
+                 bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 timeout_ms: Optional[pulumi.Input[_builtins.int]] = None):
         """
         The set of arguments for constructing a GatewayGuardrailConnection resource.
-
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Gateway uses the connection. Defaults to true.
@@ -60,76 +59,75 @@ class GatewayGuardrailConnectionArgs:
 
     @_builtins.property
     @pulumi.getter(name="authType")
-    def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def auth_type(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         """
         return pulumi.get(self, "auth_type")
 
     @auth_type.setter
-    def auth_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def auth_type(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
     @pulumi.getter(name="bearerToken")
-    def bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
         return pulumi.get(self, "bearer_token")
 
     @bearer_token.setter
-    def bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def bearer_token(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "bearer_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the Gateway uses the connection. Defaults to true.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique connection name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutMs")
-    def timeout_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def timeout_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
         """
         return pulumi.get(self, "timeout_ms")
 
     @timeout_ms.setter
-    def timeout_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def timeout_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "timeout_ms", value)
 
 
 @pulumi.input_type
 class _GatewayGuardrailConnectionState:
     def __init__(__self__, *,
-                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 base_url: pulumi.Input[Optional[_builtins.str]] = None,
-                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 guardrail_count: pulumi.Input[Optional[_builtins.int]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout_ms: pulumi.Input[Optional[_builtins.int]] = None):
+                 auth_type: Optional[pulumi.Input[_builtins.str]] = None,
+                 base_url: Optional[pulumi.Input[_builtins.str]] = None,
+                 bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 guardrail_count: Optional[pulumi.Input[_builtins.int]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 timeout_ms: Optional[pulumi.Input[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering GatewayGuardrailConnection resources.
-
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the connection was created.
@@ -157,95 +155,95 @@ class _GatewayGuardrailConnectionState:
 
     @_builtins.property
     @pulumi.getter(name="authType")
-    def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def auth_type(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         """
         return pulumi.get(self, "auth_type")
 
     @auth_type.setter
-    def auth_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def auth_type(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
     @pulumi.getter(name="baseUrl")
-    def base_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def base_url(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
         """
         return pulumi.get(self, "base_url")
 
     @base_url.setter
-    def base_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def base_url(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "base_url", value)
 
     @_builtins.property
     @pulumi.getter(name="bearerToken")
-    def bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
         return pulumi.get(self, "bearer_token")
 
     @bearer_token.setter
-    def bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def bearer_token(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "bearer_token", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Timestamp when the connection was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the Gateway uses the connection. Defaults to true.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailCount")
-    def guardrail_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def guardrail_count(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Number of Presidio guardrails that use the connection.
         """
         return pulumi.get(self, "guardrail_count")
 
     @guardrail_count.setter
-    def guardrail_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def guardrail_count(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "guardrail_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique connection name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutMs")
-    def timeout_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def timeout_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
         """
         return pulumi.get(self, "timeout_ms")
 
     @timeout_ms.setter
-    def timeout_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def timeout_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "timeout_ms", value)
 
 
@@ -255,12 +253,12 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 base_url: pulumi.Input[Optional[_builtins.str]] = None,
-                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 auth_type: Optional[pulumi.Input[_builtins.str]] = None,
+                 base_url: Optional[pulumi.Input[_builtins.str]] = None,
+                 bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 timeout_ms: Optional[pulumi.Input[_builtins.int]] = None,
                  __props__=None):
         """
         ## Import
@@ -298,7 +296,6 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
         configuration; the next apply writes that token to the imported connection.
 
         Import does not recover the existing token.
-
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -351,7 +348,6 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
 
         Import does not recover the existing token.
 
-
         :param str resource_name: The name of the resource.
         :param GatewayGuardrailConnectionArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -367,12 +363,12 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 base_url: pulumi.Input[Optional[_builtins.str]] = None,
-                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 auth_type: Optional[pulumi.Input[_builtins.str]] = None,
+                 base_url: Optional[pulumi.Input[_builtins.str]] = None,
+                 bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 timeout_ms: Optional[pulumi.Input[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -404,14 +400,14 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-            base_url: pulumi.Input[Optional[_builtins.str]] = None,
-            bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            guardrail_count: pulumi.Input[Optional[_builtins.int]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            timeout_ms: pulumi.Input[Optional[_builtins.int]] = None) -> 'GatewayGuardrailConnection':
+            auth_type: Optional[pulumi.Input[_builtins.str]] = None,
+            base_url: Optional[pulumi.Input[_builtins.str]] = None,
+            bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
+            created_at: Optional[pulumi.Input[_builtins.str]] = None,
+            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+            guardrail_count: Optional[pulumi.Input[_builtins.int]] = None,
+            name: Optional[pulumi.Input[_builtins.str]] = None,
+            timeout_ms: Optional[pulumi.Input[_builtins.int]] = None) -> 'GatewayGuardrailConnection':
         """
         Get an existing GatewayGuardrailConnection resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -440,28 +436,6 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["timeout_ms"] = timeout_ms
         return GatewayGuardrailConnection(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            auth_type: pulumi.Input[Optional[_builtins.str]] = None,
-            base_url: pulumi.Input[Optional[_builtins.str]] = None,
-            bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            guardrail_count: pulumi.Input[Optional[_builtins.int]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            timeout_ms: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["authType"] = auth_type
-        __props__["baseUrl"] = base_url
-        __props__["bearerToken"] = bearer_token
-        __props__["createdAt"] = created_at
-        __props__["enabled"] = enabled
-        __props__["guardrailCount"] = guardrail_count
-        __props__["name"] = name
-        __props__["timeoutMs"] = timeout_ms
-        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayGuardrailConnection:GatewayGuardrailConnection', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="authType")

@@ -130,5 +130,5 @@ export interface GetPagerdutyServiceOutputArgs {
     /**
      * PagerDuty account region (`us` or `eu`). Defaults to `us`.
      */
-    region?: pulumi.Input<string | undefined>;
+    region?: pulumi.Input<string>;
 }

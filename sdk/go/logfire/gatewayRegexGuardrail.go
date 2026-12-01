@@ -130,12 +130,6 @@ func (GatewayRegexGuardrailState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayRegexGuardrailState)(nil)).Elem()
 }
 
-// GatewayRegexGuardrailExists checks whether an existing GatewayRegexGuardrail resource with the given ID exists.
-func GatewayRegexGuardrailExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewayRegexGuardrailState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail", id, state, "", opts...)
-}
-
 type gatewayRegexGuardrailArgs struct {
 	// Guardrail description. At most 1000 characters.
 	Description *string `pulumi:"description"`

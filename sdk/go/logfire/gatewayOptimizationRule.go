@@ -172,12 +172,6 @@ func (GatewayOptimizationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayOptimizationRuleState)(nil)).Elem()
 }
 
-// GatewayOptimizationRuleExists checks whether an existing GatewayOptimizationRule resource with the given ID exists.
-func GatewayOptimizationRuleExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewayOptimizationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewayOptimizationRule:GatewayOptimizationRule", id, state, "", opts...)
-}
-
 type gatewayOptimizationRuleArgs struct {
 	// `transform` appends the instruction to the request. `observe` records that the rule matched and leaves the request unchanged. Defaults to `transform`.
 	Action *string `pulumi:"action"`

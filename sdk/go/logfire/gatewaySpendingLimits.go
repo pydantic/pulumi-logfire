@@ -139,12 +139,6 @@ func (GatewaySpendingLimitsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewaySpendingLimitsState)(nil)).Elem()
 }
 
-// GatewaySpendingLimitsExists checks whether an existing GatewaySpendingLimits resource with the given ID exists.
-func GatewaySpendingLimitsExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewaySpendingLimitsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewaySpendingLimits:GatewaySpendingLimits", id, state, "", opts...)
-}
-
 type gatewaySpendingLimitsArgs struct {
 	// The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
 	DailyUsd *int `pulumi:"dailyUsd"`

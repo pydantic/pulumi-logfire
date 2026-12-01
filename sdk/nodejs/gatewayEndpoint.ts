@@ -113,17 +113,6 @@ export class GatewayEndpoint extends pulumi.CustomResource {
         return new GatewayEndpoint(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing GatewayEndpoint resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: GatewayEndpointState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/gatewayEndpoint:GatewayEndpoint", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewayEndpoint:GatewayEndpoint';
 
@@ -197,19 +186,19 @@ export interface GatewayEndpointState {
     /**
      * Timestamp when the endpoint was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Endpoint description.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
      */
-    providers?: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[] | undefined>;
+    providers?: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[]>;
     /**
      * Organization-unique endpoint slug. Changing it replaces the endpoint.
      */
-    slug?: pulumi.Input<string | undefined>;
+    slug?: pulumi.Input<string>;
 }
 
 /**
@@ -219,7 +208,7 @@ export interface GatewayEndpointArgs {
     /**
      * Endpoint description.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
      */

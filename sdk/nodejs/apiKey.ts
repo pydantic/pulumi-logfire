@@ -43,17 +43,6 @@ export class ApiKey extends pulumi.CustomResource {
         return new ApiKey(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing ApiKey resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: ApiKeyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/apiKey:ApiKey", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/apiKey:ApiKey';
 
@@ -168,51 +157,51 @@ export class ApiKey extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ApiKey resources.
  */
 export interface ApiKeyState {
-    active?: pulumi.Input<boolean | undefined>;
+    active?: pulumi.Input<boolean>;
     /**
      * True for org-wide keys with no project scope.
      */
-    allProjects?: pulumi.Input<boolean | undefined>;
+    allProjects?: pulumi.Input<boolean>;
     /**
      * Timestamp when the key was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Display name of the user that created the key, when known.
      */
-    createdByName?: pulumi.Input<string | undefined>;
+    createdByName?: pulumi.Input<string>;
     /**
      * Free-form description. Can be updated in place; setting it to null clears it.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
      */
-    expiresAt?: pulumi.Input<string | undefined>;
+    expiresAt?: pulumi.Input<string>;
     /**
      * Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
      */
-    gateway?: pulumi.Input<inputs.ApiKeyGateway | undefined>;
+    gateway?: pulumi.Input<inputs.ApiKeyGateway>;
     /**
      * Display name for the key. Can be updated in place.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * Name of the project the key is scoped to, if any.
      */
-    projectName?: pulumi.Input<string | undefined>;
+    projectName?: pulumi.Input<string>;
     /**
      * OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
      */
-    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * The plaintext API key. Only returned on creation; never returned again by the API.
      */
-    token?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string>;
 }
 
 /**
@@ -222,23 +211,23 @@ export interface ApiKeyArgs {
     /**
      * Free-form description. Can be updated in place; setting it to null clears it.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Optional RFC3339 expiration timestamp (for example `2026-12-31T23:59:59Z`). If omitted, the key does not expire. Changing it replaces the key: expiry cannot be updated in place (an expired key cannot be re-enabled; create a new key instead).
      */
-    expiresAt?: pulumi.Input<string | undefined>;
+    expiresAt?: pulumi.Input<string>;
     /**
      * Gateway per-scope settings for keys with the `project:gateway_proxy` scope. Updatable in place. Removing the block clears every cap the key carries.
      */
-    gateway?: pulumi.Input<inputs.ApiKeyGateway | undefined>;
+    gateway?: pulumi.Input<inputs.ApiKeyGateway>;
     /**
      * Display name for the key. Can be updated in place.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * UUID of the project the key is scoped to. Omit for an org-wide key. Changing the project replaces the key. Scopes `project:read_otlp`, `project:write_otlp`, `project:gateway_proxy`, and `project:write_sourcemaps` require a project.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * OAuth scopes granted to the key (for example `project:write_otlp`). Changing scopes replaces the key: scopes cannot be updated in place.
      */

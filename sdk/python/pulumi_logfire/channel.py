@@ -21,12 +21,11 @@ __all__ = ['ChannelArgs', 'Channel']
 @pulumi.input_type
 class ChannelArgs:
     def __init__(__self__, *,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 config: pulumi.Input[Optional['ChannelConfigArgs']] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 config: Optional[pulumi.Input['ChannelConfigArgs']] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None):
         """
         The set of arguments for constructing a Channel resource.
-
         :param pulumi.Input[_builtins.bool] active: Whether the channel is active.
         :param pulumi.Input['ChannelConfigArgs'] config: Required channel configuration.
         :param pulumi.Input[_builtins.str] name: Channel name.
@@ -40,50 +39,49 @@ class ChannelArgs:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the channel is active.
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter
-    def config(self) -> pulumi.Input[Optional['ChannelConfigArgs']]:
+    def config(self) -> Optional[pulumi.Input['ChannelConfigArgs']]:
         """
         Required channel configuration.
         """
         return pulumi.get(self, "config")
 
     @config.setter
-    def config(self, value: pulumi.Input[Optional['ChannelConfigArgs']]):
+    def config(self, value: Optional[pulumi.Input['ChannelConfigArgs']]):
         pulumi.set(self, "config", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Channel name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _ChannelState:
     def __init__(__self__, *,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 config: pulumi.Input[Optional['ChannelConfigArgs']] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 config: Optional[pulumi.Input['ChannelConfigArgs']] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Channel resources.
-
         :param pulumi.Input[_builtins.bool] active: Whether the channel is active.
         :param pulumi.Input['ChannelConfigArgs'] config: Required channel configuration.
         :param pulumi.Input[_builtins.str] name: Channel name.
@@ -97,38 +95,38 @@ class _ChannelState:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the channel is active.
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter
-    def config(self) -> pulumi.Input[Optional['ChannelConfigArgs']]:
+    def config(self) -> Optional[pulumi.Input['ChannelConfigArgs']]:
         """
         Required channel configuration.
         """
         return pulumi.get(self, "config")
 
     @config.setter
-    def config(self, value: pulumi.Input[Optional['ChannelConfigArgs']]):
+    def config(self, value: Optional[pulumi.Input['ChannelConfigArgs']]):
         pulumi.set(self, "config", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Channel name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
@@ -138,9 +136,9 @@ class Channel(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 config: pulumi.Input[Optional[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 config: Optional[pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Logfire alert channel. Import accepts the channel UUID or its name (label).
@@ -210,11 +208,10 @@ class Channel(pulumi.CustomResource):
         $ pulumi import logfire:index/channel:Channel example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether the channel is active.
-        :param pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']] config: Required channel configuration.
+        :param pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict']] config: Required channel configuration.
         :param pulumi.Input[_builtins.str] name: Channel name.
         """
         ...
@@ -291,7 +288,6 @@ class Channel(pulumi.CustomResource):
         $ pulumi import logfire:index/channel:Channel example' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param ChannelArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -307,9 +303,9 @@ class Channel(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 config: pulumi.Input[Optional[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 config: Optional[pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -332,9 +328,9 @@ class Channel(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            active: pulumi.Input[Optional[_builtins.bool]] = None,
-            config: pulumi.Input[Optional[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Channel':
+            active: Optional[pulumi.Input[_builtins.bool]] = None,
+            config: Optional[pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict']]] = None,
+            name: Optional[pulumi.Input[_builtins.str]] = None) -> 'Channel':
         """
         Get an existing Channel resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -343,7 +339,7 @@ class Channel(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether the channel is active.
-        :param pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']] config: Required channel configuration.
+        :param pulumi.Input[Union['ChannelConfigArgs', 'ChannelConfigArgsDict']] config: Required channel configuration.
         :param pulumi.Input[_builtins.str] name: Channel name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -354,18 +350,6 @@ class Channel(pulumi.CustomResource):
         __props__.__dict__["config"] = config
         __props__.__dict__["name"] = name
         return Channel(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            active: pulumi.Input[Optional[_builtins.bool]] = None,
-            config: pulumi.Input[Optional[Union['ChannelConfigArgs', 'ChannelConfigArgsDict', 'outputs.ChannelConfig']]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["active"] = active
-        __props__["config"] = config
-        __props__["name"] = name
-        return pulumi.runtime.exists_resource(None, 'logfire:index/channel:Channel', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

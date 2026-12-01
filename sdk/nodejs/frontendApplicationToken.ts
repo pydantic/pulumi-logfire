@@ -50,17 +50,6 @@ export class FrontendApplicationToken extends pulumi.CustomResource {
         return new FrontendApplicationToken(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing FrontendApplicationToken resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: FrontendApplicationTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/frontendApplicationToken:FrontendApplicationToken", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/frontendApplicationToken:FrontendApplicationToken';
 
@@ -160,35 +149,35 @@ export interface FrontendApplicationTokenState {
     /**
      * Existing active token to adopt instead of issuing another. Use the application's `tokenId` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
      */
-    adoptTokenId?: pulumi.Input<string | undefined>;
+    adoptTokenId?: pulumi.Input<string>;
     /**
      * UUID of the frontend application.
      */
-    applicationId?: pulumi.Input<string | undefined>;
+    applicationId?: pulumi.Input<string>;
     /**
      * Timestamp when the token was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Timestamp when the token was last used, when known.
      */
-    lastUsedAt?: pulumi.Input<string | undefined>;
+    lastUsedAt?: pulumi.Input<string>;
     /**
      * UUID of the project that owns the application.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * Revoke this token when its resource is destroyed. Before destroying the entire application tree, set this to `false` in a separate apply for the last token so application deletion can revoke all attached tokens.
      */
-    revokeOnDestroy?: pulumi.Input<boolean | undefined>;
+    revokeOnDestroy?: pulumi.Input<boolean>;
     /**
      * Token status. A managed token remains in state only while active.
      */
-    status?: pulumi.Input<string | undefined>;
+    status?: pulumi.Input<string>;
     /**
      * Active restricted browser token. The provider recovers this value on refresh and import.
      */
-    token?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string>;
 }
 
 /**
@@ -198,7 +187,7 @@ export interface FrontendApplicationTokenArgs {
     /**
      * Existing active token to adopt instead of issuing another. Use the application's `tokenId` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
      */
-    adoptTokenId?: pulumi.Input<string | undefined>;
+    adoptTokenId?: pulumi.Input<string>;
     /**
      * UUID of the frontend application.
      */
@@ -210,5 +199,5 @@ export interface FrontendApplicationTokenArgs {
     /**
      * Revoke this token when its resource is destroyed. Before destroying the entire application tree, set this to `false` in a separate apply for the last token so application deletion can revoke all attached tokens.
      */
-    revokeOnDestroy?: pulumi.Input<boolean | undefined>;
+    revokeOnDestroy?: pulumi.Input<boolean>;
 }

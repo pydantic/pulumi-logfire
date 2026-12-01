@@ -162,12 +162,6 @@ func (FrontendApplicationTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontendApplicationTokenState)(nil)).Elem()
 }
 
-// FrontendApplicationTokenExists checks whether an existing FrontendApplicationToken resource with the given ID exists.
-func FrontendApplicationTokenExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *FrontendApplicationTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/frontendApplicationToken:FrontendApplicationToken", id, state, "", opts...)
-}
-
 type frontendApplicationTokenArgs struct {
 	// Existing active token to adopt instead of issuing another. Use the application's `tokenId` for the initial handoff, then remove this resource only after a separately managed replacement has been deployed.
 	AdoptTokenId *string `pulumi:"adoptTokenId"`

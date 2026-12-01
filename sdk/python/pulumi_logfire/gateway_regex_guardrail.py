@@ -23,13 +23,12 @@ class GatewayRegexGuardrailArgs:
     def __init__(__self__, *,
                  pattern: pulumi.Input[_builtins.str],
                  targets: pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]],
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 flags: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]] = None):
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 flags: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]] = None):
         """
         The set of arguments for constructing a GatewayRegexGuardrail resource.
-
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] description: Guardrail description. At most 1000 characters.
@@ -73,63 +72,62 @@ class GatewayRegexGuardrailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Guardrail description. At most 1000 characters.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def flags(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def flags(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         """
         return pulumi.get(self, "flags")
 
     @flags.setter
-    def flags(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def flags(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "flags", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique guardrail name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
-    def sample_messages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
+    def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
-    def sample_messages(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]):
+    def sample_messages(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]):
         pulumi.set(self, "sample_messages", value)
 
 
 @pulumi.input_type
 class _GatewayRegexGuardrailState:
     def __init__(__self__, *,
-                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 flags: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
-                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]] = None):
+                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 flags: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 pattern: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]] = None):
         """
         Input properties used for looking up and filtering GatewayRegexGuardrail resources.
-
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the guardrail was created.
         :param pulumi.Input[_builtins.str] description: Guardrail description. At most 1000 characters.
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
@@ -154,83 +152,83 @@ class _GatewayRegexGuardrailState:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Timestamp when the guardrail was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Guardrail description. At most 1000 characters.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def flags(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def flags(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         """
         return pulumi.get(self, "flags")
 
     @flags.setter
-    def flags(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def flags(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "flags", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique guardrail name. At most 255 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
         """
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
-    def sample_messages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
+    def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
-    def sample_messages(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]):
+    def sample_messages(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]):
         pulumi.set(self, "sample_messages", value)
 
     @_builtins.property
     @pulumi.getter
-    def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]]:
+    def targets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]]:
         """
         Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         return pulumi.get(self, "targets")
 
     @targets.setter
-    def targets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]]):
+    def targets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]]]):
         pulumi.set(self, "targets", value)
 
 
@@ -240,12 +238,12 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 flags: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
-                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict', 'outputs.GatewayRegexGuardrailSampleMessage']]]]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 flags: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 pattern: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict']]]]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]]] = None,
                  __props__=None):
         """
         ## Import
@@ -278,14 +276,13 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail order_ids' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ed55"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Guardrail description. At most 1000 characters.
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         ...
     @overload
@@ -324,7 +321,6 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         $ pulumi import logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail order_ids' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ed55"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param GatewayRegexGuardrailArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -340,12 +336,12 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 flags: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
-                 sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict', 'outputs.GatewayRegexGuardrailSampleMessage']]]]] = None,
-                 targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 flags: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 pattern: Optional[pulumi.Input[_builtins.str]] = None,
+                 sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict']]]]] = None,
+                 targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -376,13 +372,13 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            flags: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            pattern: pulumi.Input[Optional[_builtins.str]] = None,
-            sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict', 'outputs.GatewayRegexGuardrailSampleMessage']]]]] = None,
-            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]]] = None) -> 'GatewayRegexGuardrail':
+            created_at: Optional[pulumi.Input[_builtins.str]] = None,
+            description: Optional[pulumi.Input[_builtins.str]] = None,
+            flags: Optional[pulumi.Input[_builtins.str]] = None,
+            name: Optional[pulumi.Input[_builtins.str]] = None,
+            pattern: Optional[pulumi.Input[_builtins.str]] = None,
+            sample_messages: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict']]]]] = None,
+            targets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]]] = None) -> 'GatewayRegexGuardrail':
         """
         Get an existing GatewayRegexGuardrail resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -395,7 +391,7 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -409,26 +405,6 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         __props__.__dict__["sample_messages"] = sample_messages
         __props__.__dict__["targets"] = targets
         return GatewayRegexGuardrail(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            flags: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            pattern: pulumi.Input[Optional[_builtins.str]] = None,
-            sample_messages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict', 'outputs.GatewayRegexGuardrailSampleMessage']]]]] = None,
-            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict', 'outputs.GatewayRegexGuardrailTarget']]]]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["createdAt"] = created_at
-        __props__["description"] = description
-        __props__["flags"] = flags
-        __props__["name"] = name
-        __props__["pattern"] = pattern
-        __props__["sampleMessages"] = sample_messages
-        __props__["targets"] = targets
-        return pulumi.runtime.exists_resource(None, 'logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

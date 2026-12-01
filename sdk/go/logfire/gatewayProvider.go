@@ -158,12 +158,6 @@ func (GatewayProviderState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayProviderState)(nil)).Elem()
 }
 
-// GatewayProviderExists checks whether an existing GatewayProvider resource with the given ID exists.
-func GatewayProviderExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *GatewayProviderState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("logfire:index/gatewayProvider:GatewayProvider", id, state, "", opts...)
-}
-
 type gatewayProviderArgs struct {
 	ApiKey string `pulumi:"apiKey"`
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.

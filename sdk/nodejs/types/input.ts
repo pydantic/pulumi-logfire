@@ -13,7 +13,7 @@ export interface AlertChannelAssignment {
     /**
      * ID of a `logfire.Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
      */
-    scheduleId?: pulumi.Input<string | undefined>;
+    scheduleId?: pulumi.Input<string>;
 }
 
 export interface AlertInstancePolicy {
@@ -39,66 +39,66 @@ export interface ApiKeyGateway {
     /**
      * Whether gateway responses are cached. Null inherits the project default.
      */
-    cacheEnabled?: pulumi.Input<boolean | undefined>;
+    cacheEnabled?: pulumi.Input<boolean>;
     /**
      * Maximum gateway spend in whole US dollars per day. Null means no limit.
      */
-    spendingLimitDaily?: pulumi.Input<number | undefined>;
+    spendingLimitDaily?: pulumi.Input<number>;
     /**
      * Maximum gateway spend in whole US dollars per month. Null means no limit.
      */
-    spendingLimitMonthly?: pulumi.Input<number | undefined>;
+    spendingLimitMonthly?: pulumi.Input<number>;
     /**
      * Maximum lifetime gateway spend in whole US dollars. Null means no limit.
      */
-    spendingLimitTotal?: pulumi.Input<number | undefined>;
+    spendingLimitTotal?: pulumi.Input<number>;
     /**
      * Maximum gateway spend in whole US dollars per week. Null means no limit.
      */
-    spendingLimitWeekly?: pulumi.Input<number | undefined>;
+    spendingLimitWeekly?: pulumi.Input<number>;
 }
 
 export interface ChannelConfig {
     /**
      * Opsgenie API key.
      */
-    authKey?: pulumi.Input<string | undefined>;
+    authKey?: pulumi.Input<string>;
     /**
      * Opsgenie API base URL, for example `https://api.eu.opsgenie.com` for an EU account. Only for `opsgenie` channels. Omitting it on an existing channel retains the current value; set it to `https://api.opsgenie.com` explicitly to return to the default US endpoint.
      */
-    baseUrl?: pulumi.Input<string | undefined>;
+    baseUrl?: pulumi.Input<string>;
     /**
      * Slack channel ID (for example `C0123456789`) the notifications are posted to. The Logfire Slack bot must already be a member of the channel.
      */
-    channelId?: pulumi.Input<string | undefined>;
+    channelId?: pulumi.Input<string>;
     /**
      * Webhook payload format.
      */
-    format?: pulumi.Input<string | undefined>;
+    format?: pulumi.Input<string>;
     /**
      * Whether Slack issue notifications include the "Ask your agent" MCP prompt line. Defaults to `true` for new Slack channels. Omitting it on an existing channel retains the current setting; set it to `true` explicitly to re-enable the prompt.
      */
-    includeAgentPrompt?: pulumi.Input<boolean | undefined>;
+    includeAgentPrompt?: pulumi.Input<boolean>;
     /**
      * ID of the organization's Slack App or PagerDuty App installation, created by connecting the platform in the Logfire UI (Organization Settings > Connections). The installation must belong to the same organization, be active, and match the channel type.
      */
-    installId?: pulumi.Input<string | undefined>;
+    installId?: pulumi.Input<string>;
     /**
      * Email addresses the channel notifies, 1 to 50. Required for `email` channels, which need a Logfire plan with custom email recipients. Logfire normalizes each address, for example by lowercasing its domain. The provider keeps the configured spelling when Logfire stores an equivalent one. A recipient who unsubscribes leaves the channel, and Logfire rejects an update that adds them back until you remove the address from the configuration.
      */
-    recipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    recipients?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * PagerDuty account region (`us` or `eu`). When omitted, Logfire uses the US Events API endpoint. Only for `pagerduty` channels; a `pagerduty-integration` channel takes its region from the connected account.
      */
-    region?: pulumi.Input<string | undefined>;
+    region?: pulumi.Input<string>;
     /**
      * PagerDuty Events API v2 integration routing key. Only for `pagerduty` channels; `pagerduty-integration` channels resolve the key from the installation instead.
      */
-    routingKey?: pulumi.Input<string | undefined>;
+    routingKey?: pulumi.Input<string>;
     /**
      * Logfire's ID (a UUID) for the PagerDuty service incidents are opened on, as approved for the installation when connecting PagerDuty. This is not PagerDuty's own service ID. Required for `pagerduty-integration` channels.
      */
-    serviceId?: pulumi.Input<string | undefined>;
+    serviceId?: pulumi.Input<string>;
     /**
      * Channel type (`webhook`, `email`, `opsgenie`, `pagerduty`, `pagerduty-integration`, or `slack-integration`).
      */
@@ -106,18 +106,18 @@ export interface ChannelConfig {
     /**
      * Webhook URL endpoint.
      */
-    url?: pulumi.Input<string | undefined>;
+    url?: pulumi.Input<string>;
 }
 
 export interface GatewayEndpointProvider {
     /**
      * Whether the Gateway routes to this provider. Defaults to true.
      */
-    active?: pulumi.Input<boolean | undefined>;
+    active?: pulumi.Input<boolean>;
     /**
      * The Gateway tries providers with a higher priority first. Providers with the same priority are tried in a random order that follows their weights. Defaults to 0.
      */
-    priority?: pulumi.Input<number | undefined>;
+    priority?: pulumi.Input<number>;
     /**
      * UUID of a `logfire.GatewayProvider` in the same organization.
      */
@@ -125,14 +125,14 @@ export interface GatewayEndpointProvider {
     /**
      * Positive relative weight among providers with the same priority. Defaults to 1.
      */
-    weight?: pulumi.Input<number | undefined>;
+    weight?: pulumi.Input<number>;
 }
 
 export interface GatewayOptimizationRuleTarget {
     /**
      * Agent name that the request must carry. Omit it to match every agent.
      */
-    agentName?: pulumi.Input<string | undefined>;
+    agentName?: pulumi.Input<string>;
     /**
      * Slug of a Gateway endpoint in the same organization, for example `logfire_gateway_endpoint.default.slug`.
      */
@@ -140,11 +140,11 @@ export interface GatewayOptimizationRuleTarget {
     /**
      * Model name that the requested model must equal. A `*` matches any run of characters, so `gpt-5*` matches `gpt-5` and `gpt-5-mini`. It is not a regular expression. Omit it to match every model.
      */
-    modelPattern?: pulumi.Input<string | undefined>;
+    modelPattern?: pulumi.Input<string>;
     /**
      * Regular expression that the system prompt must match. Omit it to match every system prompt.
      */
-    systemPromptPattern?: pulumi.Input<string | undefined>;
+    systemPromptPattern?: pulumi.Input<string>;
 }
 
 export interface GatewayPrebuiltGuardrailSampleMessage {
@@ -166,14 +166,14 @@ export interface GatewayPrebuiltGuardrailTarget {
     /**
      * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
      */
-    endpointSlug?: pulumi.Input<string | undefined>;
+    endpointSlug?: pulumi.Input<string>;
 }
 
 export interface GatewayPresidioGuardrailOperator {
     /**
      * Replacement text. Required when `type` is `replace`, and not allowed otherwise.
      */
-    newValue?: pulumi.Input<string | undefined>;
+    newValue?: pulumi.Input<string>;
     /**
      * `redact` removes the entity. `replace` puts `newValue` in its place.
      */
@@ -188,7 +188,7 @@ export interface GatewayPresidioGuardrailTarget {
     /**
      * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
      */
-    endpointSlug?: pulumi.Input<string | undefined>;
+    endpointSlug?: pulumi.Input<string>;
 }
 
 export interface GatewayRegexGuardrailSampleMessage {
@@ -210,7 +210,7 @@ export interface GatewayRegexGuardrailTarget {
     /**
      * Slug of the endpoint the target applies to, for example `logfire_gateway_endpoint.default.slug`. Omit it to apply the target to every endpoint.
      */
-    endpointSlug?: pulumi.Input<string | undefined>;
+    endpointSlug?: pulumi.Input<string>;
 }
 
 export interface GroupMappingsMapping {
@@ -232,7 +232,7 @@ export interface GroupMappingsMappingOrganizationRole {
     /**
      * The roles that members of the group get in projects of this organization. Only listed projects are managed. Omit it or use an empty list for none.
      */
-    projectRoles?: pulumi.Input<pulumi.Input<inputs.GroupMappingsMappingOrganizationRoleProjectRole>[] | undefined>;
+    projectRoles?: pulumi.Input<pulumi.Input<inputs.GroupMappingsMappingOrganizationRoleProjectRole>[]>;
     /**
      * The built-in or custom organization role name. The API does not check it, so a wrong name gives no error and sign-in skips the role.
      */
@@ -269,34 +269,34 @@ export interface SloAlerts {
     /**
      * The `fast` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
      */
-    fast?: pulumi.Input<inputs.SloAlertsFast | undefined>;
+    fast?: pulumi.Input<inputs.SloAlertsFast>;
     /**
      * The `medium` burn-rate tier's alert (severity `page`). Omit it to leave that alert's channels as they are.
      */
-    medium?: pulumi.Input<inputs.SloAlertsMedium | undefined>;
+    medium?: pulumi.Input<inputs.SloAlertsMedium>;
     /**
      * The `slow` burn-rate tier's alert (severity `ticket`). Omit it to leave that alert's channels as they are.
      */
-    slow?: pulumi.Input<inputs.SloAlertsSlow | undefined>;
+    slow?: pulumi.Input<inputs.SloAlertsSlow>;
 }
 
 export interface SloAlertsFast {
     /**
      * ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
      */
-    alertId?: pulumi.Input<string | undefined>;
+    alertId?: pulumi.Input<string>;
     /**
      * Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
      */
-    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsFastChannelAssignment>[] | undefined>;
+    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsFastChannelAssignment>[]>;
     /**
      * `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
      */
-    severity?: pulumi.Input<string | undefined>;
+    severity?: pulumi.Input<string>;
     /**
      * False when the tier cannot fire at the SLO's `targetPercent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
      */
-    viable?: pulumi.Input<boolean | undefined>;
+    viable?: pulumi.Input<boolean>;
 }
 
 export interface SloAlertsFastChannelAssignment {
@@ -307,26 +307,26 @@ export interface SloAlertsFastChannelAssignment {
     /**
      * ID of a `logfire.Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
      */
-    scheduleId?: pulumi.Input<string | undefined>;
+    scheduleId?: pulumi.Input<string>;
 }
 
 export interface SloAlertsMedium {
     /**
      * ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
      */
-    alertId?: pulumi.Input<string | undefined>;
+    alertId?: pulumi.Input<string>;
     /**
      * Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
      */
-    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsMediumChannelAssignment>[] | undefined>;
+    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsMediumChannelAssignment>[]>;
     /**
      * `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
      */
-    severity?: pulumi.Input<string | undefined>;
+    severity?: pulumi.Input<string>;
     /**
      * False when the tier cannot fire at the SLO's `targetPercent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
      */
-    viable?: pulumi.Input<boolean | undefined>;
+    viable?: pulumi.Input<boolean>;
 }
 
 export interface SloAlertsMediumChannelAssignment {
@@ -337,26 +337,26 @@ export interface SloAlertsMediumChannelAssignment {
     /**
      * ID of a `logfire.Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
      */
-    scheduleId?: pulumi.Input<string | undefined>;
+    scheduleId?: pulumi.Input<string>;
 }
 
 export interface SloAlertsSlow {
     /**
      * ID of the tier's alert. Null only for an SLO created before Logfire kept all three tier alerts, when the tier could not fire at the SLO's target. The provider then plans an update of the SLO, even when no attribute changed, and that update creates the missing alert.
      */
-    alertId?: pulumi.Input<string | undefined>;
+    alertId?: pulumi.Input<string>;
     /**
      * Channels of this tier's alert, each with an optional delivery schedule. The provider writes the value to the alert on create, and on update when it differs from what the alert has. It is read back from the alert, so a change made on the Logfire alerts page shows as drift. Set it to `[]` to remove every channel. It is the same type as `logfire_alert.channel_assignments`.
      */
-    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsSlowChannelAssignment>[] | undefined>;
+    channelAssignments?: pulumi.Input<pulumi.Input<inputs.SloAlertsSlowChannelAssignment>[]>;
     /**
      * `page` for the `fast` and `medium` tiers, `ticket` for the `slow` tier.
      */
-    severity?: pulumi.Input<string | undefined>;
+    severity?: pulumi.Input<string>;
     /**
      * False when the tier cannot fire at the SLO's `targetPercent`. The alert keeps its channels but is not evaluated until a target change makes the tier viable.
      */
-    viable?: pulumi.Input<boolean | undefined>;
+    viable?: pulumi.Input<boolean>;
 }
 
 export interface SloAlertsSlowChannelAssignment {
@@ -367,5 +367,5 @@ export interface SloAlertsSlowChannelAssignment {
     /**
      * ID of a `logfire.Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
      */
-    scheduleId?: pulumi.Input<string | undefined>;
+    scheduleId?: pulumi.Input<string>;
 }

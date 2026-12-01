@@ -74,17 +74,6 @@ export class Dashboard extends pulumi.CustomResource {
         return new Dashboard(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing Dashboard resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: DashboardState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/dashboard:Dashboard", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/dashboard:Dashboard';
 
@@ -167,23 +156,23 @@ export interface DashboardState {
     /**
      * Dashboard definition JSON payload.
      */
-    definition?: pulumi.Input<string | undefined>;
+    definition?: pulumi.Input<string>;
     /**
      * Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
      */
-    managedAllowEdits?: pulumi.Input<boolean | undefined>;
+    managedAllowEdits?: pulumi.Input<boolean>;
     /**
      * Dashboard display name.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * Project UUID used for API paths.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * Dashboard slug used in URLs.
      */
-    slug?: pulumi.Input<string | undefined>;
+    slug?: pulumi.Input<string>;
 }
 
 /**
@@ -197,11 +186,11 @@ export interface DashboardArgs {
     /**
      * Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
      */
-    managedAllowEdits?: pulumi.Input<boolean | undefined>;
+    managedAllowEdits?: pulumi.Input<boolean>;
     /**
      * Dashboard display name.
      */
-    name?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string>;
     /**
      * Project UUID used for API paths.
      */

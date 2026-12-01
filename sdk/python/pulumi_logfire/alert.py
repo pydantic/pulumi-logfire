@@ -27,14 +27,13 @@ class AlertArgs:
                  project_id: pulumi.Input[_builtins.str],
                  query: pulumi.Input[_builtins.str],
                  time_window: pulumi.Input[_builtins.str],
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 instance_policy: pulumi.Input[Optional['AlertInstancePolicyArgs']] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 instance_policy: Optional[pulumi.Input['AlertInstancePolicyArgs']] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None):
         """
         The set of arguments for constructing a Alert resource.
-
         :param pulumi.Input[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
         :param pulumi.Input[_builtins.str] frequency: Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
         :param pulumi.Input[_builtins.str] notify_when: Notification rule. Must match API enum. 'instances_changed' needs `instance_policy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
@@ -138,83 +137,82 @@ class AlertArgs:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the alert is active (defaults to true on creation).
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Alert description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def environments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deployment environments to scope the query to. Empty = all environments (no filter).
         """
         return pulumi.get(self, "environments")
 
     @environments.setter
-    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def environments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter(name="instancePolicy")
-    def instance_policy(self) -> pulumi.Input[Optional['AlertInstancePolicyArgs']]:
+    def instance_policy(self) -> Optional[pulumi.Input['AlertInstancePolicyArgs']]:
         """
         Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
         """
         return pulumi.get(self, "instance_policy")
 
     @instance_policy.setter
-    def instance_policy(self, value: pulumi.Input[Optional['AlertInstancePolicyArgs']]):
+    def instance_policy(self, value: Optional[pulumi.Input['AlertInstancePolicyArgs']]):
         pulumi.set(self, "instance_policy", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Alert name (unique per project).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _AlertState:
     def __init__(__self__, *,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_policy: pulumi.Input[Optional['AlertInstancePolicyArgs']] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 notify_when: pulumi.Input[Optional[_builtins.str]] = None,
-                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 query: pulumi.Input[Optional[_builtins.str]] = None,
-                 time_window: pulumi.Input[Optional[_builtins.str]] = None,
-                 watermark: pulumi.Input[Optional[_builtins.str]] = None):
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
+                 instance_policy: Optional[pulumi.Input['AlertInstancePolicyArgs']] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 notify_when: Optional[pulumi.Input[_builtins.str]] = None,
+                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 query: Optional[pulumi.Input[_builtins.str]] = None,
+                 time_window: Optional[pulumi.Input[_builtins.str]] = None,
+                 watermark: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Alert resources.
-
         :param pulumi.Input[_builtins.bool] active: Whether the alert is active (defaults to true on creation).
         :param pulumi.Input[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
         :param pulumi.Input[_builtins.str] description: Alert description.
@@ -255,146 +253,146 @@ class _AlertState:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether the alert is active (defaults to true on creation).
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter(name="channelAssignments")
-    def channel_assignments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]]:
+    def channel_assignments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]]:
         """
         Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
         """
         return pulumi.get(self, "channel_assignments")
 
     @channel_assignments.setter
-    def channel_assignments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]]):
+    def channel_assignments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AlertChannelAssignmentArgs']]]]):
         pulumi.set(self, "channel_assignments", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Alert description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def environments(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deployment environments to scope the query to. Empty = all environments (no filter).
         """
         return pulumi.get(self, "environments")
 
     @environments.setter
-    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def environments(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def frequency(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def frequency(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter(name="instancePolicy")
-    def instance_policy(self) -> pulumi.Input[Optional['AlertInstancePolicyArgs']]:
+    def instance_policy(self) -> Optional[pulumi.Input['AlertInstancePolicyArgs']]:
         """
         Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
         """
         return pulumi.get(self, "instance_policy")
 
     @instance_policy.setter
-    def instance_policy(self, value: pulumi.Input[Optional['AlertInstancePolicyArgs']]):
+    def instance_policy(self, value: Optional[pulumi.Input['AlertInstancePolicyArgs']]):
         pulumi.set(self, "instance_policy", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Alert name (unique per project).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyWhen")
-    def notify_when(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def notify_when(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Notification rule. Must match API enum. 'instances_changed' needs `instance_policy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
         """
         return pulumi.get(self, "notify_when")
 
     @notify_when.setter
-    def notify_when(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def notify_when(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "notify_when", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Project ID (UUID) used for alert API paths.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def query(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         SQL / query string used by the alert.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def query(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="timeWindow")
-    def time_window(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def time_window(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Lookback window, as a duration from `1m` to `30d` (for example `20m`, `1h30m`, `7d`). The API caps this relative to `frequency` - a longer window requires a less frequent evaluation - and reports that itself. Equivalent spellings are accepted and kept as written.
         """
         return pulumi.get(self, "time_window")
 
     @time_window.setter
-    def time_window(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def time_window(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "time_window", value)
 
     @_builtins.property
     @pulumi.getter
-    def watermark(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def watermark(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Provider-managed watermark (lateness tolerance) sent to the API.
         """
         return pulumi.get(self, "watermark")
 
     @watermark.setter
-    def watermark(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def watermark(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "watermark", value)
 
 
@@ -404,17 +402,17 @@ class Alert(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_policy: pulumi.Input[Optional[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 notify_when: pulumi.Input[Optional[_builtins.str]] = None,
-                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 query: pulumi.Input[Optional[_builtins.str]] = None,
-                 time_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict']]]]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
+                 instance_policy: Optional[pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 notify_when: Optional[pulumi.Input[_builtins.str]] = None,
+                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 query: Optional[pulumi.Input[_builtins.str]] = None,
+                 time_window: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Logfire alert.
@@ -486,15 +484,14 @@ class Alert(pulumi.CustomResource):
         ```
         Project UUID/alert UUID imports are also supported.
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether the alert is active (defaults to true on creation).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict']]]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
         :param pulumi.Input[_builtins.str] description: Alert description.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Deployment environments to scope the query to. Empty = all environments (no filter).
         :param pulumi.Input[_builtins.str] frequency: Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
-        :param pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']] instance_policy: Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
+        :param pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict']] instance_policy: Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
         :param pulumi.Input[_builtins.str] name: Alert name (unique per project).
         :param pulumi.Input[_builtins.str] notify_when: Notification rule. Must match API enum. 'instances_changed' needs `instance_policy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
         :param pulumi.Input[_builtins.str] project_id: Project ID (UUID) used for alert API paths.
@@ -577,7 +574,6 @@ class Alert(pulumi.CustomResource):
         ```
         Project UUID/alert UUID imports are also supported.
 
-
         :param str resource_name: The name of the resource.
         :param AlertArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -593,17 +589,17 @@ class Alert(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 active: pulumi.Input[Optional[_builtins.bool]] = None,
-                 channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_policy: pulumi.Input[Optional[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 notify_when: pulumi.Input[Optional[_builtins.str]] = None,
-                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 query: pulumi.Input[Optional[_builtins.str]] = None,
-                 time_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 active: Optional[pulumi.Input[_builtins.bool]] = None,
+                 channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict']]]]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
+                 instance_policy: Optional[pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 notify_when: Optional[pulumi.Input[_builtins.str]] = None,
+                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 query: Optional[pulumi.Input[_builtins.str]] = None,
+                 time_window: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -647,18 +643,18 @@ class Alert(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            active: pulumi.Input[Optional[_builtins.bool]] = None,
-            channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            frequency: pulumi.Input[Optional[_builtins.str]] = None,
-            instance_policy: pulumi.Input[Optional[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            notify_when: pulumi.Input[Optional[_builtins.str]] = None,
-            project_id: pulumi.Input[Optional[_builtins.str]] = None,
-            query: pulumi.Input[Optional[_builtins.str]] = None,
-            time_window: pulumi.Input[Optional[_builtins.str]] = None,
-            watermark: pulumi.Input[Optional[_builtins.str]] = None) -> 'Alert':
+            active: Optional[pulumi.Input[_builtins.bool]] = None,
+            channel_assignments: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict']]]]] = None,
+            description: Optional[pulumi.Input[_builtins.str]] = None,
+            environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            frequency: Optional[pulumi.Input[_builtins.str]] = None,
+            instance_policy: Optional[pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict']]] = None,
+            name: Optional[pulumi.Input[_builtins.str]] = None,
+            notify_when: Optional[pulumi.Input[_builtins.str]] = None,
+            project_id: Optional[pulumi.Input[_builtins.str]] = None,
+            query: Optional[pulumi.Input[_builtins.str]] = None,
+            time_window: Optional[pulumi.Input[_builtins.str]] = None,
+            watermark: Optional[pulumi.Input[_builtins.str]] = None) -> 'Alert':
         """
         Get an existing Alert resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -667,11 +663,11 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether the alert is active (defaults to true on creation).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict']]]] channel_assignments: Channels to notify, each with an optional delivery schedule. Set it to `[]` to notify no channel. This is the same type as `alerts.<tier>.channel_assignments` on `Slo`, so one value (for example a `locals` entry) can configure both.
         :param pulumi.Input[_builtins.str] description: Alert description.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Deployment environments to scope the query to. Empty = all environments (no filter).
         :param pulumi.Input[_builtins.str] frequency: Evaluation frequency, as a duration from `1m` to `24h` (for example `5m`, `20m`, `1h`). Equivalent spellings are accepted and kept as written.
-        :param pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']] instance_policy: Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
+        :param pulumi.Input[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict']] instance_policy: Track each result row as its own occurrence, keyed by the identity columns, instead of evaluating the whole result as one. Needs an organization with alert instance policies enabled, otherwise the API answers 403 `alert_instances_not_enabled`. Remove the attribute to evaluate the whole result as one again. The API's deprecated `continuity_runs` is not exposed. A new policy gets the value of `missing_runs`, and a change keeps the stored value unless it is lower than `missing_runs`.
         :param pulumi.Input[_builtins.str] name: Alert name (unique per project).
         :param pulumi.Input[_builtins.str] notify_when: Notification rule. Must match API enum. 'instances_changed' needs `instance_policy`. It sends one notification for each run that opens or closes occurrences, listing them, from Logfire v2026-11-13.01.
         :param pulumi.Input[_builtins.str] project_id: Project ID (UUID) used for alert API paths.
@@ -696,36 +692,6 @@ class Alert(pulumi.CustomResource):
         __props__.__dict__["time_window"] = time_window
         __props__.__dict__["watermark"] = watermark
         return Alert(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            active: pulumi.Input[Optional[_builtins.bool]] = None,
-            channel_assignments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertChannelAssignmentArgs', 'AlertChannelAssignmentArgsDict', 'outputs.AlertChannelAssignment']]]]] = None,
-            description: pulumi.Input[Optional[_builtins.str]] = None,
-            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            frequency: pulumi.Input[Optional[_builtins.str]] = None,
-            instance_policy: pulumi.Input[Optional[Union['AlertInstancePolicyArgs', 'AlertInstancePolicyArgsDict', 'outputs.AlertInstancePolicy']]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            notify_when: pulumi.Input[Optional[_builtins.str]] = None,
-            project_id: pulumi.Input[Optional[_builtins.str]] = None,
-            query: pulumi.Input[Optional[_builtins.str]] = None,
-            time_window: pulumi.Input[Optional[_builtins.str]] = None,
-            watermark: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["active"] = active
-        __props__["channelAssignments"] = channel_assignments
-        __props__["description"] = description
-        __props__["environments"] = environments
-        __props__["frequency"] = frequency
-        __props__["instancePolicy"] = instance_policy
-        __props__["name"] = name
-        __props__["notifyWhen"] = notify_when
-        __props__["projectId"] = project_id
-        __props__["query"] = query
-        __props__["timeWindow"] = time_window
-        __props__["watermark"] = watermark
-        return pulumi.runtime.exists_resource(None, 'logfire:index/alert:Alert', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

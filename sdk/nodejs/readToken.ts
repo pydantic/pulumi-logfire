@@ -32,17 +32,6 @@ export class ReadToken extends pulumi.CustomResource {
         return new ReadToken(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing ReadToken resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: ReadTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/readToken:ReadToken", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/readToken:ReadToken';
 
@@ -139,35 +128,35 @@ export interface ReadTokenState {
     /**
      * Timestamp when the token was created.
      */
-    createdAt?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string>;
     /**
      * Display name of the user that created the token.
      */
-    createdByName?: pulumi.Input<string | undefined>;
+    createdByName?: pulumi.Input<string>;
     /**
      * Description is fixed to "Created by Public API" for provider-managed tokens.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
      */
-    expiresAt?: pulumi.Input<string | undefined>;
+    expiresAt?: pulumi.Input<string>;
     /**
      * UUID of the project that owns the token.
      */
-    projectId?: pulumi.Input<string | undefined>;
+    projectId?: pulumi.Input<string>;
     /**
      * Name of the project that owns the token.
      */
-    projectName?: pulumi.Input<string | undefined>;
+    projectName?: pulumi.Input<string>;
     /**
      * The generated read token. Only returned on creation.
      */
-    token?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string>;
     /**
      * Prefix of the generated read token.
      */
-    tokenPrefix?: pulumi.Input<string | undefined>;
+    tokenPrefix?: pulumi.Input<string>;
 }
 
 /**
@@ -177,7 +166,7 @@ export interface ReadTokenArgs {
     /**
      * Optional RFC3339 expiration timestamp for the token (for example `2026-12-31T23:59:59Z`). If omitted, the token does not expire.
      */
-    expiresAt?: pulumi.Input<string | undefined>;
+    expiresAt?: pulumi.Input<string>;
     /**
      * UUID of the project that owns the token.
      */

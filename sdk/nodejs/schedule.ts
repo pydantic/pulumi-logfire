@@ -90,17 +90,6 @@ export class Schedule extends pulumi.CustomResource {
         return new Schedule(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing Schedule resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: ScheduleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/schedule:Schedule", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/schedule:Schedule';
 
@@ -171,15 +160,15 @@ export interface ScheduleState {
     /**
      * Schedule name.
      */
-    label?: pulumi.Input<string | undefined>;
+    label?: pulumi.Input<string>;
     /**
      * IANA time zone of the windows, for example `Europe/London`.
      */
-    timezone?: pulumi.Input<string | undefined>;
+    timezone?: pulumi.Input<string>;
     /**
      * Time windows in which the schedule delivers. At least one.
      */
-    windows?: pulumi.Input<pulumi.Input<inputs.ScheduleWindow>[] | undefined>;
+    windows?: pulumi.Input<pulumi.Input<inputs.ScheduleWindow>[]>;
 }
 
 /**

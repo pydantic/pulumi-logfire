@@ -71,17 +71,6 @@ export class GatewaySpendingLimits extends pulumi.CustomResource {
         return new GatewaySpendingLimits(name, <any>state, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing GatewaySpendingLimits resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param state Any extra arguments used during the lookup.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, state?: GatewaySpendingLimitsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("logfire:index/gatewaySpendingLimits:GatewaySpendingLimits", id, <any>state || {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'logfire:index/gatewaySpendingLimits:GatewaySpendingLimits';
 
@@ -143,15 +132,15 @@ export interface GatewaySpendingLimitsState {
     /**
      * The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
      */
-    dailyUsd?: pulumi.Input<number | undefined>;
+    dailyUsd?: pulumi.Input<number>;
     /**
      * The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
      */
-    monthlyUsd?: pulumi.Input<number | undefined>;
+    monthlyUsd?: pulumi.Input<number>;
     /**
      * The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
      */
-    weeklyUsd?: pulumi.Input<number | undefined>;
+    weeklyUsd?: pulumi.Input<number>;
 }
 
 /**
@@ -161,13 +150,13 @@ export interface GatewaySpendingLimitsArgs {
     /**
      * The daily limit in whole US dollars. A day starts at 00:00 UTC. Omit it to have no daily limit.
      */
-    dailyUsd?: pulumi.Input<number | undefined>;
+    dailyUsd?: pulumi.Input<number>;
     /**
      * The monthly limit in whole US dollars. A month starts on the 1st at 00:00 UTC. Omit it to have no monthly limit.
      */
-    monthlyUsd?: pulumi.Input<number | undefined>;
+    monthlyUsd?: pulumi.Input<number>;
     /**
      * The weekly limit in whole US dollars. A week starts on Monday at 00:00 UTC. Omit it to have no weekly limit.
      */
-    weeklyUsd?: pulumi.Input<number | undefined>;
+    weeklyUsd?: pulumi.Input<number>;
 }

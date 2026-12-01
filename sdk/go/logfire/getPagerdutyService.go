@@ -91,8 +91,12 @@ type GetPagerdutyServiceResult struct {
 }
 
 func GetPagerdutyServiceOutput(ctx *pulumi.Context, args GetPagerdutyServiceOutputArgs, opts ...pulumi.InvokeOption) GetPagerdutyServiceResultOutput {
-	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("logfire:index/getPagerdutyService:getPagerdutyService", args, GetPagerdutyServiceResultOutput{}, options).(GetPagerdutyServiceResultOutput)
+	return pulumi.ToOutputWithContext(ctx.Context(), args).
+		ApplyT(func(v interface{}) (GetPagerdutyServiceResultOutput, error) {
+			args := v.(GetPagerdutyServiceArgs)
+			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+			return ctx.InvokeOutput("logfire:index/getPagerdutyService:getPagerdutyService", args, GetPagerdutyServiceResultOutput{}, options).(GetPagerdutyServiceResultOutput), nil
+		}).(GetPagerdutyServiceResultOutput)
 }
 
 // A collection of arguments for invoking getPagerdutyService.

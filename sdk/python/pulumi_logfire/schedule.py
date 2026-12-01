@@ -26,7 +26,6 @@ class ScheduleArgs:
                  windows: pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]]):
         """
         The set of arguments for constructing a Schedule resource.
-
         :param pulumi.Input[_builtins.str] label: Schedule name.
         :param pulumi.Input[_builtins.str] timezone: IANA time zone of the windows, for example `Europe/London`.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]] windows: Time windows in which the schedule delivers. At least one.
@@ -75,12 +74,11 @@ class ScheduleArgs:
 @pulumi.input_type
 class _ScheduleState:
     def __init__(__self__, *,
-                 label: pulumi.Input[Optional[_builtins.str]] = None,
-                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
-                 windows: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleWindowArgs']]]] = None):
+                 label: Optional[pulumi.Input[_builtins.str]] = None,
+                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
+                 windows: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]]] = None):
         """
         Input properties used for looking up and filtering Schedule resources.
-
         :param pulumi.Input[_builtins.str] label: Schedule name.
         :param pulumi.Input[_builtins.str] timezone: IANA time zone of the windows, for example `Europe/London`.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]] windows: Time windows in which the schedule delivers. At least one.
@@ -94,38 +92,38 @@ class _ScheduleState:
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def label(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Schedule name.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def label(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         IANA time zone of the windows, for example `Europe/London`.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
     @_builtins.property
     @pulumi.getter
-    def windows(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleWindowArgs']]]]:
+    def windows(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]]]:
         """
         Time windows in which the schedule delivers. At least one.
         """
         return pulumi.get(self, "windows")
 
     @windows.setter
-    def windows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleWindowArgs']]]]):
+    def windows(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleWindowArgs']]]]):
         pulumi.set(self, "windows", value)
 
 
@@ -135,9 +133,9 @@ class Schedule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 label: pulumi.Input[Optional[_builtins.str]] = None,
-                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
-                 windows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]]] = None,
+                 label: Optional[pulumi.Input[_builtins.str]] = None,
+                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
+                 windows: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict']]]]] = None,
                  __props__=None):
         """
         Manages an organization-level Logfire delivery schedule. A channel assignment with a `schedule_id` notifies its channel only inside the schedule's windows. Use it in `channel_assignments` on `Alert` and in `alerts.<tier>.channel_assignments` on `Slo`. Deleting a schedule makes the channel assignments that use it notify at all times. The provider credential needs `organization:read_channel` and `organization:write_channel`. The schedules API needs Logfire v2026-09-23.01 or newer.
@@ -207,12 +205,11 @@ class Schedule(pulumi.CustomResource):
         $ pulumi import logfire:index/schedule:Schedule office_hours' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] label: Schedule name.
         :param pulumi.Input[_builtins.str] timezone: IANA time zone of the windows, for example `Europe/London`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]] windows: Time windows in which the schedule delivers. At least one.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict']]]] windows: Time windows in which the schedule delivers. At least one.
         """
         ...
     @overload
@@ -288,7 +285,6 @@ class Schedule(pulumi.CustomResource):
         $ pulumi import logfire:index/schedule:Schedule office_hours' "9f9b2f9e-aaaa-bbbb-cccc-ddddeeeeffff"
         ```
 
-
         :param str resource_name: The name of the resource.
         :param ScheduleArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -304,9 +300,9 @@ class Schedule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 label: pulumi.Input[Optional[_builtins.str]] = None,
-                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
-                 windows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]]] = None,
+                 label: Optional[pulumi.Input[_builtins.str]] = None,
+                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
+                 windows: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -335,9 +331,9 @@ class Schedule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            label: pulumi.Input[Optional[_builtins.str]] = None,
-            timezone: pulumi.Input[Optional[_builtins.str]] = None,
-            windows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]]] = None) -> 'Schedule':
+            label: Optional[pulumi.Input[_builtins.str]] = None,
+            timezone: Optional[pulumi.Input[_builtins.str]] = None,
+            windows: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict']]]]] = None) -> 'Schedule':
         """
         Get an existing Schedule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -347,7 +343,7 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] label: Schedule name.
         :param pulumi.Input[_builtins.str] timezone: IANA time zone of the windows, for example `Europe/London`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]] windows: Time windows in which the schedule delivers. At least one.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict']]]] windows: Time windows in which the schedule delivers. At least one.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -357,18 +353,6 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["timezone"] = timezone
         __props__.__dict__["windows"] = windows
         return Schedule(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None,
-            label: pulumi.Input[Optional[_builtins.str]] = None,
-            timezone: pulumi.Input[Optional[_builtins.str]] = None,
-            windows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleWindowArgs', 'ScheduleWindowArgsDict', 'outputs.ScheduleWindow']]]]] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        __props__["label"] = label
-        __props__["timezone"] = timezone
-        __props__["windows"] = windows
-        return pulumi.runtime.exists_resource(None, 'logfire:index/schedule:Schedule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
