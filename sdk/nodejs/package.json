@@ -1,6 +1,6 @@
 {
     "name": "@pydantic/pulumi-logfire",
-    "version": "0.1.0-alpha.0+dev",
+    "version": "0.3.4",
     "description": "A Pulumi package for creating and managing logfire cloud resources.",
     "keywords": [
         "logfire",
@@ -22,7 +22,7 @@
     "pulumi": {
         "resource": true,
         "name": "logfire",
-        "version": "0.1.0-alpha.0+dev",
+        "version": "0.3.4",
         "server": "github://api.github.com/pydantic/pulumi-logfire"
     }
 }

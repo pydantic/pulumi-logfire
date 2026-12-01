@@ -109,6 +109,9 @@
                     }
                 }
             },
+            "logfire_gateway_settings": {
+                "current": "logfire:index/gatewaySettings:GatewaySettings"
+            },
             "logfire_gateway_spending_limits": {
                 "current": "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits"
             },

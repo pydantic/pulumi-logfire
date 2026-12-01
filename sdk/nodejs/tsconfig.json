@@ -30,6 +30,7 @@
         "gatewayProjectSpendingLimits.ts",
         "gatewayProvider.ts",
         "gatewayRegexGuardrail.ts",
+        "gatewaySettings.ts",
         "gatewaySpendingLimits.ts",
         "getPagerdutyService.ts",
         "groupMappings.ts",

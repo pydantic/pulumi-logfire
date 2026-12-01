@@ -51,6 +51,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GatewayProvider{}
 	case "logfire:index/gatewayRegexGuardrail:GatewayRegexGuardrail":
 		r = &GatewayRegexGuardrail{}
+	case "logfire:index/gatewaySettings:GatewaySettings":
+		r = &GatewaySettings{}
 	case "logfire:index/gatewaySpendingLimits:GatewaySpendingLimits":
 		r = &GatewaySpendingLimits{}
 	case "logfire:index/groupMappings:GroupMappings":
@@ -171,6 +173,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"logfire",
 		"index/gatewayRegexGuardrail",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/gatewaySettings",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

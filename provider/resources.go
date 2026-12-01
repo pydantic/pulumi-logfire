@@ -65,25 +65,46 @@ const (
 		"```console\n" +
 		"$ terraform import logfire_group_mappings.this \"instance\"\n" +
 		"```\n"
+	gatewaySettingsImportSection = "## Import\n\n" +
+		"The organization has one AI Gateway settings object, so the import ID is always `organization`:\n\n" +
+		"```console\n" +
+		"$ terraform import logfire_gateway_settings.this \"organization\"\n" +
+		"```\n"
 )
 
 // groupMappingsDocs rewrites the Terraform workflow in the group mappings page for Pulumi. The
 // bridge drops a page that still mentions Terraform, examples included.
-var groupMappingsDocs = strings.NewReplacer(
-	"the mapping with Terraform.", "the mapping with Pulumi.",
-	"so Terraform does not replace", "so Pulumi does not replace",
-	"To move the resource to another address, use a `moved` block. Without one, Terraform\n"+
-		"destroys the old address, which stores an empty mapping, and creates the new one in the\n"+
-		"same apply. The create fails if it runs before the destroy, and the next apply stores\n"+
-		"the mapping again.",
-	"To rename the resource or move it under another parent, add an alias with its old URN\n"+
-		"to the `aliases` resource option. Without one, Pulumi creates the new resource before it\n"+
-		"deletes the old one, and the create fails because the instance still stores the mapping.",
-	// Keep API values out of the bridge's property-name rewriter.
-	"`active`", "'active'",
-	"`overridden_by_environment`", `'overridden\_by\_environment'`,
-	"one Terraform configuration per instance", "one Pulumi stack per instance",
-	"another configuration or workspace", "another stack",
+var (
+	groupMappingsDocs = strings.NewReplacer(
+		"the mapping with Terraform.", "the mapping with Pulumi.",
+		"so Terraform does not replace", "so Pulumi does not replace",
+		"To move the resource to another address, use a `moved` block. Without one, Terraform\n"+
+			"destroys the old address, which stores an empty mapping, and creates the new one in the\n"+
+			"same apply. The create fails if it runs before the destroy, and the next apply stores\n"+
+			"the mapping again.",
+		"To rename the resource or move it under another parent, add an alias with its old URN\n"+
+			"to the `aliases` resource option. Without one, Pulumi creates the new resource before it\n"+
+			"deletes the old one, and the create fails because the instance still stores the mapping.",
+		// Keep API values out of the bridge's property-name rewriter.
+		"`active`", "'active'",
+		"`overridden_by_environment`", `'overridden\_by\_environment'`,
+		"one Terraform configuration per instance", "one Pulumi stack per instance",
+		"another configuration or workspace", "another stack",
+	)
+	gatewaySettingsDocs = strings.NewReplacer(
+		"before Terraform removes", "before Pulumi removes",
+		"To stop managing this setting in Terraform without disabling a live AI Gateway,\n"+
+			"remove it from state instead of destroying it (`terraform state rm` or a\n"+
+			"`removed` block with `lifecycle { destroy = false }`).",
+		"To stop managing this setting in Pulumi without disabling a live AI Gateway,\n"+
+			"set the `retainOnDelete` resource option (`retainOnDelete: true`) or remove it\n"+
+			"from state (`pulumi state delete`).",
+		"in the same configuration for a new organization, add\n"+
+			"`depends_on = [logfire_gateway_settings.this]` on the dependent Gateway\n"+
+			"resources so Terraform enables the AI Gateway first.",
+		"in the same stack for a new organization, set `dependsOn` on the dependent\n"+
+			"Gateway resources so Pulumi enables the AI Gateway first.",
+	)
 )
 
 //go:embed cmd/pulumi-resource-logfire/bridge-metadata.json
@@ -195,6 +216,12 @@ func Provider() tfbridge.ProviderInfo {
 						content = []byte(groupMappingsDocs.Replace(string(content)))
 						content = withoutExample(content, "\n## Example Usage", "\n## Conflict with the Helm value")
 						return replaceImportSection(content, groupMappingsImportSection), nil
+					},
+				}, {
+					Path: "gateway_settings.md",
+					Edit: func(_ string, content []byte) ([]byte, error) {
+						content = []byte(gatewaySettingsDocs.Replace(string(content)))
+						return replaceImportSection(content, gatewaySettingsImportSection), nil
 					},
 				}}, defaults...)
 			},
