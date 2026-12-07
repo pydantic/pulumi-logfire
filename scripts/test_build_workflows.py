@@ -385,5 +385,18 @@ printf ' signed' >> "$binary"
                          1_000_000_000)
 
 
+class UpgradeWorkflowConfigTest(unittest.TestCase):
+    def test_upgrade_workflows_authenticate_mise_with_fallback_token(self):
+        for name in ("upgrade-provider.yml", "upgrade-bridge.yml"):
+            with self.subTest(workflow=name):
+                text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+                self.assertIn("github_token: ${{ secrets.PULUMI_BOT_TOKEN || github.token }}", text)
+
+    def test_upgrade_provider_disables_blind_automerge_and_sets_pulumi_convert(self):
+        text = (ROOT / ".github/workflows/upgrade-provider.yml").read_text(encoding="utf-8")
+        self.assertIn("automerge: false", text)
+        self.assertIn('PULUMI_CONVERT: "0"', text)
+
+
 if __name__ == "__main__":
     unittest.main()

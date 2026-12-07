@@ -43,8 +43,17 @@ environment. It does not upload packages.
 
 ## Updating Terraform Provider
 
-Update the Terraform provider module in both `provider/` and `provider/shim/`,
-run `go mod tidy` in both directories, then regenerate schema and SDKs.
+`.github/workflows/upgrade-provider.yml` checks daily for new
+`pydantic/terraform-provider-logfire` releases (and can also be dispatched
+manually) and opens a PR with regenerated schema and SDKs. The upstream provider
+version in the `User-Agent` header is derived automatically from Go build info
+(`provider/shim/provider.go`), so routine bumps do not require manual edits
+unless an upstream doc page needs Pulumi-specific rewrites in
+`provider/resources.go`.
+
+To upgrade manually, update the Terraform provider module in both `provider/`
+and `provider/shim/`, run `go mod tidy` in both directories, then regenerate
+schema and SDKs.
 
 ## Release
 
