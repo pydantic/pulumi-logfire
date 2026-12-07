@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Import accepts the endpoint UUID or its organization-unique slug.
+ * Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Setting `routing` is in Early Access on Logfire Cloud (disabled on self-hosted instances) and requires the Gateway routing API on the plan and Smart routing enabled for the organization. Import accepts the endpoint UUID or its organization-unique slug.
  *
  * ## Example Usage
  *
@@ -28,6 +28,50 @@ import * as utilities from "./utilities";
  *         },
  *     ],
  * });
+ * // Smart routing: a rule sends streaming requests to the premium group, and the
+ * // standard group serves every other request. A group does not convert between
+ * // request formats, so the premium group falls back from OpenAI to Azure OpenAI,
+ * // which takes the same OpenAI request format.
+ * const chat = new logfire.GatewayEndpoint("chat", {
+ *     slug: "chat",
+ *     providers: [
+ *         {
+ *             provider_id: logfire_gateway_provider.openai.id,
+ *         },
+ *         {
+ *             provider_id: logfire_gateway_provider.azure_openai.id,
+ *         },
+ *     ],
+ *     routing: {
+ *         strategy: "smart",
+ *         groups: {
+ *             premium: {
+ *                 description: "Hard questions",
+ *                 targets: [
+ *                     {
+ *                         providerId: logfire_gateway_provider.openai.id,
+ *                         model: "gpt-5",
+ *                     },
+ *                     {
+ *                         providerId: logfire_gateway_provider.azure_openai.id,
+ *                         model: "gpt-5",
+ *                     },
+ *                 ],
+ *             },
+ *             standard: {
+ *                 targets: [{
+ *                     providerId: logfire_gateway_provider.openai.id,
+ *                 }],
+ *             },
+ *         },
+ *         rules: [{
+ *             id: "streaming",
+ *             when: "request.stream",
+ *             group: "premium",
+ *         }],
+ *         "default": "standard",
+ *     },
+ * });
  * ```
  *
  * ## Routing
@@ -41,12 +85,85 @@ import * as utilities from "./utilities";
  * never routes to a partial configuration. Logfire stores `weight` as a 32-bit
  * float. The provider keeps the configured value when it matches what Logfire stored.
  *
- * If a routing policy uses a provider, the API refuses to remove or pause it.
- * Update the routing policy first.
- *
  * If the organization has a provider with the same slug as the endpoint, the API
  * refuses to delete the endpoint with a conflict error, because that provider would
  * then be reachable directly. Remove that provider first, then destroy the endpoint.
+ *
+ * ## Smart routing
+ *
+ * `routing` sets the routing policy of the endpoint. With `strategy = "smart"`,
+ * each request goes to the group of the first rule whose CEL expression `when`
+ * matches. A request that no rule matches goes to the `default` group. Without a
+ * `default`, the endpoint providers serve it by `priority` and `weight`. A group is
+ * an ordered fallback chain: the first target serves, and each next target serves
+ * when the target before it fails. A target names an entry of `providers` and,
+ * optionally, the model that it sends. A group does not convert between request
+ * formats. So put only providers with the same request format in one group, for
+ * example OpenAI and Azure OpenAI.
+ *
+ * Each target must name an entry of `providers` that is not `active = false`. The
+ * plan fails when a target does not. A provider that the same apply creates has no
+ * ID at plan time, so Logfire checks its targets at apply time. Logfire also
+ * compiles the CEL expressions at apply time. If part of `routing` is known only
+ * at apply time, the plan skips its routing checks, and Logfire checks the policy
+ * at apply time.
+ *
+ * An apply that changes `routing` stores the description, the providers, and the
+ * policy in one request. A failed apply changes nothing. So one apply can move the
+ * policy to a new provider and remove the old provider. An apply that leaves
+ * `routing` unchanged does not send the policy, so Logfire keeps the stored
+ * policy. With the `ignoreChanges` resource option (`ignoreChanges: ["routing"]`), an update does not
+ * restore a policy that someone changed in the Logfire UI after the plan.
+ *
+ * The plan checks a changed policy against two limits of Logfire: at most 16
+ * groups and at most 16 distinct providers. Logfire also limits the JSON that the
+ * Gateway checks to 262,144 bytes. Long conditions, descriptions, and models make
+ * that JSON larger. Logfire checks this limit at apply time and stores nothing for
+ * a policy over it. Logfire keeps a policy that an update sends back unchanged
+ * without these checks. A policy that an older Logfire editor saved can read as
+ * more than 16 groups. Pulumi imports and keeps such a policy with no diff
+ * while `routing` stays unchanged. A change to it must reduce it to 16 groups.
+ * The plan applies the limits only when it knows that the policy changes. If a
+ * value is known only at apply time, Logfire applies the limits at apply time.
+ *
+ * The provider manages only Smart routing. A refresh or an import of an endpoint
+ * that uses AI routing fails with an error. Manage such an endpoint in the
+ * Logfire UI.
+ *
+ * If someone changes the policy, for example in the Logfire UI, while an apply
+ * stores it, the apply fails with a conflict and Logfire stores nothing. Run `pulumi up` again.
+ *
+ * The group options `balance`, `health`, `circuitBreaker`, and `sessionAffinity`
+ * are optional. A group without an option uses the option in `groupDefaults`,
+ * then the platform value. Logfire rejects the options for an organization that
+ * does not have live routing health.
+ *
+ * Smart routing is in Early Access on Logfire Cloud (disabled on self-hosted
+ * instances, which currently reject `routing` with a `403` error). Live routing
+ * health options (`balance`, `health`, `circuitBreaker`, and `sessionAffinity`)
+ * also have a separate rollout gate on Logfire Cloud. Setting `routing` needs the
+ * Gateway routing API on the plan (Growth or Enterprise Cloud, or Logfire
+ * v2026-12-01.01 or newer once enabled). An apply that changes `routing` fails
+ * with a 403 error when the organization does not have Smart routing. The Gateway applies a
+ * stored policy only while the organization has Smart routing. It applies a
+ * change a short time after the apply ends. Older Logfire instances do not support `routing`:
+ * an apply that sets it fails with an error that names the minimum release. Such
+ * an instance still manages an endpoint without `routing`.
+ *
+ * ### Policies made in the Logfire UI
+ *
+ * Pulumi manages the whole policy. A change to the policy in the Logfire UI
+ * shows as a diff in the next plan, and the apply reverts it. If the
+ * configuration has no `routing`, the plan removes a policy made in the UI. To
+ * keep routing in the UI and manage only the providers in Pulumi, pass
+ * `ignoreChanges: ["routing"]` as a resource option.
+ *
+ * With `ignoreChanges`, an update does not send the policy, and Logfire keeps the
+ * stored policy. The plan still checks `providers` against the policy in the
+ * state. So the plan fails if it removes a provider that the policy uses, or sets
+ * it to `active = false`. If someone changed the policy in the UI after the plan,
+ * Logfire refuses such a provider change at apply time and stores nothing. Change
+ * the policy in the UI first.
  *
  * ## Failed creates
  *
@@ -63,41 +180,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an endpoint by slug or UUID using the same organization's management token:
- *
- * terraform
- *
- * import {
- *
- *   to = logfire_gateway_endpoint.default
- *
- *   id = "default"
- *
- * }
- *
- * Or use the command line:
- *
- * Import an existing Gateway endpoint by its organization-unique slug, or by its UUID.
- *
- * By slug:
+ * Import an endpoint by its organization-unique slug or UUID:
  *
  * ```sh
- * $ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' "default"
+ * $ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default "default"
  * ```
- *
- * By UUID:
- *
- * ```sh
- * $ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' "018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00"
- * ```
- *
- * An import leaves `priority`, `weight`, and `active` null when Logfire reports
- *
- * their defaults. If your configuration spells out a default, such as
- *
- * `weight = 1`, the first plan after the import shows a change. Applying it sends
- *
- * the same providers again and changes nothing.
+ * An import leaves `priority`, `weight`, and `active` unset when Logfire reports
+ * their defaults. It also leaves `routing.rules` unset for a policy without rules.
  */
 export class GatewayEndpoint extends pulumi.CustomResource {
     /**
@@ -140,6 +229,10 @@ export class GatewayEndpoint extends pulumi.CustomResource {
      */
     declare public readonly providers: pulumi.Output<outputs.GatewayEndpointProvider[]>;
     /**
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     */
+    declare public readonly routing: pulumi.Output<outputs.GatewayEndpointRouting | undefined>;
+    /**
      * Organization-unique endpoint slug. Changing it replaces the endpoint.
      */
     declare public readonly slug: pulumi.Output<string>;
@@ -160,6 +253,7 @@ export class GatewayEndpoint extends pulumi.CustomResource {
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["description"] = state?.description;
             resourceInputs["providers"] = state?.providers;
+            resourceInputs["routing"] = state?.routing;
             resourceInputs["slug"] = state?.slug;
         } else {
             const args = argsOrState as GatewayEndpointArgs | undefined;
@@ -171,6 +265,7 @@ export class GatewayEndpoint extends pulumi.CustomResource {
             }
             resourceInputs["description"] = args?.description;
             resourceInputs["providers"] = args?.providers;
+            resourceInputs["routing"] = args?.routing;
             resourceInputs["slug"] = args?.slug;
             resourceInputs["createdAt"] = undefined /*out*/;
         }
@@ -196,6 +291,10 @@ export interface GatewayEndpointState {
      */
     providers?: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[]>;
     /**
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     */
+    routing?: pulumi.Input<inputs.GatewayEndpointRouting>;
+    /**
      * Organization-unique endpoint slug. Changing it replaces the endpoint.
      */
     slug?: pulumi.Input<string>;
@@ -213,6 +312,10 @@ export interface GatewayEndpointArgs {
      * Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
      */
     providers: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[]>;
+    /**
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     */
+    routing?: pulumi.Input<inputs.GatewayEndpointRouting>;
     /**
      * Organization-unique endpoint slug. Changing it replaces the endpoint.
      */

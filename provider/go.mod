@@ -12,9 +12,12 @@ require (
 )
 
 require (
+	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/hashicorp/terraform-plugin-framework v1.19.0 // indirect
-	github.com/pydantic/terraform-provider-logfire v0.3.5 // indirect
+	github.com/oapi-codegen/nullable v1.2.0 // indirect
+	github.com/oapi-codegen/runtime v1.9.1 // indirect
+	github.com/pydantic/terraform-provider-logfire v0.4.0 // indirect
 	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
 )
 

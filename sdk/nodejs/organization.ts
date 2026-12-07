@@ -76,12 +76,6 @@ export class Organization extends pulumi.CustomResource {
      */
     declare public readonly avatar: pulumi.Output<string>;
     /**
-     * Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-     *
-     * @deprecated Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-     */
-    declare public readonly billingEmail: pulumi.Output<string | undefined>;
-    /**
      * Timestamp when the organization was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -137,7 +131,6 @@ export class Organization extends pulumi.CustomResource {
             const state = argsOrState as OrganizationState | undefined;
             resourceInputs["aiEnabled"] = state?.aiEnabled;
             resourceInputs["avatar"] = state?.avatar;
-            resourceInputs["billingEmail"] = state?.billingEmail;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["deletionProtection"] = state?.deletionProtection;
             resourceInputs["description"] = state?.description;
@@ -151,7 +144,6 @@ export class Organization extends pulumi.CustomResource {
         } else {
             const args = argsOrState as OrganizationArgs | undefined;
             resourceInputs["avatar"] = args?.avatar;
-            resourceInputs["billingEmail"] = args?.billingEmail;
             resourceInputs["deletionProtection"] = args?.deletionProtection;
             resourceInputs["description"] = args?.description;
             resourceInputs["displayName"] = args?.displayName;
@@ -181,12 +173,6 @@ export interface OrganizationState {
      * Avatar URL.
      */
     avatar?: pulumi.Input<string>;
-    /**
-     * Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-     *
-     * @deprecated Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-     */
-    billingEmail?: pulumi.Input<string>;
     /**
      * Timestamp when the organization was created.
      */
@@ -237,12 +223,6 @@ export interface OrganizationArgs {
      * Avatar URL.
      */
     avatar?: pulumi.Input<string>;
-    /**
-     * Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-     *
-     * @deprecated Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-     */
-    billingEmail?: pulumi.Input<string>;
     /**
      * Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
      */

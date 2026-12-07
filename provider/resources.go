@@ -70,6 +70,13 @@ const (
 		"```console\n" +
 		"$ terraform import logfire_gateway_settings.this \"organization\"\n" +
 		"```\n"
+	gatewayEndpointImportSection = "## Import\n\n" +
+		"Import an endpoint by its organization-unique slug or UUID:\n\n" +
+		"```console\n" +
+		"$ terraform import logfire_gateway_endpoint.default \"default\"\n" +
+		"```\n\n" +
+		"An import leaves `priority`, `weight`, and `active` unset when Logfire reports\n" +
+		"their defaults. It also leaves `routing.rules` unset for a policy without rules.\n"
 )
 
 // groupMappingsDocs rewrites the Terraform workflow in the group mappings page for Pulumi. The
@@ -104,6 +111,34 @@ var (
 			"resources so Terraform enables the AI Gateway first.",
 		"in the same stack for a new organization, set `dependsOn` on the dependent\n"+
 			"Gateway resources so Pulumi enables the AI Gateway first.",
+	)
+	gatewayEndpointDocs = strings.NewReplacer(
+		"With `lifecycle { ignore_changes = [routing] }`, an apply does not",
+		"With the `ignoreChanges` resource option (`ignoreChanges: [\"routing\"]`), an update does not",
+		"Terraform imports and keeps such a policy",
+		"Pulumi imports and keeps such a policy",
+		"Run\n`terraform apply` again.",
+		"Run `pulumi up` again.",
+		"Terraform manages the whole policy.",
+		"Pulumi manages the whole policy.",
+		"To\nkeep routing in the UI and manage only the providers in Terraform, ignore the\nattribute:\n\n"+
+			"```terraform\n"+
+			"resource \"logfire_gateway_endpoint\" \"default\" {\n"+
+			"  slug      = \"default\"\n"+
+			"  providers = [{ provider_id = logfire_gateway_provider.openai.id }]\n\n"+
+			"  lifecycle {\n"+
+			"    ignore_changes = [routing]\n"+
+			"  }\n"+
+			"}\n"+
+			"```",
+		"To\nkeep routing in the UI and manage only the providers in Pulumi, pass\n"+
+			"`ignoreChanges: [\"routing\"]` as a resource option.",
+		"With `ignore_changes`,",
+		"With `ignoreChanges`,",
+		"add `routing` to `lifecycle.ignore_changes`.",
+		"pass `ignoreChanges: [\"routing\"]` as a resource option.",
+		"and Terraform keeps it while",
+		"and Pulumi keeps it while",
 	)
 )
 
@@ -222,6 +257,12 @@ func Provider() tfbridge.ProviderInfo {
 					Edit: func(_ string, content []byte) ([]byte, error) {
 						content = []byte(gatewaySettingsDocs.Replace(string(content)))
 						return replaceImportSection(content, gatewaySettingsImportSection), nil
+					},
+				}, {
+					Path: "gateway_endpoint.md",
+					Edit: func(_ string, content []byte) ([]byte, error) {
+						content = []byte(gatewayEndpointDocs.Replace(string(content)))
+						return replaceImportSection(content, gatewayEndpointImportSection), nil
 					},
 				}}, defaults...)
 			},
