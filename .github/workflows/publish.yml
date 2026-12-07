@@ -91,7 +91,7 @@ jobs:
           echo 'EOF'
         } >> "$GITHUB_OUTPUT"
     - name: Create GH Release
-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2
       if: inputs.isPrerelease == false
       with:
         tag_name: v${{ inputs.version }}
@@ -140,13 +140,13 @@ jobs:
         # only saving the cache in the prerequisites job
         cache_save: false
     - name: Setup Node
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
       with:
         # we don't set node-version because we install with mise.
         # this step is needed to setup npm auth
         registry-url: https://registry.npmjs.org
     - name: Publish Node.js + Python SDKs
-      uses: pulumi/pulumi-package-publisher@aed8501bbe740c32879bd38ecec6fc34e2be2c06 # v0.1.0
+      uses: pulumi/pulumi-package-publisher@e47e5774883636d95e2f0eadcd8a8c4522b7d328 # v0.2.0
       with:
         sdk: nodejs,python
         version: ${{ inputs.version }}
