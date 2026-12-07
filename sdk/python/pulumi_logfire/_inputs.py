@@ -25,6 +25,24 @@ __all__ = [
     'ChannelConfigArgsDict',
     'GatewayEndpointProviderArgs',
     'GatewayEndpointProviderArgsDict',
+    'GatewayEndpointRoutingArgs',
+    'GatewayEndpointRoutingArgsDict',
+    'GatewayEndpointRoutingGroupDefaultsArgs',
+    'GatewayEndpointRoutingGroupDefaultsArgsDict',
+    'GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs',
+    'GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgsDict',
+    'GatewayEndpointRoutingGroupDefaultsHealthArgs',
+    'GatewayEndpointRoutingGroupDefaultsHealthArgsDict',
+    'GatewayEndpointRoutingGroupsArgs',
+    'GatewayEndpointRoutingGroupsArgsDict',
+    'GatewayEndpointRoutingGroupsCircuitBreakerArgs',
+    'GatewayEndpointRoutingGroupsCircuitBreakerArgsDict',
+    'GatewayEndpointRoutingGroupsHealthArgs',
+    'GatewayEndpointRoutingGroupsHealthArgsDict',
+    'GatewayEndpointRoutingGroupsTargetArgs',
+    'GatewayEndpointRoutingGroupsTargetArgsDict',
+    'GatewayEndpointRoutingRuleArgs',
+    'GatewayEndpointRoutingRuleArgsDict',
     'GatewayOptimizationRuleTargetArgs',
     'GatewayOptimizationRuleTargetArgsDict',
     'GatewayPrebuiltGuardrailSampleMessageArgs',
@@ -656,6 +674,803 @@ class GatewayEndpointProviderArgs:
     @weight.setter
     def weight(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "weight", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingArgsDict(TypedDict):
+        groups: pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgsDict']]]
+        """
+        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        """
+        strategy: pulumi.Input[_builtins.str]
+        """
+        Routing strategy. The only value is `smart`, which routes by CEL rules.
+        """
+        default: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+        """
+        expose_decision: NotRequired[pulumi.Input[_builtins.bool]]
+        """
+        Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+        """
+        group_defaults: NotRequired[pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgsDict']]
+        """
+        Routing options that each group uses unless the group sets its own.
+        """
+        rules: NotRequired[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgsDict']]]]
+        """
+        Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+        """
+elif False:
+    GatewayEndpointRoutingArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingArgs:
+    def __init__(__self__, *,
+                 groups: pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]],
+                 strategy: pulumi.Input[_builtins.str],
+                 default: Optional[pulumi.Input[_builtins.str]] = None,
+                 expose_decision: Optional[pulumi.Input[_builtins.bool]] = None,
+                 group_defaults: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgs']] = None,
+                 rules: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgs']]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]] groups: Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        :param pulumi.Input[_builtins.str] strategy: Routing strategy. The only value is `smart`, which routes by CEL rules.
+        :param pulumi.Input[_builtins.str] default: Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+        :param pulumi.Input[_builtins.bool] expose_decision: Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+        :param pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgs'] group_defaults: Routing options that each group uses unless the group sets its own.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgs']]] rules: Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+        """
+        pulumi.set(__self__, "groups", groups)
+        pulumi.set(__self__, "strategy", strategy)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if expose_decision is not None:
+            pulumi.set(__self__, "expose_decision", expose_decision)
+        if group_defaults is not None:
+            pulumi.set(__self__, "group_defaults", group_defaults)
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]]:
+        """
+        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        """
+        return pulumi.get(self, "groups")
+
+    @groups.setter
+    def groups(self, value: pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]]):
+        pulumi.set(self, "groups", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def strategy(self) -> pulumi.Input[_builtins.str]:
+        """
+        Routing strategy. The only value is `smart`, which routes by CEL rules.
+        """
+        return pulumi.get(self, "strategy")
+
+    @strategy.setter
+    def strategy(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "strategy", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+        """
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exposeDecision")
+    def expose_decision(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+        """
+        return pulumi.get(self, "expose_decision")
+
+    @expose_decision.setter
+    def expose_decision(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "expose_decision", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupDefaults")
+    def group_defaults(self) -> Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgs']]:
+        """
+        Routing options that each group uses unless the group sets its own.
+        """
+        return pulumi.get(self, "group_defaults")
+
+    @group_defaults.setter
+    def group_defaults(self, value: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgs']]):
+        pulumi.set(self, "group_defaults", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgs']]]]:
+        """
+        Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+        """
+        return pulumi.get(self, "rules")
+
+    @rules.setter
+    def rules(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgs']]]]):
+        pulumi.set(self, "rules", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupDefaultsArgsDict(TypedDict):
+        balance: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+        """
+        circuit_breaker: NotRequired[pulumi.Input['GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgsDict']]
+        """
+        Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+        """
+        health: NotRequired[pulumi.Input['GatewayEndpointRoutingGroupDefaultsHealthArgsDict']]
+        """
+        Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+        """
+        session_affinity: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+        """
+elif False:
+    GatewayEndpointRoutingGroupDefaultsArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupDefaultsArgs:
+    def __init__(__self__, *,
+                 balance: Optional[pulumi.Input[_builtins.str]] = None,
+                 circuit_breaker: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs']] = None,
+                 health: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsHealthArgs']] = None,
+                 session_affinity: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] balance: `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+        :param pulumi.Input['GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs'] circuit_breaker: Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+        :param pulumi.Input['GatewayEndpointRoutingGroupDefaultsHealthArgs'] health: Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+        :param pulumi.Input[_builtins.str] session_affinity: `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+        """
+        if balance is not None:
+            pulumi.set(__self__, "balance", balance)
+        if circuit_breaker is not None:
+            pulumi.set(__self__, "circuit_breaker", circuit_breaker)
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if session_affinity is not None:
+            pulumi.set(__self__, "session_affinity", session_affinity)
+
+    @_builtins.property
+    @pulumi.getter
+    def balance(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+        """
+        return pulumi.get(self, "balance")
+
+    @balance.setter
+    def balance(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "balance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="circuitBreaker")
+    def circuit_breaker(self) -> Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs']]:
+        """
+        Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+        """
+        return pulumi.get(self, "circuit_breaker")
+
+    @circuit_breaker.setter
+    def circuit_breaker(self, value: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs']]):
+        pulumi.set(self, "circuit_breaker", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsHealthArgs']]:
+        """
+        Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+        """
+        return pulumi.get(self, "health")
+
+    @health.setter
+    def health(self, value: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsHealthArgs']]):
+        pulumi.set(self, "health", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sessionAffinity")
+    def session_affinity(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+        """
+        return pulumi.get(self, "session_affinity")
+
+    @session_affinity.setter
+    def session_affinity(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "session_affinity", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgsDict(TypedDict):
+        enabled: pulumi.Input[_builtins.bool]
+        """
+        Whether the circuit breaker is on. With `false`, set no other attribute.
+        """
+        consecutive_failures: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        """
+        cooldown_seconds: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+elif False:
+    GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 consecutive_failures: Optional[pulumi.Input[_builtins.int]] = None,
+                 cooldown_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether the circuit breaker is on. With `false`, set no other attribute.
+        :param pulumi.Input[_builtins.int] consecutive_failures: Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        :param pulumi.Input[_builtins.int] cooldown_seconds: Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if consecutive_failures is not None:
+            pulumi.set(__self__, "consecutive_failures", consecutive_failures)
+        if cooldown_seconds is not None:
+            pulumi.set(__self__, "cooldown_seconds", cooldown_seconds)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether the circuit breaker is on. With `false`, set no other attribute.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="consecutiveFailures")
+    def consecutive_failures(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        """
+        return pulumi.get(self, "consecutive_failures")
+
+    @consecutive_failures.setter
+    def consecutive_failures(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "consecutive_failures", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cooldownSeconds")
+    def cooldown_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+        return pulumi.get(self, "cooldown_seconds")
+
+    @cooldown_seconds.setter
+    def cooldown_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "cooldown_seconds", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupDefaultsHealthArgsDict(TypedDict):
+        enabled: pulumi.Input[_builtins.bool]
+        """
+        Whether live health is on. With `false`, set no other attribute.
+        """
+        degraded_error_rate: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        """
+        slow_latency_ratio: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        """
+        unhealthy_error_rate: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+elif False:
+    GatewayEndpointRoutingGroupDefaultsHealthArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupDefaultsHealthArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 degraded_error_rate: Optional[pulumi.Input[_builtins.float]] = None,
+                 slow_latency_ratio: Optional[pulumi.Input[_builtins.float]] = None,
+                 unhealthy_error_rate: Optional[pulumi.Input[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether live health is on. With `false`, set no other attribute.
+        :param pulumi.Input[_builtins.float] degraded_error_rate: Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        :param pulumi.Input[_builtins.float] slow_latency_ratio: Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        :param pulumi.Input[_builtins.float] unhealthy_error_rate: Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if degraded_error_rate is not None:
+            pulumi.set(__self__, "degraded_error_rate", degraded_error_rate)
+        if slow_latency_ratio is not None:
+            pulumi.set(__self__, "slow_latency_ratio", slow_latency_ratio)
+        if unhealthy_error_rate is not None:
+            pulumi.set(__self__, "unhealthy_error_rate", unhealthy_error_rate)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether live health is on. With `false`, set no other attribute.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="degradedErrorRate")
+    def degraded_error_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        """
+        return pulumi.get(self, "degraded_error_rate")
+
+    @degraded_error_rate.setter
+    def degraded_error_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "degraded_error_rate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="slowLatencyRatio")
+    def slow_latency_ratio(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        """
+        return pulumi.get(self, "slow_latency_ratio")
+
+    @slow_latency_ratio.setter
+    def slow_latency_ratio(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "slow_latency_ratio", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unhealthyErrorRate")
+    def unhealthy_error_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+        return pulumi.get(self, "unhealthy_error_rate")
+
+    @unhealthy_error_rate.setter
+    def unhealthy_error_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "unhealthy_error_rate", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupsArgsDict(TypedDict):
+        targets: pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingGroupsTargetArgsDict']]]
+        """
+        Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+        """
+        balance: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        circuit_breaker: NotRequired[pulumi.Input['GatewayEndpointRoutingGroupsCircuitBreakerArgsDict']]
+        """
+        Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        description: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+        """
+        health: NotRequired[pulumi.Input['GatewayEndpointRoutingGroupsHealthArgsDict']]
+        """
+        Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        session_affinity: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+elif False:
+    GatewayEndpointRoutingGroupsArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupsArgs:
+    def __init__(__self__, *,
+                 targets: pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingGroupsTargetArgs']]],
+                 balance: Optional[pulumi.Input[_builtins.str]] = None,
+                 circuit_breaker: Optional[pulumi.Input['GatewayEndpointRoutingGroupsCircuitBreakerArgs']] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 health: Optional[pulumi.Input['GatewayEndpointRoutingGroupsHealthArgs']] = None,
+                 session_affinity: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingGroupsTargetArgs']]] targets: Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+        :param pulumi.Input[_builtins.str] balance: `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `group_defaults`, then the platform value.
+        :param pulumi.Input['GatewayEndpointRoutingGroupsCircuitBreakerArgs'] circuit_breaker: Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        :param pulumi.Input[_builtins.str] description: What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+        :param pulumi.Input['GatewayEndpointRoutingGroupsHealthArgs'] health: Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        :param pulumi.Input[_builtins.str] session_affinity: `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        pulumi.set(__self__, "targets", targets)
+        if balance is not None:
+            pulumi.set(__self__, "balance", balance)
+        if circuit_breaker is not None:
+            pulumi.set(__self__, "circuit_breaker", circuit_breaker)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if session_affinity is not None:
+            pulumi.set(__self__, "session_affinity", session_affinity)
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingGroupsTargetArgs']]]:
+        """
+        Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+        """
+        return pulumi.get(self, "targets")
+
+    @targets.setter
+    def targets(self, value: pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingGroupsTargetArgs']]]):
+        pulumi.set(self, "targets", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def balance(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        return pulumi.get(self, "balance")
+
+    @balance.setter
+    def balance(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "balance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="circuitBreaker")
+    def circuit_breaker(self) -> Optional[pulumi.Input['GatewayEndpointRoutingGroupsCircuitBreakerArgs']]:
+        """
+        Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        return pulumi.get(self, "circuit_breaker")
+
+    @circuit_breaker.setter
+    def circuit_breaker(self, value: Optional[pulumi.Input['GatewayEndpointRoutingGroupsCircuitBreakerArgs']]):
+        pulumi.set(self, "circuit_breaker", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[pulumi.Input['GatewayEndpointRoutingGroupsHealthArgs']]:
+        """
+        Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        return pulumi.get(self, "health")
+
+    @health.setter
+    def health(self, value: Optional[pulumi.Input['GatewayEndpointRoutingGroupsHealthArgs']]):
+        pulumi.set(self, "health", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sessionAffinity")
+    def session_affinity(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        `none`, `conversation`, or `end_user`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `group_defaults`, then the platform value.
+        """
+        return pulumi.get(self, "session_affinity")
+
+    @session_affinity.setter
+    def session_affinity(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "session_affinity", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupsCircuitBreakerArgsDict(TypedDict):
+        enabled: pulumi.Input[_builtins.bool]
+        """
+        Whether the circuit breaker is on. With `false`, set no other attribute.
+        """
+        consecutive_failures: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        """
+        cooldown_seconds: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+elif False:
+    GatewayEndpointRoutingGroupsCircuitBreakerArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupsCircuitBreakerArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 consecutive_failures: Optional[pulumi.Input[_builtins.int]] = None,
+                 cooldown_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether the circuit breaker is on. With `false`, set no other attribute.
+        :param pulumi.Input[_builtins.int] consecutive_failures: Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        :param pulumi.Input[_builtins.int] cooldown_seconds: Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if consecutive_failures is not None:
+            pulumi.set(__self__, "consecutive_failures", consecutive_failures)
+        if cooldown_seconds is not None:
+            pulumi.set(__self__, "cooldown_seconds", cooldown_seconds)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether the circuit breaker is on. With `false`, set no other attribute.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="consecutiveFailures")
+    def consecutive_failures(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+        """
+        return pulumi.get(self, "consecutive_failures")
+
+    @consecutive_failures.setter
+    def consecutive_failures(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "consecutive_failures", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cooldownSeconds")
+    def cooldown_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+        """
+        return pulumi.get(self, "cooldown_seconds")
+
+    @cooldown_seconds.setter
+    def cooldown_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "cooldown_seconds", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupsHealthArgsDict(TypedDict):
+        enabled: pulumi.Input[_builtins.bool]
+        """
+        Whether live health is on. With `false`, set no other attribute.
+        """
+        degraded_error_rate: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        """
+        slow_latency_ratio: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        """
+        unhealthy_error_rate: NotRequired[pulumi.Input[_builtins.float]]
+        """
+        Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+elif False:
+    GatewayEndpointRoutingGroupsHealthArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupsHealthArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 degraded_error_rate: Optional[pulumi.Input[_builtins.float]] = None,
+                 slow_latency_ratio: Optional[pulumi.Input[_builtins.float]] = None,
+                 unhealthy_error_rate: Optional[pulumi.Input[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether live health is on. With `false`, set no other attribute.
+        :param pulumi.Input[_builtins.float] degraded_error_rate: Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        :param pulumi.Input[_builtins.float] slow_latency_ratio: Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        :param pulumi.Input[_builtins.float] unhealthy_error_rate: Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if degraded_error_rate is not None:
+            pulumi.set(__self__, "degraded_error_rate", degraded_error_rate)
+        if slow_latency_ratio is not None:
+            pulumi.set(__self__, "slow_latency_ratio", slow_latency_ratio)
+        if unhealthy_error_rate is not None:
+            pulumi.set(__self__, "unhealthy_error_rate", unhealthy_error_rate)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether live health is on. With `false`, set no other attribute.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="degradedErrorRate")
+    def degraded_error_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthy_error_rate`. The platform value is 0.05.
+        """
+        return pulumi.get(self, "degraded_error_rate")
+
+    @degraded_error_rate.setter
+    def degraded_error_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "degraded_error_rate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="slowLatencyRatio")
+    def slow_latency_ratio(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+        """
+        return pulumi.get(self, "slow_latency_ratio")
+
+    @slow_latency_ratio.setter
+    def slow_latency_ratio(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "slow_latency_ratio", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unhealthyErrorRate")
+    def unhealthy_error_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+        """
+        Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+        """
+        return pulumi.get(self, "unhealthy_error_rate")
+
+    @unhealthy_error_rate.setter
+    def unhealthy_error_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+        pulumi.set(self, "unhealthy_error_rate", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingGroupsTargetArgsDict(TypedDict):
+        provider_id: pulumi.Input[_builtins.str]
+        """
+        UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+        """
+        model: NotRequired[pulumi.Input[_builtins.str]]
+        """
+        Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+        """
+elif False:
+    GatewayEndpointRoutingGroupsTargetArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingGroupsTargetArgs:
+    def __init__(__self__, *,
+                 provider_id: pulumi.Input[_builtins.str],
+                 model: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] provider_id: UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+        :param pulumi.Input[_builtins.str] model: Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+        """
+        pulumi.set(__self__, "provider_id", provider_id)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter(name="providerId")
+    def provider_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+        """
+        return pulumi.get(self, "provider_id")
+
+    @provider_id.setter
+    def provider_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+        """
+        return pulumi.get(self, "model")
+
+    @model.setter
+    def model(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "model", value)
+
+
+if not MYPY:
+    class GatewayEndpointRoutingRuleArgsDict(TypedDict):
+        group: pulumi.Input[_builtins.str]
+        """
+        Key of `groups` that serves a matched request.
+        """
+        id: pulumi.Input[_builtins.str]
+        """
+        Rule ID, unique in the policy. It has the same format as a group ID.
+        """
+        when: pulumi.Input[_builtins.str]
+        """
+        CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+        """
+elif False:
+    GatewayEndpointRoutingRuleArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class GatewayEndpointRoutingRuleArgs:
+    def __init__(__self__, *,
+                 group: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 when: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] group: Key of `groups` that serves a matched request.
+        :param pulumi.Input[_builtins.str] id: Rule ID, unique in the policy. It has the same format as a group ID.
+        :param pulumi.Input[_builtins.str] when: CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+        """
+        pulumi.set(__self__, "group", group)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "when", when)
+
+    @_builtins.property
+    @pulumi.getter
+    def group(self) -> pulumi.Input[_builtins.str]:
+        """
+        Key of `groups` that serves a matched request.
+        """
+        return pulumi.get(self, "group")
+
+    @group.setter
+    def group(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "group", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Rule ID, unique in the policy. It has the same format as a group ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def when(self) -> pulumi.Input[_builtins.str]:
+        """
+        CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+        """
+        return pulumi.get(self, "when")
+
+    @when.setter
+    def when(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "when", value)
 
 
 if not MYPY:

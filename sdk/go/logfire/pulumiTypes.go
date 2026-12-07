@@ -996,6 +996,1539 @@ func (o GatewayEndpointProviderArrayOutput) Index(i pulumi.IntInput) GatewayEndp
 	}).(GatewayEndpointProviderOutput)
 }
 
+type GatewayEndpointRouting struct {
+	// Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+	Default *string `pulumi:"default"`
+	// Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+	ExposeDecision *bool `pulumi:"exposeDecision"`
+	// Routing options that each group uses unless the group sets its own.
+	GroupDefaults *GatewayEndpointRoutingGroupDefaults `pulumi:"groupDefaults"`
+	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+	Groups map[string]GatewayEndpointRoutingGroups `pulumi:"groups"`
+	// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+	Rules []GatewayEndpointRoutingRule `pulumi:"rules"`
+	// Routing strategy. The only value is `smart`, which routes by CEL rules.
+	Strategy string `pulumi:"strategy"`
+}
+
+// GatewayEndpointRoutingInput is an input type that accepts GatewayEndpointRoutingArgs and GatewayEndpointRoutingOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingInput` via:
+//
+//	GatewayEndpointRoutingArgs{...}
+type GatewayEndpointRoutingInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingOutput() GatewayEndpointRoutingOutput
+	ToGatewayEndpointRoutingOutputWithContext(context.Context) GatewayEndpointRoutingOutput
+}
+
+type GatewayEndpointRoutingArgs struct {
+	// Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+	Default pulumi.StringPtrInput `pulumi:"default"`
+	// Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+	ExposeDecision pulumi.BoolPtrInput `pulumi:"exposeDecision"`
+	// Routing options that each group uses unless the group sets its own.
+	GroupDefaults GatewayEndpointRoutingGroupDefaultsPtrInput `pulumi:"groupDefaults"`
+	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+	Groups GatewayEndpointRoutingGroupsMapInput `pulumi:"groups"`
+	// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+	Rules GatewayEndpointRoutingRuleArrayInput `pulumi:"rules"`
+	// Routing strategy. The only value is `smart`, which routes by CEL rules.
+	Strategy pulumi.StringInput `pulumi:"strategy"`
+}
+
+func (GatewayEndpointRoutingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRouting)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingArgs) ToGatewayEndpointRoutingOutput() GatewayEndpointRoutingOutput {
+	return i.ToGatewayEndpointRoutingOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingArgs) ToGatewayEndpointRoutingOutputWithContext(ctx context.Context) GatewayEndpointRoutingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingOutput)
+}
+
+func (i GatewayEndpointRoutingArgs) ToGatewayEndpointRoutingPtrOutput() GatewayEndpointRoutingPtrOutput {
+	return i.ToGatewayEndpointRoutingPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingArgs) ToGatewayEndpointRoutingPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingOutput).ToGatewayEndpointRoutingPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingPtrInput is an input type that accepts GatewayEndpointRoutingArgs, GatewayEndpointRoutingPtr and GatewayEndpointRoutingPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingPtrInput` via:
+//
+//	        GatewayEndpointRoutingArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingPtrOutput() GatewayEndpointRoutingPtrOutput
+	ToGatewayEndpointRoutingPtrOutputWithContext(context.Context) GatewayEndpointRoutingPtrOutput
+}
+
+type gatewayEndpointRoutingPtrType GatewayEndpointRoutingArgs
+
+func GatewayEndpointRoutingPtr(v *GatewayEndpointRoutingArgs) GatewayEndpointRoutingPtrInput {
+	return (*gatewayEndpointRoutingPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRouting)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingPtrType) ToGatewayEndpointRoutingPtrOutput() GatewayEndpointRoutingPtrOutput {
+	return i.ToGatewayEndpointRoutingPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingPtrType) ToGatewayEndpointRoutingPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingPtrOutput)
+}
+
+type GatewayEndpointRoutingOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRouting)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingOutput) ToGatewayEndpointRoutingOutput() GatewayEndpointRoutingOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingOutput) ToGatewayEndpointRoutingOutputWithContext(ctx context.Context) GatewayEndpointRoutingOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingOutput) ToGatewayEndpointRoutingPtrOutput() GatewayEndpointRoutingPtrOutput {
+	return o.ToGatewayEndpointRoutingPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingOutput) ToGatewayEndpointRoutingPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRouting) *GatewayEndpointRouting {
+		return &v
+	}).(GatewayEndpointRoutingPtrOutput)
+}
+
+// Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+func (o GatewayEndpointRoutingOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+// Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+func (o GatewayEndpointRoutingOutput) ExposeDecision() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) *bool { return v.ExposeDecision }).(pulumi.BoolPtrOutput)
+}
+
+// Routing options that each group uses unless the group sets its own.
+func (o GatewayEndpointRoutingOutput) GroupDefaults() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) *GatewayEndpointRoutingGroupDefaults { return v.GroupDefaults }).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
+}
+
+// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+func (o GatewayEndpointRoutingOutput) Groups() GatewayEndpointRoutingGroupsMapOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) map[string]GatewayEndpointRoutingGroups { return v.Groups }).(GatewayEndpointRoutingGroupsMapOutput)
+}
+
+// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+func (o GatewayEndpointRoutingOutput) Rules() GatewayEndpointRoutingRuleArrayOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) []GatewayEndpointRoutingRule { return v.Rules }).(GatewayEndpointRoutingRuleArrayOutput)
+}
+
+// Routing strategy. The only value is `smart`, which routes by CEL rules.
+func (o GatewayEndpointRoutingOutput) Strategy() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayEndpointRouting) string { return v.Strategy }).(pulumi.StringOutput)
+}
+
+type GatewayEndpointRoutingPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRouting)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingPtrOutput) ToGatewayEndpointRoutingPtrOutput() GatewayEndpointRoutingPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingPtrOutput) ToGatewayEndpointRoutingPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingPtrOutput) Elem() GatewayEndpointRoutingOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) GatewayEndpointRouting {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRouting
+		return ret
+	}).(GatewayEndpointRoutingOutput)
+}
+
+// Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+func (o GatewayEndpointRoutingPtrOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Default
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+func (o GatewayEndpointRoutingPtrOutput) ExposeDecision() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ExposeDecision
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Routing options that each group uses unless the group sets its own.
+func (o GatewayEndpointRoutingPtrOutput) GroupDefaults() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) *GatewayEndpointRoutingGroupDefaults {
+		if v == nil {
+			return nil
+		}
+		return v.GroupDefaults
+	}).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
+}
+
+// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+func (o GatewayEndpointRoutingPtrOutput) Groups() GatewayEndpointRoutingGroupsMapOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) map[string]GatewayEndpointRoutingGroups {
+		if v == nil {
+			return nil
+		}
+		return v.Groups
+	}).(GatewayEndpointRoutingGroupsMapOutput)
+}
+
+// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+func (o GatewayEndpointRoutingPtrOutput) Rules() GatewayEndpointRoutingRuleArrayOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) []GatewayEndpointRoutingRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(GatewayEndpointRoutingRuleArrayOutput)
+}
+
+// Routing strategy. The only value is `smart`, which routes by CEL rules.
+func (o GatewayEndpointRoutingPtrOutput) Strategy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRouting) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Strategy
+	}).(pulumi.StringPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaults struct {
+	// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+	Balance *string `pulumi:"balance"`
+	// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+	CircuitBreaker *GatewayEndpointRoutingGroupDefaultsCircuitBreaker `pulumi:"circuitBreaker"`
+	// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+	Health *GatewayEndpointRoutingGroupDefaultsHealth `pulumi:"health"`
+	// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+	SessionAffinity *string `pulumi:"sessionAffinity"`
+}
+
+// GatewayEndpointRoutingGroupDefaultsInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsArgs and GatewayEndpointRoutingGroupDefaultsOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsInput` via:
+//
+//	GatewayEndpointRoutingGroupDefaultsArgs{...}
+type GatewayEndpointRoutingGroupDefaultsInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsOutput() GatewayEndpointRoutingGroupDefaultsOutput
+	ToGatewayEndpointRoutingGroupDefaultsOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsOutput
+}
+
+type GatewayEndpointRoutingGroupDefaultsArgs struct {
+	// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+	Balance pulumi.StringPtrInput `pulumi:"balance"`
+	// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+	CircuitBreaker GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput `pulumi:"circuitBreaker"`
+	// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+	Health GatewayEndpointRoutingGroupDefaultsHealthPtrInput `pulumi:"health"`
+	// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+	SessionAffinity pulumi.StringPtrInput `pulumi:"sessionAffinity"`
+}
+
+func (GatewayEndpointRoutingGroupDefaultsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaults)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsArgs) ToGatewayEndpointRoutingGroupDefaultsOutput() GatewayEndpointRoutingGroupDefaultsOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsArgs) ToGatewayEndpointRoutingGroupDefaultsOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsOutput)
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsArgs) ToGatewayEndpointRoutingGroupDefaultsPtrOutput() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsArgs) ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsOutput).ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingGroupDefaultsPtrInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsArgs, GatewayEndpointRoutingGroupDefaultsPtr and GatewayEndpointRoutingGroupDefaultsPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsPtrInput` via:
+//
+//	        GatewayEndpointRoutingGroupDefaultsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingGroupDefaultsPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsPtrOutput() GatewayEndpointRoutingGroupDefaultsPtrOutput
+	ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsPtrOutput
+}
+
+type gatewayEndpointRoutingGroupDefaultsPtrType GatewayEndpointRoutingGroupDefaultsArgs
+
+func GatewayEndpointRoutingGroupDefaultsPtr(v *GatewayEndpointRoutingGroupDefaultsArgs) GatewayEndpointRoutingGroupDefaultsPtrInput {
+	return (*gatewayEndpointRoutingGroupDefaultsPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingGroupDefaultsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaults)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsPtrType) ToGatewayEndpointRoutingGroupDefaultsPtrOutput() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsPtrType) ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaults)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsOutput) ToGatewayEndpointRoutingGroupDefaultsOutput() GatewayEndpointRoutingGroupDefaultsOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsOutput) ToGatewayEndpointRoutingGroupDefaultsOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsOutput) ToGatewayEndpointRoutingGroupDefaultsPtrOutput() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o.ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsOutput) ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRoutingGroupDefaults) *GatewayEndpointRoutingGroupDefaults {
+		return &v
+	}).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
+}
+
+// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsOutput) Balance() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaults) *string { return v.Balance }).(pulumi.StringPtrOutput)
+}
+
+// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsOutput) CircuitBreaker() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaults) *GatewayEndpointRoutingGroupDefaultsCircuitBreaker {
+		return v.CircuitBreaker
+	}).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput)
+}
+
+// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsOutput) Health() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaults) *GatewayEndpointRoutingGroupDefaultsHealth {
+		return v.Health
+	}).(GatewayEndpointRoutingGroupDefaultsHealthPtrOutput)
+}
+
+// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsOutput) SessionAffinity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaults) *string { return v.SessionAffinity }).(pulumi.StringPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaults)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) ToGatewayEndpointRoutingGroupDefaultsPtrOutput() GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) ToGatewayEndpointRoutingGroupDefaultsPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) Elem() GatewayEndpointRoutingGroupDefaultsOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaults) GatewayEndpointRoutingGroupDefaults {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRoutingGroupDefaults
+		return ret
+	}).(GatewayEndpointRoutingGroupDefaultsOutput)
+}
+
+// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) Balance() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaults) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Balance
+	}).(pulumi.StringPtrOutput)
+}
+
+// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) CircuitBreaker() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaults) *GatewayEndpointRoutingGroupDefaultsCircuitBreaker {
+		if v == nil {
+			return nil
+		}
+		return v.CircuitBreaker
+	}).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput)
+}
+
+// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) Health() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaults) *GatewayEndpointRoutingGroupDefaultsHealth {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(GatewayEndpointRoutingGroupDefaultsHealthPtrOutput)
+}
+
+// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+func (o GatewayEndpointRoutingGroupDefaultsPtrOutput) SessionAffinity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaults) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SessionAffinity
+	}).(pulumi.StringPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsCircuitBreaker struct {
+	// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+	ConsecutiveFailures *int `pulumi:"consecutiveFailures"`
+	// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+	CooldownSeconds *int `pulumi:"cooldownSeconds"`
+	// Whether the circuit breaker is on. With `false`, set no other attribute.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GatewayEndpointRoutingGroupDefaultsCircuitBreakerInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs and GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsCircuitBreakerInput` via:
+//
+//	GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs{...}
+type GatewayEndpointRoutingGroupDefaultsCircuitBreakerInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput
+	ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput
+}
+
+type GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs struct {
+	// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+	ConsecutiveFailures pulumi.IntPtrInput `pulumi:"consecutiveFailures"`
+	// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+	CooldownSeconds pulumi.IntPtrInput `pulumi:"cooldownSeconds"`
+	// Whether the circuit breaker is on. With `false`, set no other attribute.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsCircuitBreaker)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput)
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput).ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs, GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtr and GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput` via:
+//
+//	        GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput
+	ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput
+}
+
+type gatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrType GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs
+
+func GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtr(v *GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput {
+	return (*gatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaultsCircuitBreaker)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrType) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrType) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsCircuitBreaker)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o.ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *GatewayEndpointRoutingGroupDefaultsCircuitBreaker {
+		return &v
+	}).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput)
+}
+
+// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) ConsecutiveFailures() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *int { return v.ConsecutiveFailures }).(pulumi.IntPtrOutput)
+}
+
+// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) CooldownSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *int { return v.CooldownSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Whether the circuit breaker is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsCircuitBreaker) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaultsCircuitBreaker)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) ToGatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) Elem() GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsCircuitBreaker) GatewayEndpointRoutingGroupDefaultsCircuitBreaker {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRoutingGroupDefaultsCircuitBreaker
+		return ret
+	}).(GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput)
+}
+
+// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) ConsecutiveFailures() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConsecutiveFailures
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) CooldownSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CooldownSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether the circuit breaker is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsCircuitBreaker) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsHealth struct {
+	// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+	DegradedErrorRate *float64 `pulumi:"degradedErrorRate"`
+	// Whether live health is on. With `false`, set no other attribute.
+	Enabled bool `pulumi:"enabled"`
+	// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+	SlowLatencyRatio *float64 `pulumi:"slowLatencyRatio"`
+	// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+	UnhealthyErrorRate *float64 `pulumi:"unhealthyErrorRate"`
+}
+
+// GatewayEndpointRoutingGroupDefaultsHealthInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsHealthArgs and GatewayEndpointRoutingGroupDefaultsHealthOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsHealthInput` via:
+//
+//	GatewayEndpointRoutingGroupDefaultsHealthArgs{...}
+type GatewayEndpointRoutingGroupDefaultsHealthInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsHealthOutput() GatewayEndpointRoutingGroupDefaultsHealthOutput
+	ToGatewayEndpointRoutingGroupDefaultsHealthOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsHealthOutput
+}
+
+type GatewayEndpointRoutingGroupDefaultsHealthArgs struct {
+	// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+	DegradedErrorRate pulumi.Float64PtrInput `pulumi:"degradedErrorRate"`
+	// Whether live health is on. With `false`, set no other attribute.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+	SlowLatencyRatio pulumi.Float64PtrInput `pulumi:"slowLatencyRatio"`
+	// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+	UnhealthyErrorRate pulumi.Float64PtrInput `pulumi:"unhealthyErrorRate"`
+}
+
+func (GatewayEndpointRoutingGroupDefaultsHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsHealth)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsHealthArgs) ToGatewayEndpointRoutingGroupDefaultsHealthOutput() GatewayEndpointRoutingGroupDefaultsHealthOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsHealthOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsHealthArgs) ToGatewayEndpointRoutingGroupDefaultsHealthOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsHealthOutput)
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsHealthArgs) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutput() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupDefaultsHealthArgs) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsHealthOutput).ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingGroupDefaultsHealthPtrInput is an input type that accepts GatewayEndpointRoutingGroupDefaultsHealthArgs, GatewayEndpointRoutingGroupDefaultsHealthPtr and GatewayEndpointRoutingGroupDefaultsHealthPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupDefaultsHealthPtrInput` via:
+//
+//	        GatewayEndpointRoutingGroupDefaultsHealthArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingGroupDefaultsHealthPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutput() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput
+	ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(context.Context) GatewayEndpointRoutingGroupDefaultsHealthPtrOutput
+}
+
+type gatewayEndpointRoutingGroupDefaultsHealthPtrType GatewayEndpointRoutingGroupDefaultsHealthArgs
+
+func GatewayEndpointRoutingGroupDefaultsHealthPtr(v *GatewayEndpointRoutingGroupDefaultsHealthArgs) GatewayEndpointRoutingGroupDefaultsHealthPtrInput {
+	return (*gatewayEndpointRoutingGroupDefaultsHealthPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingGroupDefaultsHealthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaultsHealth)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsHealthPtrType) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutput() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingGroupDefaultsHealthPtrType) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupDefaultsHealthPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsHealthOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsHealth)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) ToGatewayEndpointRoutingGroupDefaultsHealthOutput() GatewayEndpointRoutingGroupDefaultsHealthOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) ToGatewayEndpointRoutingGroupDefaultsHealthOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutput() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o.ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRoutingGroupDefaultsHealth) *GatewayEndpointRoutingGroupDefaultsHealth {
+		return &v
+	}).(GatewayEndpointRoutingGroupDefaultsHealthPtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) DegradedErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsHealth) *float64 { return v.DegradedErrorRate }).(pulumi.Float64PtrOutput)
+}
+
+// Whether live health is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsHealth) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) SlowLatencyRatio() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsHealth) *float64 { return v.SlowLatencyRatio }).(pulumi.Float64PtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+func (o GatewayEndpointRoutingGroupDefaultsHealthOutput) UnhealthyErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupDefaultsHealth) *float64 { return v.UnhealthyErrorRate }).(pulumi.Float64PtrOutput)
+}
+
+type GatewayEndpointRoutingGroupDefaultsHealthPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupDefaultsHealth)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutput() GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) ToGatewayEndpointRoutingGroupDefaultsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupDefaultsHealthPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) Elem() GatewayEndpointRoutingGroupDefaultsHealthOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsHealth) GatewayEndpointRoutingGroupDefaultsHealth {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRoutingGroupDefaultsHealth
+		return ret
+	}).(GatewayEndpointRoutingGroupDefaultsHealthOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) DegradedErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.DegradedErrorRate
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Whether live health is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsHealth) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) SlowLatencyRatio() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SlowLatencyRatio
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+func (o GatewayEndpointRoutingGroupDefaultsHealthPtrOutput) UnhealthyErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupDefaultsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.UnhealthyErrorRate
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GatewayEndpointRoutingGroups struct {
+	// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `groupDefaults`, then the platform value.
+	Balance *string `pulumi:"balance"`
+	// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+	CircuitBreaker *GatewayEndpointRoutingGroupsCircuitBreaker `pulumi:"circuitBreaker"`
+	// What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+	Description *string `pulumi:"description"`
+	// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+	Health *GatewayEndpointRoutingGroupsHealth `pulumi:"health"`
+	// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `groupDefaults`, then the platform value.
+	SessionAffinity *string `pulumi:"sessionAffinity"`
+	// Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+	Targets []GatewayEndpointRoutingGroupsTarget `pulumi:"targets"`
+}
+
+// GatewayEndpointRoutingGroupsInput is an input type that accepts GatewayEndpointRoutingGroupsArgs and GatewayEndpointRoutingGroupsOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsInput` via:
+//
+//	GatewayEndpointRoutingGroupsArgs{...}
+type GatewayEndpointRoutingGroupsInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsOutput() GatewayEndpointRoutingGroupsOutput
+	ToGatewayEndpointRoutingGroupsOutputWithContext(context.Context) GatewayEndpointRoutingGroupsOutput
+}
+
+type GatewayEndpointRoutingGroupsArgs struct {
+	// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `groupDefaults`, then the platform value.
+	Balance pulumi.StringPtrInput `pulumi:"balance"`
+	// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+	CircuitBreaker GatewayEndpointRoutingGroupsCircuitBreakerPtrInput `pulumi:"circuitBreaker"`
+	// What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+	Health GatewayEndpointRoutingGroupsHealthPtrInput `pulumi:"health"`
+	// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `groupDefaults`, then the platform value.
+	SessionAffinity pulumi.StringPtrInput `pulumi:"sessionAffinity"`
+	// Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+	Targets GatewayEndpointRoutingGroupsTargetArrayInput `pulumi:"targets"`
+}
+
+func (GatewayEndpointRoutingGroupsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroups)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsArgs) ToGatewayEndpointRoutingGroupsOutput() GatewayEndpointRoutingGroupsOutput {
+	return i.ToGatewayEndpointRoutingGroupsOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsArgs) ToGatewayEndpointRoutingGroupsOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsOutput)
+}
+
+// GatewayEndpointRoutingGroupsMapInput is an input type that accepts GatewayEndpointRoutingGroupsMap and GatewayEndpointRoutingGroupsMapOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsMapInput` via:
+//
+//	GatewayEndpointRoutingGroupsMap{ "key": GatewayEndpointRoutingGroupsArgs{...} }
+type GatewayEndpointRoutingGroupsMapInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsMapOutput() GatewayEndpointRoutingGroupsMapOutput
+	ToGatewayEndpointRoutingGroupsMapOutputWithContext(context.Context) GatewayEndpointRoutingGroupsMapOutput
+}
+
+type GatewayEndpointRoutingGroupsMap map[string]GatewayEndpointRoutingGroupsInput
+
+func (GatewayEndpointRoutingGroupsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GatewayEndpointRoutingGroups)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsMap) ToGatewayEndpointRoutingGroupsMapOutput() GatewayEndpointRoutingGroupsMapOutput {
+	return i.ToGatewayEndpointRoutingGroupsMapOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsMap) ToGatewayEndpointRoutingGroupsMapOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsMapOutput)
+}
+
+type GatewayEndpointRoutingGroupsOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroups)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsOutput) ToGatewayEndpointRoutingGroupsOutput() GatewayEndpointRoutingGroupsOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsOutput) ToGatewayEndpointRoutingGroupsOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsOutput {
+	return o
+}
+
+// `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `groupDefaults`, then the platform value.
+func (o GatewayEndpointRoutingGroupsOutput) Balance() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) *string { return v.Balance }).(pulumi.StringPtrOutput)
+}
+
+// Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+func (o GatewayEndpointRoutingGroupsOutput) CircuitBreaker() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) *GatewayEndpointRoutingGroupsCircuitBreaker {
+		return v.CircuitBreaker
+	}).(GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput)
+}
+
+// What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+func (o GatewayEndpointRoutingGroupsOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+func (o GatewayEndpointRoutingGroupsOutput) Health() GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) *GatewayEndpointRoutingGroupsHealth { return v.Health }).(GatewayEndpointRoutingGroupsHealthPtrOutput)
+}
+
+// `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `groupDefaults`, then the platform value.
+func (o GatewayEndpointRoutingGroupsOutput) SessionAffinity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) *string { return v.SessionAffinity }).(pulumi.StringPtrOutput)
+}
+
+// Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+func (o GatewayEndpointRoutingGroupsOutput) Targets() GatewayEndpointRoutingGroupsTargetArrayOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroups) []GatewayEndpointRoutingGroupsTarget { return v.Targets }).(GatewayEndpointRoutingGroupsTargetArrayOutput)
+}
+
+type GatewayEndpointRoutingGroupsMapOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GatewayEndpointRoutingGroups)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsMapOutput) ToGatewayEndpointRoutingGroupsMapOutput() GatewayEndpointRoutingGroupsMapOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsMapOutput) ToGatewayEndpointRoutingGroupsMapOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsMapOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsMapOutput) MapIndex(k pulumi.StringInput) GatewayEndpointRoutingGroupsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GatewayEndpointRoutingGroups {
+		return vs[0].(map[string]GatewayEndpointRoutingGroups)[vs[1].(string)]
+	}).(GatewayEndpointRoutingGroupsOutput)
+}
+
+type GatewayEndpointRoutingGroupsCircuitBreaker struct {
+	// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+	ConsecutiveFailures *int `pulumi:"consecutiveFailures"`
+	// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+	CooldownSeconds *int `pulumi:"cooldownSeconds"`
+	// Whether the circuit breaker is on. With `false`, set no other attribute.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GatewayEndpointRoutingGroupsCircuitBreakerInput is an input type that accepts GatewayEndpointRoutingGroupsCircuitBreakerArgs and GatewayEndpointRoutingGroupsCircuitBreakerOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsCircuitBreakerInput` via:
+//
+//	GatewayEndpointRoutingGroupsCircuitBreakerArgs{...}
+type GatewayEndpointRoutingGroupsCircuitBreakerInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsCircuitBreakerOutput() GatewayEndpointRoutingGroupsCircuitBreakerOutput
+	ToGatewayEndpointRoutingGroupsCircuitBreakerOutputWithContext(context.Context) GatewayEndpointRoutingGroupsCircuitBreakerOutput
+}
+
+type GatewayEndpointRoutingGroupsCircuitBreakerArgs struct {
+	// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+	ConsecutiveFailures pulumi.IntPtrInput `pulumi:"consecutiveFailures"`
+	// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+	CooldownSeconds pulumi.IntPtrInput `pulumi:"cooldownSeconds"`
+	// Whether the circuit breaker is on. With `false`, set no other attribute.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GatewayEndpointRoutingGroupsCircuitBreakerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsCircuitBreaker)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupsCircuitBreakerOutput() GatewayEndpointRoutingGroupsCircuitBreakerOutput {
+	return i.ToGatewayEndpointRoutingGroupsCircuitBreakerOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupsCircuitBreakerOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsCircuitBreakerOutput)
+}
+
+func (i GatewayEndpointRoutingGroupsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsCircuitBreakerArgs) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsCircuitBreakerOutput).ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingGroupsCircuitBreakerPtrInput is an input type that accepts GatewayEndpointRoutingGroupsCircuitBreakerArgs, GatewayEndpointRoutingGroupsCircuitBreakerPtr and GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsCircuitBreakerPtrInput` via:
+//
+//	        GatewayEndpointRoutingGroupsCircuitBreakerArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingGroupsCircuitBreakerPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput
+	ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(context.Context) GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput
+}
+
+type gatewayEndpointRoutingGroupsCircuitBreakerPtrType GatewayEndpointRoutingGroupsCircuitBreakerArgs
+
+func GatewayEndpointRoutingGroupsCircuitBreakerPtr(v *GatewayEndpointRoutingGroupsCircuitBreakerArgs) GatewayEndpointRoutingGroupsCircuitBreakerPtrInput {
+	return (*gatewayEndpointRoutingGroupsCircuitBreakerPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingGroupsCircuitBreakerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupsCircuitBreaker)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingGroupsCircuitBreakerPtrType) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingGroupsCircuitBreakerPtrType) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupsCircuitBreakerOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsCircuitBreakerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsCircuitBreaker)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerOutput() GatewayEndpointRoutingGroupsCircuitBreakerOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return o.ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRoutingGroupsCircuitBreaker) *GatewayEndpointRoutingGroupsCircuitBreaker {
+		return &v
+	}).(GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput)
+}
+
+// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) ConsecutiveFailures() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsCircuitBreaker) *int { return v.ConsecutiveFailures }).(pulumi.IntPtrOutput)
+}
+
+// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) CooldownSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsCircuitBreaker) *int { return v.CooldownSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Whether the circuit breaker is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsCircuitBreaker) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupsCircuitBreaker)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutput() GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) ToGatewayEndpointRoutingGroupsCircuitBreakerPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) Elem() GatewayEndpointRoutingGroupsCircuitBreakerOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsCircuitBreaker) GatewayEndpointRoutingGroupsCircuitBreaker {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRoutingGroupsCircuitBreaker
+		return ret
+	}).(GatewayEndpointRoutingGroupsCircuitBreakerOutput)
+}
+
+// Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) ConsecutiveFailures() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsCircuitBreaker) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConsecutiveFailures
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) CooldownSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsCircuitBreaker) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CooldownSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether the circuit breaker is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsCircuitBreaker) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupsHealth struct {
+	// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+	DegradedErrorRate *float64 `pulumi:"degradedErrorRate"`
+	// Whether live health is on. With `false`, set no other attribute.
+	Enabled bool `pulumi:"enabled"`
+	// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+	SlowLatencyRatio *float64 `pulumi:"slowLatencyRatio"`
+	// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+	UnhealthyErrorRate *float64 `pulumi:"unhealthyErrorRate"`
+}
+
+// GatewayEndpointRoutingGroupsHealthInput is an input type that accepts GatewayEndpointRoutingGroupsHealthArgs and GatewayEndpointRoutingGroupsHealthOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsHealthInput` via:
+//
+//	GatewayEndpointRoutingGroupsHealthArgs{...}
+type GatewayEndpointRoutingGroupsHealthInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsHealthOutput() GatewayEndpointRoutingGroupsHealthOutput
+	ToGatewayEndpointRoutingGroupsHealthOutputWithContext(context.Context) GatewayEndpointRoutingGroupsHealthOutput
+}
+
+type GatewayEndpointRoutingGroupsHealthArgs struct {
+	// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+	DegradedErrorRate pulumi.Float64PtrInput `pulumi:"degradedErrorRate"`
+	// Whether live health is on. With `false`, set no other attribute.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+	SlowLatencyRatio pulumi.Float64PtrInput `pulumi:"slowLatencyRatio"`
+	// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+	UnhealthyErrorRate pulumi.Float64PtrInput `pulumi:"unhealthyErrorRate"`
+}
+
+func (GatewayEndpointRoutingGroupsHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsHealth)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsHealthArgs) ToGatewayEndpointRoutingGroupsHealthOutput() GatewayEndpointRoutingGroupsHealthOutput {
+	return i.ToGatewayEndpointRoutingGroupsHealthOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsHealthArgs) ToGatewayEndpointRoutingGroupsHealthOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsHealthOutput)
+}
+
+func (i GatewayEndpointRoutingGroupsHealthArgs) ToGatewayEndpointRoutingGroupsHealthPtrOutput() GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsHealthArgs) ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsHealthOutput).ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(ctx)
+}
+
+// GatewayEndpointRoutingGroupsHealthPtrInput is an input type that accepts GatewayEndpointRoutingGroupsHealthArgs, GatewayEndpointRoutingGroupsHealthPtr and GatewayEndpointRoutingGroupsHealthPtrOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsHealthPtrInput` via:
+//
+//	        GatewayEndpointRoutingGroupsHealthArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayEndpointRoutingGroupsHealthPtrInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsHealthPtrOutput() GatewayEndpointRoutingGroupsHealthPtrOutput
+	ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(context.Context) GatewayEndpointRoutingGroupsHealthPtrOutput
+}
+
+type gatewayEndpointRoutingGroupsHealthPtrType GatewayEndpointRoutingGroupsHealthArgs
+
+func GatewayEndpointRoutingGroupsHealthPtr(v *GatewayEndpointRoutingGroupsHealthArgs) GatewayEndpointRoutingGroupsHealthPtrInput {
+	return (*gatewayEndpointRoutingGroupsHealthPtrType)(v)
+}
+
+func (*gatewayEndpointRoutingGroupsHealthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupsHealth)(nil)).Elem()
+}
+
+func (i *gatewayEndpointRoutingGroupsHealthPtrType) ToGatewayEndpointRoutingGroupsHealthPtrOutput() GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return i.ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayEndpointRoutingGroupsHealthPtrType) ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsHealthPtrOutput)
+}
+
+type GatewayEndpointRoutingGroupsHealthOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsHealth)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsHealthOutput) ToGatewayEndpointRoutingGroupsHealthOutput() GatewayEndpointRoutingGroupsHealthOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsHealthOutput) ToGatewayEndpointRoutingGroupsHealthOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsHealthOutput) ToGatewayEndpointRoutingGroupsHealthPtrOutput() GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return o.ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayEndpointRoutingGroupsHealthOutput) ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayEndpointRoutingGroupsHealth) *GatewayEndpointRoutingGroupsHealth {
+		return &v
+	}).(GatewayEndpointRoutingGroupsHealthPtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+func (o GatewayEndpointRoutingGroupsHealthOutput) DegradedErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsHealth) *float64 { return v.DegradedErrorRate }).(pulumi.Float64PtrOutput)
+}
+
+// Whether live health is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupsHealthOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsHealth) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+func (o GatewayEndpointRoutingGroupsHealthOutput) SlowLatencyRatio() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsHealth) *float64 { return v.SlowLatencyRatio }).(pulumi.Float64PtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+func (o GatewayEndpointRoutingGroupsHealthOutput) UnhealthyErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsHealth) *float64 { return v.UnhealthyErrorRate }).(pulumi.Float64PtrOutput)
+}
+
+type GatewayEndpointRoutingGroupsHealthPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayEndpointRoutingGroupsHealth)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) ToGatewayEndpointRoutingGroupsHealthPtrOutput() GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) ToGatewayEndpointRoutingGroupsHealthPtrOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsHealthPtrOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) Elem() GatewayEndpointRoutingGroupsHealthOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsHealth) GatewayEndpointRoutingGroupsHealth {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayEndpointRoutingGroupsHealth
+		return ret
+	}).(GatewayEndpointRoutingGroupsHealthOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) DegradedErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.DegradedErrorRate
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Whether live health is on. With `false`, set no other attribute.
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsHealth) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) SlowLatencyRatio() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SlowLatencyRatio
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+func (o GatewayEndpointRoutingGroupsHealthPtrOutput) UnhealthyErrorRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GatewayEndpointRoutingGroupsHealth) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.UnhealthyErrorRate
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GatewayEndpointRoutingGroupsTarget struct {
+	// Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+	Model *string `pulumi:"model"`
+	// UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+	ProviderId string `pulumi:"providerId"`
+}
+
+// GatewayEndpointRoutingGroupsTargetInput is an input type that accepts GatewayEndpointRoutingGroupsTargetArgs and GatewayEndpointRoutingGroupsTargetOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsTargetInput` via:
+//
+//	GatewayEndpointRoutingGroupsTargetArgs{...}
+type GatewayEndpointRoutingGroupsTargetInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsTargetOutput() GatewayEndpointRoutingGroupsTargetOutput
+	ToGatewayEndpointRoutingGroupsTargetOutputWithContext(context.Context) GatewayEndpointRoutingGroupsTargetOutput
+}
+
+type GatewayEndpointRoutingGroupsTargetArgs struct {
+	// Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+	Model pulumi.StringPtrInput `pulumi:"model"`
+	// UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+	ProviderId pulumi.StringInput `pulumi:"providerId"`
+}
+
+func (GatewayEndpointRoutingGroupsTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsTarget)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsTargetArgs) ToGatewayEndpointRoutingGroupsTargetOutput() GatewayEndpointRoutingGroupsTargetOutput {
+	return i.ToGatewayEndpointRoutingGroupsTargetOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsTargetArgs) ToGatewayEndpointRoutingGroupsTargetOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsTargetOutput)
+}
+
+// GatewayEndpointRoutingGroupsTargetArrayInput is an input type that accepts GatewayEndpointRoutingGroupsTargetArray and GatewayEndpointRoutingGroupsTargetArrayOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingGroupsTargetArrayInput` via:
+//
+//	GatewayEndpointRoutingGroupsTargetArray{ GatewayEndpointRoutingGroupsTargetArgs{...} }
+type GatewayEndpointRoutingGroupsTargetArrayInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingGroupsTargetArrayOutput() GatewayEndpointRoutingGroupsTargetArrayOutput
+	ToGatewayEndpointRoutingGroupsTargetArrayOutputWithContext(context.Context) GatewayEndpointRoutingGroupsTargetArrayOutput
+}
+
+type GatewayEndpointRoutingGroupsTargetArray []GatewayEndpointRoutingGroupsTargetInput
+
+func (GatewayEndpointRoutingGroupsTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayEndpointRoutingGroupsTarget)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingGroupsTargetArray) ToGatewayEndpointRoutingGroupsTargetArrayOutput() GatewayEndpointRoutingGroupsTargetArrayOutput {
+	return i.ToGatewayEndpointRoutingGroupsTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingGroupsTargetArray) ToGatewayEndpointRoutingGroupsTargetArrayOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingGroupsTargetArrayOutput)
+}
+
+type GatewayEndpointRoutingGroupsTargetOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingGroupsTarget)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsTargetOutput) ToGatewayEndpointRoutingGroupsTargetOutput() GatewayEndpointRoutingGroupsTargetOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsTargetOutput) ToGatewayEndpointRoutingGroupsTargetOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsTargetOutput {
+	return o
+}
+
+// Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+func (o GatewayEndpointRoutingGroupsTargetOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsTarget) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+// UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+func (o GatewayEndpointRoutingGroupsTargetOutput) ProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingGroupsTarget) string { return v.ProviderId }).(pulumi.StringOutput)
+}
+
+type GatewayEndpointRoutingGroupsTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingGroupsTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayEndpointRoutingGroupsTarget)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingGroupsTargetArrayOutput) ToGatewayEndpointRoutingGroupsTargetArrayOutput() GatewayEndpointRoutingGroupsTargetArrayOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsTargetArrayOutput) ToGatewayEndpointRoutingGroupsTargetArrayOutputWithContext(ctx context.Context) GatewayEndpointRoutingGroupsTargetArrayOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingGroupsTargetArrayOutput) Index(i pulumi.IntInput) GatewayEndpointRoutingGroupsTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayEndpointRoutingGroupsTarget {
+		return vs[0].([]GatewayEndpointRoutingGroupsTarget)[vs[1].(int)]
+	}).(GatewayEndpointRoutingGroupsTargetOutput)
+}
+
+type GatewayEndpointRoutingRule struct {
+	// Key of `groups` that serves a matched request.
+	Group string `pulumi:"group"`
+	// Rule ID, unique in the policy. It has the same format as a group ID.
+	Id string `pulumi:"id"`
+	// CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+	When string `pulumi:"when"`
+}
+
+// GatewayEndpointRoutingRuleInput is an input type that accepts GatewayEndpointRoutingRuleArgs and GatewayEndpointRoutingRuleOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingRuleInput` via:
+//
+//	GatewayEndpointRoutingRuleArgs{...}
+type GatewayEndpointRoutingRuleInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingRuleOutput() GatewayEndpointRoutingRuleOutput
+	ToGatewayEndpointRoutingRuleOutputWithContext(context.Context) GatewayEndpointRoutingRuleOutput
+}
+
+type GatewayEndpointRoutingRuleArgs struct {
+	// Key of `groups` that serves a matched request.
+	Group pulumi.StringInput `pulumi:"group"`
+	// Rule ID, unique in the policy. It has the same format as a group ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+	When pulumi.StringInput `pulumi:"when"`
+}
+
+func (GatewayEndpointRoutingRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingRule)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingRuleArgs) ToGatewayEndpointRoutingRuleOutput() GatewayEndpointRoutingRuleOutput {
+	return i.ToGatewayEndpointRoutingRuleOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingRuleArgs) ToGatewayEndpointRoutingRuleOutputWithContext(ctx context.Context) GatewayEndpointRoutingRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingRuleOutput)
+}
+
+// GatewayEndpointRoutingRuleArrayInput is an input type that accepts GatewayEndpointRoutingRuleArray and GatewayEndpointRoutingRuleArrayOutput values.
+// You can construct a concrete instance of `GatewayEndpointRoutingRuleArrayInput` via:
+//
+//	GatewayEndpointRoutingRuleArray{ GatewayEndpointRoutingRuleArgs{...} }
+type GatewayEndpointRoutingRuleArrayInput interface {
+	pulumi.Input
+
+	ToGatewayEndpointRoutingRuleArrayOutput() GatewayEndpointRoutingRuleArrayOutput
+	ToGatewayEndpointRoutingRuleArrayOutputWithContext(context.Context) GatewayEndpointRoutingRuleArrayOutput
+}
+
+type GatewayEndpointRoutingRuleArray []GatewayEndpointRoutingRuleInput
+
+func (GatewayEndpointRoutingRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayEndpointRoutingRule)(nil)).Elem()
+}
+
+func (i GatewayEndpointRoutingRuleArray) ToGatewayEndpointRoutingRuleArrayOutput() GatewayEndpointRoutingRuleArrayOutput {
+	return i.ToGatewayEndpointRoutingRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GatewayEndpointRoutingRuleArray) ToGatewayEndpointRoutingRuleArrayOutputWithContext(ctx context.Context) GatewayEndpointRoutingRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayEndpointRoutingRuleArrayOutput)
+}
+
+type GatewayEndpointRoutingRuleOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayEndpointRoutingRule)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingRuleOutput) ToGatewayEndpointRoutingRuleOutput() GatewayEndpointRoutingRuleOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingRuleOutput) ToGatewayEndpointRoutingRuleOutputWithContext(ctx context.Context) GatewayEndpointRoutingRuleOutput {
+	return o
+}
+
+// Key of `groups` that serves a matched request.
+func (o GatewayEndpointRoutingRuleOutput) Group() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingRule) string { return v.Group }).(pulumi.StringOutput)
+}
+
+// Rule ID, unique in the policy. It has the same format as a group ID.
+func (o GatewayEndpointRoutingRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+func (o GatewayEndpointRoutingRuleOutput) When() pulumi.StringOutput {
+	return o.ApplyT(func(v GatewayEndpointRoutingRule) string { return v.When }).(pulumi.StringOutput)
+}
+
+type GatewayEndpointRoutingRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GatewayEndpointRoutingRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GatewayEndpointRoutingRule)(nil)).Elem()
+}
+
+func (o GatewayEndpointRoutingRuleArrayOutput) ToGatewayEndpointRoutingRuleArrayOutput() GatewayEndpointRoutingRuleArrayOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingRuleArrayOutput) ToGatewayEndpointRoutingRuleArrayOutputWithContext(ctx context.Context) GatewayEndpointRoutingRuleArrayOutput {
+	return o
+}
+
+func (o GatewayEndpointRoutingRuleArrayOutput) Index(i pulumi.IntInput) GatewayEndpointRoutingRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewayEndpointRoutingRule {
+		return vs[0].([]GatewayEndpointRoutingRule)[vs[1].(int)]
+	}).(GatewayEndpointRoutingRuleOutput)
+}
+
 type GatewayOptimizationRuleTarget struct {
 	// Agent name that the request must carry. Omit it to match every agent.
 	AgentName *string `pulumi:"agentName"`
@@ -3336,6 +4869,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelConfigPtrInput)(nil)).Elem(), ChannelConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointProviderInput)(nil)).Elem(), GatewayEndpointProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointProviderArrayInput)(nil)).Elem(), GatewayEndpointProviderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingInput)(nil)).Elem(), GatewayEndpointRoutingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingPtrInput)(nil)).Elem(), GatewayEndpointRoutingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsPtrInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsCircuitBreakerInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsCircuitBreakerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsHealthInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupDefaultsHealthPtrInput)(nil)).Elem(), GatewayEndpointRoutingGroupDefaultsHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsInput)(nil)).Elem(), GatewayEndpointRoutingGroupsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsMapInput)(nil)).Elem(), GatewayEndpointRoutingGroupsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsCircuitBreakerInput)(nil)).Elem(), GatewayEndpointRoutingGroupsCircuitBreakerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsCircuitBreakerPtrInput)(nil)).Elem(), GatewayEndpointRoutingGroupsCircuitBreakerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsHealthInput)(nil)).Elem(), GatewayEndpointRoutingGroupsHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsHealthPtrInput)(nil)).Elem(), GatewayEndpointRoutingGroupsHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsTargetInput)(nil)).Elem(), GatewayEndpointRoutingGroupsTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingGroupsTargetArrayInput)(nil)).Elem(), GatewayEndpointRoutingGroupsTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingRuleInput)(nil)).Elem(), GatewayEndpointRoutingRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointRoutingRuleArrayInput)(nil)).Elem(), GatewayEndpointRoutingRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayOptimizationRuleTargetInput)(nil)).Elem(), GatewayOptimizationRuleTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayOptimizationRuleTargetArrayInput)(nil)).Elem(), GatewayOptimizationRuleTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPrebuiltGuardrailSampleMessageInput)(nil)).Elem(), GatewayPrebuiltGuardrailSampleMessageArgs{})
@@ -3382,6 +4933,24 @@ func init() {
 	pulumi.RegisterOutputType(ChannelConfigPtrOutput{})
 	pulumi.RegisterOutputType(GatewayEndpointProviderOutput{})
 	pulumi.RegisterOutputType(GatewayEndpointProviderArrayOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsCircuitBreakerOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsCircuitBreakerPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsHealthOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupDefaultsHealthPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsMapOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsCircuitBreakerOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsCircuitBreakerPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsHealthOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsHealthPtrOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsTargetOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingGroupsTargetArrayOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingRuleOutput{})
+	pulumi.RegisterOutputType(GatewayEndpointRoutingRuleArrayOutput{})
 	pulumi.RegisterOutputType(GatewayOptimizationRuleTargetOutput{})
 	pulumi.RegisterOutputType(GatewayOptimizationRuleTargetArrayOutput{})
 	pulumi.RegisterOutputType(GatewayPrebuiltGuardrailSampleMessageOutput{})

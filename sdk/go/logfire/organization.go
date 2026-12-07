@@ -66,10 +66,6 @@ type Organization struct {
 	AiEnabled pulumi.BoolOutput `pulumi:"aiEnabled"`
 	// Avatar URL.
 	Avatar pulumi.StringOutput `pulumi:"avatar"`
-	// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-	//
-	// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-	BillingEmail pulumi.StringPtrOutput `pulumi:"billingEmail"`
 	// Timestamp when the organization was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
@@ -126,10 +122,6 @@ type organizationState struct {
 	AiEnabled *bool `pulumi:"aiEnabled"`
 	// Avatar URL.
 	Avatar *string `pulumi:"avatar"`
-	// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-	//
-	// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-	BillingEmail *string `pulumi:"billingEmail"`
 	// Timestamp when the organization was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
@@ -157,10 +149,6 @@ type OrganizationState struct {
 	AiEnabled pulumi.BoolPtrInput
 	// Avatar URL.
 	Avatar pulumi.StringPtrInput
-	// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-	//
-	// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-	BillingEmail pulumi.StringPtrInput
 	// Timestamp when the organization was created.
 	CreatedAt pulumi.StringPtrInput
 	// Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
@@ -190,10 +178,6 @@ func (OrganizationState) ElementType() reflect.Type {
 type organizationArgs struct {
 	// Avatar URL.
 	Avatar *string `pulumi:"avatar"`
-	// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-	//
-	// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-	BillingEmail *string `pulumi:"billingEmail"`
 	// Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Organization description.
@@ -212,10 +196,6 @@ type organizationArgs struct {
 type OrganizationArgs struct {
 	// Avatar URL.
 	Avatar pulumi.StringPtrInput
-	// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-	//
-	// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-	BillingEmail pulumi.StringPtrInput
 	// Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
 	DeletionProtection pulumi.BoolPtrInput
 	// Organization description.
@@ -325,13 +305,6 @@ func (o OrganizationOutput) AiEnabled() pulumi.BoolOutput {
 // Avatar URL.
 func (o OrganizationOutput) Avatar() pulumi.StringOutput {
 	return o.ApplyT(func(v *Organization) pulumi.StringOutput { return v.Avatar }).(pulumi.StringOutput)
-}
-
-// Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-//
-// Deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.
-func (o OrganizationOutput) BillingEmail() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Organization) pulumi.StringPtrOutput { return v.BillingEmail }).(pulumi.StringPtrOutput)
 }
 
 // Timestamp when the organization was created.

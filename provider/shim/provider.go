@@ -5,7 +5,7 @@ import (
 	upstream "github.com/pydantic/terraform-provider-logfire/shim"
 )
 
-const upstreamProviderVersion = "0.3.5"
+const upstreamProviderVersion = "0.4.0"
 
 // New returns the upstream provider constructor for the bridge.
 func New(version string) func() provider.Provider {

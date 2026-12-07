@@ -101,6 +101,43 @@ func TestGeneratedSchema(t *testing.T) {
 		}
 	})
 
+	t.Run("gateway endpoint smart routing documentation", func(t *testing.T) {
+		endpoint := generated.PackageSpec.Resources["logfire:index/gatewayEndpoint:GatewayEndpoint"]
+		description := endpoint.Description
+		for _, want := range []string{
+			"## Smart routing",
+			"Pulumi manages the whole policy.",
+			`ignoreChanges: ["routing"]`,
+			`$ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default "default"`,
+		} {
+			if !strings.Contains(description, want) {
+				t.Errorf("gateway endpoint description is missing %q (got %q)", want, description)
+			}
+		}
+		for _, unwanted := range []string{"Terraform", "terraform apply", "lifecycle"} {
+			if strings.Contains(description, unwanted) {
+				t.Errorf("gateway endpoint description contains %q", unwanted)
+			}
+		}
+		routingProp, ok := endpoint.InputProperties["routing"]
+		if !ok {
+			t.Fatal("gateway endpoint routing input property is missing")
+		}
+		if strings.Contains(routingProp.Description, "lifecycle") || strings.Contains(routingProp.Description, "Terraform") {
+			t.Errorf("gateway endpoint routing description was not rewritten for Pulumi: %q", routingProp.Description)
+		}
+	})
+
+	t.Run("organization billingEmail removed", func(t *testing.T) {
+		org := generated.PackageSpec.Resources["logfire:index/organization:Organization"]
+		if _, ok := org.InputProperties["billingEmail"]; ok {
+			t.Error("organization input must not contain removed billingEmail")
+		}
+		if _, ok := org.Properties["billingEmail"]; ok {
+			t.Error("organization output must not contain removed billingEmail")
+		}
+	})
+
 	t.Run("project organization", func(t *testing.T) {
 		project := generated.PackageSpec.Resources["logfire:index/project:Project"]
 		description := project.InputProperties["organization"].Description
@@ -194,6 +231,7 @@ func TestImportDocsEditRules(t *testing.T) {
 	tests := map[string]string{
 		"alert.md":            `$ terraform import logfire_alert.example "example-project/error-alert"`,
 		"dashboard.md":        `$ terraform import logfire_dashboard.example "example-project/example-dashboard"`,
+		"gateway_endpoint.md": `$ terraform import logfire_gateway_endpoint.default "default"`,
 		"gateway_settings.md": `$ terraform import logfire_gateway_settings.this "organization"`,
 		"project.md":          `$ terraform import logfire_project.example "acme/example-project"`,
 	}

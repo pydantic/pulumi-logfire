@@ -20,7 +20,6 @@ __all__ = ['OrganizationArgs', 'Organization']
 class OrganizationArgs:
     def __init__(__self__, *,
                  avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
                  deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  display_name: Optional[pulumi.Input[_builtins.str]] = None,
@@ -30,7 +29,6 @@ class OrganizationArgs:
         """
         The set of arguments for constructing a Organization resource.
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
-        :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         :param pulumi.Input[_builtins.bool] deletion_protection: Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         :param pulumi.Input[_builtins.str] description: Organization description.
         :param pulumi.Input[_builtins.str] display_name: Display name shown in the UI.
@@ -40,11 +38,6 @@ class OrganizationArgs:
         """
         if avatar is not None:
             pulumi.set(__self__, "avatar", avatar)
-        if billing_email is not None:
-            warnings.warn("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""", DeprecationWarning)
-            pulumi.log.warn("""billing_email is deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-        if billing_email is not None:
-            pulumi.set(__self__, "billing_email", billing_email)
         if deletion_protection is not None:
             pulumi.set(__self__, "deletion_protection", deletion_protection)
         if description is not None:
@@ -69,19 +62,6 @@ class OrganizationArgs:
     @avatar.setter
     def avatar(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "avatar", value)
-
-    @_builtins.property
-    @pulumi.getter(name="billingEmail")
-    @_utilities.deprecated("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-    def billing_email(self) -> Optional[pulumi.Input[_builtins.str]]:
-        """
-        Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-        """
-        return pulumi.get(self, "billing_email")
-
-    @billing_email.setter
-    def billing_email(self, value: Optional[pulumi.Input[_builtins.str]]):
-        pulumi.set(self, "billing_email", value)
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
@@ -161,7 +141,6 @@ class _OrganizationState:
     def __init__(__self__, *,
                  ai_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
                  avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
                  created_at: Optional[pulumi.Input[_builtins.str]] = None,
                  deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
@@ -176,7 +155,6 @@ class _OrganizationState:
         Input properties used for looking up and filtering Organization resources.
         :param pulumi.Input[_builtins.bool] ai_enabled: Whether AI features are enabled.
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
-        :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the organization was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         :param pulumi.Input[_builtins.str] description: Organization description.
@@ -192,11 +170,6 @@ class _OrganizationState:
             pulumi.set(__self__, "ai_enabled", ai_enabled)
         if avatar is not None:
             pulumi.set(__self__, "avatar", avatar)
-        if billing_email is not None:
-            warnings.warn("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""", DeprecationWarning)
-            pulumi.log.warn("""billing_email is deprecated: Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-        if billing_email is not None:
-            pulumi.set(__self__, "billing_email", billing_email)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if deletion_protection is not None:
@@ -241,19 +214,6 @@ class _OrganizationState:
     @avatar.setter
     def avatar(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "avatar", value)
-
-    @_builtins.property
-    @pulumi.getter(name="billingEmail")
-    @_utilities.deprecated("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-    def billing_email(self) -> Optional[pulumi.Input[_builtins.str]]:
-        """
-        Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-        """
-        return pulumi.get(self, "billing_email")
-
-    @billing_email.setter
-    def billing_email(self, value: Optional[pulumi.Input[_builtins.str]]):
-        pulumi.set(self, "billing_email", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -383,7 +343,6 @@ class Organization(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
                  deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  display_name: Optional[pulumi.Input[_builtins.str]] = None,
@@ -428,7 +387,6 @@ class Organization(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
-        :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         :param pulumi.Input[_builtins.bool] deletion_protection: Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         :param pulumi.Input[_builtins.str] description: Organization description.
         :param pulumi.Input[_builtins.str] display_name: Display name shown in the UI.
@@ -492,7 +450,6 @@ class Organization(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  avatar: Optional[pulumi.Input[_builtins.str]] = None,
-                 billing_email: Optional[pulumi.Input[_builtins.str]] = None,
                  deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  display_name: Optional[pulumi.Input[_builtins.str]] = None,
@@ -509,7 +466,6 @@ class Organization(pulumi.CustomResource):
             __props__ = OrganizationArgs.__new__(OrganizationArgs)
 
             __props__.__dict__["avatar"] = avatar
-            __props__.__dict__["billing_email"] = billing_email
             __props__.__dict__["deletion_protection"] = deletion_protection
             __props__.__dict__["description"] = description
             __props__.__dict__["display_name"] = display_name
@@ -533,7 +489,6 @@ class Organization(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             ai_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
             avatar: Optional[pulumi.Input[_builtins.str]] = None,
-            billing_email: Optional[pulumi.Input[_builtins.str]] = None,
             created_at: Optional[pulumi.Input[_builtins.str]] = None,
             deletion_protection: Optional[pulumi.Input[_builtins.bool]] = None,
             description: Optional[pulumi.Input[_builtins.str]] = None,
@@ -553,7 +508,6 @@ class Organization(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] ai_enabled: Whether AI features are enabled.
         :param pulumi.Input[_builtins.str] avatar: Avatar URL.
-        :param pulumi.Input[_builtins.str] billing_email: Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the organization was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.
         :param pulumi.Input[_builtins.str] description: Organization description.
@@ -571,7 +525,6 @@ class Organization(pulumi.CustomResource):
 
         __props__.__dict__["ai_enabled"] = ai_enabled
         __props__.__dict__["avatar"] = avatar
-        __props__.__dict__["billing_email"] = billing_email
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["deletion_protection"] = deletion_protection
         __props__.__dict__["description"] = description
@@ -599,15 +552,6 @@ class Organization(pulumi.CustomResource):
         Avatar URL.
         """
         return pulumi.get(self, "avatar")
-
-    @_builtins.property
-    @pulumi.getter(name="billingEmail")
-    @_utilities.deprecated("""Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0.""")
-    def billing_email(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.
-        """
-        return pulumi.get(self, "billing_email")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
