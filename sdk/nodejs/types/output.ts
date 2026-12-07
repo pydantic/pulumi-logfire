@@ -128,6 +128,170 @@ export interface GatewayEndpointProvider {
     weight?: number;
 }
 
+export interface GatewayEndpointRouting {
+    /**
+     * Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
+     */
+    default?: string;
+    /**
+     * Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
+     */
+    exposeDecision: boolean;
+    /**
+     * Routing options that each group uses unless the group sets its own.
+     */
+    groupDefaults?: outputs.GatewayEndpointRoutingGroupDefaults;
+    groups: {[key: string]: outputs.GatewayEndpointRoutingGroups};
+    /**
+     * Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
+     */
+    rules?: outputs.GatewayEndpointRoutingRule[];
+    /**
+     * Routing strategy. The only value is `smart`, which routes by CEL rules.
+     */
+    strategy: string;
+}
+
+export interface GatewayEndpointRoutingGroupDefaults {
+    /**
+     * `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the platform value.
+     */
+    balance?: string;
+    /**
+     * Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.
+     */
+    circuitBreaker?: outputs.GatewayEndpointRoutingGroupDefaultsCircuitBreaker;
+    /**
+     * Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.
+     */
+    health?: outputs.GatewayEndpointRoutingGroupDefaultsHealth;
+    /**
+     * `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the platform value.
+     */
+    sessionAffinity?: string;
+}
+
+export interface GatewayEndpointRoutingGroupDefaultsCircuitBreaker {
+    /**
+     * Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+     */
+    consecutiveFailures?: number;
+    /**
+     * Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+     */
+    cooldownSeconds?: number;
+    /**
+     * Whether the circuit breaker is on. With `false`, set no other attribute.
+     */
+    enabled: boolean;
+}
+
+export interface GatewayEndpointRoutingGroupDefaultsHealth {
+    /**
+     * Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+     */
+    degradedErrorRate?: number;
+    /**
+     * Whether live health is on. With `false`, set no other attribute.
+     */
+    enabled: boolean;
+    /**
+     * Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+     */
+    slowLatencyRatio?: number;
+    /**
+     * Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+     */
+    unhealthyErrorRate?: number;
+}
+
+export interface GatewayEndpointRoutingGroups {
+    /**
+     * `ordered` tries the targets in list order. `latency` prefers the targets with the lowest measured latency and turns `health` on. The platform value is `ordered`. Omit it to use the value of `groupDefaults`, then the platform value.
+     */
+    balance?: string;
+    /**
+     * Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+     */
+    circuitBreaker?: outputs.GatewayEndpointRoutingGroupsCircuitBreaker;
+    /**
+     * What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.
+     */
+    description?: string;
+    /**
+     * Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of `groupDefaults`, then the platform value.
+     */
+    health?: outputs.GatewayEndpointRoutingGroupsHealth;
+    /**
+     * `none`, `conversation`, or `endUser`. Keeps the requests of one conversation or one end user on one target. It applies only while `health` is on or `balance` is `latency`. Omit it to use the value of `groupDefaults`, then the platform value.
+     */
+    sessionAffinity?: string;
+    /**
+     * Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.
+     */
+    targets: outputs.GatewayEndpointRoutingGroupsTarget[];
+}
+
+export interface GatewayEndpointRoutingGroupsCircuitBreaker {
+    /**
+     * Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.
+     */
+    consecutiveFailures?: number;
+    /**
+     * Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.
+     */
+    cooldownSeconds?: number;
+    /**
+     * Whether the circuit breaker is on. With `false`, set no other attribute.
+     */
+    enabled: boolean;
+}
+
+export interface GatewayEndpointRoutingGroupsHealth {
+    /**
+     * Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than `unhealthyErrorRate`. The platform value is 0.05.
+     */
+    degradedErrorRate?: number;
+    /**
+     * Whether live health is on. With `false`, set no other attribute.
+     */
+    enabled: boolean;
+    /**
+     * Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.
+     */
+    slowLatencyRatio?: number;
+    /**
+     * Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.
+     */
+    unhealthyErrorRate?: number;
+}
+
+export interface GatewayEndpointRoutingGroupsTarget {
+    /**
+     * Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.
+     */
+    model?: string;
+    /**
+     * UUID of an active entry of `providers`. The plan fails when the provider is not listed or has `active = false`.
+     */
+    providerId: string;
+}
+
+export interface GatewayEndpointRoutingRule {
+    /**
+     * Key of `groups` that serves a matched request.
+     */
+    group: string;
+    /**
+     * Rule ID, unique in the policy. It has the same format as a group ID.
+     */
+    id: string;
+    /**
+     * CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.
+     */
+    when: string;
+}
+
 export interface GatewayOptimizationRuleTarget {
     /**
      * Agent name that the request must carry. Omit it to match every agent.

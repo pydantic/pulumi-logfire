@@ -23,17 +23,21 @@ class GatewayEndpointArgs:
     def __init__(__self__, *,
                  providers: pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]],
                  slug: pulumi.Input[_builtins.str],
-                 description: Optional[pulumi.Input[_builtins.str]] = None):
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 routing: Optional[pulumi.Input['GatewayEndpointRoutingArgs']] = None):
         """
         The set of arguments for constructing a GatewayEndpoint resource.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
+        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         """
         pulumi.set(__self__, "providers", providers)
         pulumi.set(__self__, "slug", slug)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if routing is not None:
+            pulumi.set(__self__, "routing", routing)
 
     @_builtins.property
     @pulumi.getter
@@ -71,6 +75,18 @@ class GatewayEndpointArgs:
     def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def routing(self) -> Optional[pulumi.Input['GatewayEndpointRoutingArgs']]:
+        """
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        """
+        return pulumi.get(self, "routing")
+
+    @routing.setter
+    def routing(self, value: Optional[pulumi.Input['GatewayEndpointRoutingArgs']]):
+        pulumi.set(self, "routing", value)
+
 
 @pulumi.input_type
 class _GatewayEndpointState:
@@ -78,12 +94,14 @@ class _GatewayEndpointState:
                  created_at: Optional[pulumi.Input[_builtins.str]] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  providers: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]]] = None,
+                 routing: Optional[pulumi.Input['GatewayEndpointRoutingArgs']] = None,
                  slug: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayEndpoint resources.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
+        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         if created_at is not None:
@@ -92,6 +110,8 @@ class _GatewayEndpointState:
             pulumi.set(__self__, "description", description)
         if providers is not None:
             pulumi.set(__self__, "providers", providers)
+        if routing is not None:
+            pulumi.set(__self__, "routing", routing)
         if slug is not None:
             pulumi.set(__self__, "slug", slug)
 
@@ -133,6 +153,18 @@ class _GatewayEndpointState:
 
     @_builtins.property
     @pulumi.getter
+    def routing(self) -> Optional[pulumi.Input['GatewayEndpointRoutingArgs']]:
+        """
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        """
+        return pulumi.get(self, "routing")
+
+    @routing.setter
+    def routing(self, value: Optional[pulumi.Input['GatewayEndpointRoutingArgs']]):
+        pulumi.set(self, "routing", value)
+
+    @_builtins.property
+    @pulumi.getter
     def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Organization-unique endpoint slug. Changing it replaces the endpoint.
@@ -152,62 +184,10 @@ class GatewayEndpoint(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+                 routing: Optional[pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']]] = None,
                  slug: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Import accepts the endpoint UUID or its organization-unique slug.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_logfire as logfire
-
-        default = logfire.GatewayEndpoint("default",
-            slug="default",
-            description="Prefer OpenAI and fall back to Anthropic.",
-            providers=[
-                {
-                    "provider_id": logfire_gateway_provider["openai"]["id"],
-                    "priority": 10,
-                },
-                {
-                    "provider_id": logfire_gateway_provider["anthropic"]["id"],
-                },
-            ])
-        ```
-
-        ## Routing
-
-        `providers` is the complete set of providers the endpoint routes to. The Gateway
-        tries providers with a higher `priority` first. Providers with the same priority
-        are tried in a random order that follows their `weight`. An inactive provider
-        stays assigned but receives no requests. At least one provider must be active.
-
-        A change to any provider replaces the whole set in one request, so the endpoint
-        never routes to a partial configuration. Logfire stores `weight` as a 32-bit
-        float. The provider keeps the configured value when it matches what Logfire stored.
-
-        If a routing policy uses a provider, the API refuses to remove or pause it.
-        Update the routing policy first.
-
-        If the organization has a provider with the same slug as the endpoint, the API
-        refuses to delete the endpoint with a conflict error, because that provider would
-        then be reachable directly. Remove that provider first, then destroy the endpoint.
-
-        ## Failed creates
-
-        Creation is not retried automatically. A failed request can still leave an
-        endpoint stored. Check the endpoint list before retrying. If the slug exists,
-        import it by slug and apply the configuration again. A conflicting slug is never
-        adopted automatically.
-
-        ## Supported configuration
-
-        The resource manages endpoints whose providers all belong to the organization.
-        Endpoints that use a built-in provider, or more than 100 providers, return a
-        conflict error. Manage those in the Logfire UI.
-
         ## Import
 
         Import an endpoint by slug or UUID using the same organization's management token:
@@ -240,7 +220,7 @@ class GatewayEndpoint(pulumi.CustomResource):
 
         An import leaves `priority`, `weight`, and `active` null when Logfire reports
 
-        their defaults. If your configuration spells out a default, such as
+        their defaults. It also leaves `routing.rules` null for a policy without rules. If your configuration spells out a default, such as
 
         `weight = 1`, the first plan after the import shows a change. Applying it sends
 
@@ -250,6 +230,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
+        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         ...
@@ -259,59 +240,6 @@ class GatewayEndpoint(pulumi.CustomResource):
                  args: GatewayEndpointArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Import accepts the endpoint UUID or its organization-unique slug.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_logfire as logfire
-
-        default = logfire.GatewayEndpoint("default",
-            slug="default",
-            description="Prefer OpenAI and fall back to Anthropic.",
-            providers=[
-                {
-                    "provider_id": logfire_gateway_provider["openai"]["id"],
-                    "priority": 10,
-                },
-                {
-                    "provider_id": logfire_gateway_provider["anthropic"]["id"],
-                },
-            ])
-        ```
-
-        ## Routing
-
-        `providers` is the complete set of providers the endpoint routes to. The Gateway
-        tries providers with a higher `priority` first. Providers with the same priority
-        are tried in a random order that follows their `weight`. An inactive provider
-        stays assigned but receives no requests. At least one provider must be active.
-
-        A change to any provider replaces the whole set in one request, so the endpoint
-        never routes to a partial configuration. Logfire stores `weight` as a 32-bit
-        float. The provider keeps the configured value when it matches what Logfire stored.
-
-        If a routing policy uses a provider, the API refuses to remove or pause it.
-        Update the routing policy first.
-
-        If the organization has a provider with the same slug as the endpoint, the API
-        refuses to delete the endpoint with a conflict error, because that provider would
-        then be reachable directly. Remove that provider first, then destroy the endpoint.
-
-        ## Failed creates
-
-        Creation is not retried automatically. A failed request can still leave an
-        endpoint stored. Check the endpoint list before retrying. If the slug exists,
-        import it by slug and apply the configuration again. A conflicting slug is never
-        adopted automatically.
-
-        ## Supported configuration
-
-        The resource manages endpoints whose providers all belong to the organization.
-        Endpoints that use a built-in provider, or more than 100 providers, return a
-        conflict error. Manage those in the Logfire UI.
-
         ## Import
 
         Import an endpoint by slug or UUID using the same organization's management token:
@@ -344,7 +272,7 @@ class GatewayEndpoint(pulumi.CustomResource):
 
         An import leaves `priority`, `weight`, and `active` null when Logfire reports
 
-        their defaults. If your configuration spells out a default, such as
+        their defaults. It also leaves `routing.rules` null for a policy without rules. If your configuration spells out a default, such as
 
         `weight = 1`, the first plan after the import shows a change. Applying it sends
 
@@ -367,6 +295,7 @@ class GatewayEndpoint(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: Optional[pulumi.Input[_builtins.str]] = None,
                  providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+                 routing: Optional[pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']]] = None,
                  slug: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -381,6 +310,7 @@ class GatewayEndpoint(pulumi.CustomResource):
             if providers is None and not opts.urn:
                 raise TypeError("Missing required property 'providers'")
             __props__.__dict__["providers"] = providers
+            __props__.__dict__["routing"] = routing
             if slug is None and not opts.urn:
                 raise TypeError("Missing required property 'slug'")
             __props__.__dict__["slug"] = slug
@@ -398,6 +328,7 @@ class GatewayEndpoint(pulumi.CustomResource):
             created_at: Optional[pulumi.Input[_builtins.str]] = None,
             description: Optional[pulumi.Input[_builtins.str]] = None,
             providers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]]] = None,
+            routing: Optional[pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']]] = None,
             slug: Optional[pulumi.Input[_builtins.str]] = None) -> 'GatewayEndpoint':
         """
         Get an existing GatewayEndpoint resource's state with the given name, id, and optional extra
@@ -409,6 +340,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
+        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -418,6 +350,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
         __props__.__dict__["providers"] = providers
+        __props__.__dict__["routing"] = routing
         __props__.__dict__["slug"] = slug
         return GatewayEndpoint(resource_name, opts=opts, __props__=__props__)
 
@@ -444,6 +377,14 @@ class GatewayEndpoint(pulumi.CustomResource):
         Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         """
         return pulumi.get(self, "providers")
+
+    @_builtins.property
+    @pulumi.getter
+    def routing(self) -> pulumi.Output[Optional['outputs.GatewayEndpointRouting']]:
+        """
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, add `routing` to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        """
+        return pulumi.get(self, "routing")
 
     @_builtins.property
     @pulumi.getter
