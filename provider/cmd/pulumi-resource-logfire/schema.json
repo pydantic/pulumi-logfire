@@ -223,6 +223,235 @@
                 "providerId"
             ]
         },
+        "logfire:index/GatewayEndpointRouting:GatewayEndpointRouting": {
+            "properties": {
+                "default": {
+                    "type": "string",
+                    "description": "Key of \u003cspan pulumi-lang-nodejs=\"`groups`\" pulumi-lang-dotnet=\"`Groups`\" pulumi-lang-go=\"`groups`\" pulumi-lang-python=\"`groups`\" pulumi-lang-yaml=\"`groups`\" pulumi-lang-java=\"`groups`\"\u003e`groups`\u003c/span\u003e that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\"\u003e`priority`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e.\n"
+                },
+                "exposeDecision": {
+                    "type": "boolean",
+                    "description": "Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\"\u003e`false`\u003c/span\u003e.\n"
+                },
+                "groupDefaults": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupDefaults:GatewayEndpointRoutingGroupDefaults",
+                    "description": "Routing options that each group uses unless the group sets its own.\n"
+                },
+                "groups": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroups:GatewayEndpointRoutingGroups"
+                    }
+                },
+                "rules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayEndpointRoutingRule:GatewayEndpointRoutingRule"
+                    },
+                    "description": "Ordered list of at most 32 rules. The first rule whose \u003cspan pulumi-lang-nodejs=\"`when`\" pulumi-lang-dotnet=\"`When`\" pulumi-lang-go=\"`when`\" pulumi-lang-python=\"`when`\" pulumi-lang-yaml=\"`when`\" pulumi-lang-java=\"`when`\"\u003e`when`\u003c/span\u003e matches selects its group. Omit it for a policy without rules.\n"
+                },
+                "strategy": {
+                    "type": "string",
+                    "description": "Routing strategy. The only value is \u003cspan pulumi-lang-nodejs=\"`smart`\" pulumi-lang-dotnet=\"`Smart`\" pulumi-lang-go=\"`smart`\" pulumi-lang-python=\"`smart`\" pulumi-lang-yaml=\"`smart`\" pulumi-lang-java=\"`smart`\"\u003e`smart`\u003c/span\u003e, which routes by CEL rules.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "groups",
+                "strategy"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "exposeDecision",
+                        "groups",
+                        "strategy"
+                    ]
+                }
+            }
+        },
+        "logfire:index/GatewayEndpointRoutingGroupDefaults:GatewayEndpointRoutingGroupDefaults": {
+            "properties": {
+                "balance": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`ordered`\" pulumi-lang-dotnet=\"`Ordered`\" pulumi-lang-go=\"`ordered`\" pulumi-lang-python=\"`ordered`\" pulumi-lang-yaml=\"`ordered`\" pulumi-lang-java=\"`ordered`\"\u003e`ordered`\u003c/span\u003e tries the targets in list order. \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\"\u003e`latency`\u003c/span\u003e prefers the targets with the lowest measured latency and turns \u003cspan pulumi-lang-nodejs=\"`health`\" pulumi-lang-dotnet=\"`Health`\" pulumi-lang-go=\"`health`\" pulumi-lang-python=\"`health`\" pulumi-lang-yaml=\"`health`\" pulumi-lang-java=\"`health`\"\u003e`health`\u003c/span\u003e on. The platform value is \u003cspan pulumi-lang-nodejs=\"`ordered`\" pulumi-lang-dotnet=\"`Ordered`\" pulumi-lang-go=\"`ordered`\" pulumi-lang-python=\"`ordered`\" pulumi-lang-yaml=\"`ordered`\" pulumi-lang-java=\"`ordered`\"\u003e`ordered`\u003c/span\u003e. Omit it to use the platform value.\n"
+                },
+                "circuitBreaker": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupDefaultsCircuitBreaker:GatewayEndpointRoutingGroupDefaultsCircuitBreaker",
+                    "description": "Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the platform value.\n"
+                },
+                "health": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupDefaultsHealth:GatewayEndpointRoutingGroupDefaultsHealth",
+                    "description": "Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the platform value.\n"
+                },
+                "sessionAffinity": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`conversation`\" pulumi-lang-dotnet=\"`Conversation`\" pulumi-lang-go=\"`conversation`\" pulumi-lang-python=\"`conversation`\" pulumi-lang-yaml=\"`conversation`\" pulumi-lang-java=\"`conversation`\"\u003e`conversation`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`endUser`\" pulumi-lang-dotnet=\"`EndUser`\" pulumi-lang-go=\"`endUser`\" pulumi-lang-python=\"`end_user`\" pulumi-lang-yaml=\"`endUser`\" pulumi-lang-java=\"`endUser`\"\u003e`end_user`\u003c/span\u003e. Keeps the requests of one conversation or one end user on one target. It applies only while \u003cspan pulumi-lang-nodejs=\"`health`\" pulumi-lang-dotnet=\"`Health`\" pulumi-lang-go=\"`health`\" pulumi-lang-python=\"`health`\" pulumi-lang-yaml=\"`health`\" pulumi-lang-java=\"`health`\"\u003e`health`\u003c/span\u003e is on or \u003cspan pulumi-lang-nodejs=\"`balance`\" pulumi-lang-dotnet=\"`Balance`\" pulumi-lang-go=\"`balance`\" pulumi-lang-python=\"`balance`\" pulumi-lang-yaml=\"`balance`\" pulumi-lang-java=\"`balance`\"\u003e`balance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\"\u003e`latency`\u003c/span\u003e. Omit it to use the platform value.\n"
+                }
+            },
+            "type": "object"
+        },
+        "logfire:index/GatewayEndpointRoutingGroupDefaultsCircuitBreaker:GatewayEndpointRoutingGroupDefaultsCircuitBreaker": {
+            "properties": {
+                "consecutiveFailures": {
+                    "type": "integer",
+                    "description": "Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.\n"
+                },
+                "cooldownSeconds": {
+                    "type": "integer",
+                    "description": "Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the circuit breaker is on. With \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\"\u003e`false`\u003c/span\u003e, set no other attribute.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingGroupDefaultsHealth:GatewayEndpointRoutingGroupDefaultsHealth": {
+            "properties": {
+                "degradedErrorRate": {
+                    "type": "number",
+                    "description": "Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than \u003cspan pulumi-lang-nodejs=\"`unhealthyErrorRate`\" pulumi-lang-dotnet=\"`UnhealthyErrorRate`\" pulumi-lang-go=\"`unhealthyErrorRate`\" pulumi-lang-python=\"`unhealthy_error_rate`\" pulumi-lang-yaml=\"`unhealthyErrorRate`\" pulumi-lang-java=\"`unhealthyErrorRate`\"\u003e`unhealthy_error_rate`\u003c/span\u003e. The platform value is 0.05.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether live health is on. With \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\"\u003e`false`\u003c/span\u003e, set no other attribute.\n"
+                },
+                "slowLatencyRatio": {
+                    "type": "number",
+                    "description": "Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.\n"
+                },
+                "unhealthyErrorRate": {
+                    "type": "number",
+                    "description": "Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingGroups:GatewayEndpointRoutingGroups": {
+            "properties": {
+                "balance": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`ordered`\" pulumi-lang-dotnet=\"`Ordered`\" pulumi-lang-go=\"`ordered`\" pulumi-lang-python=\"`ordered`\" pulumi-lang-yaml=\"`ordered`\" pulumi-lang-java=\"`ordered`\"\u003e`ordered`\u003c/span\u003e tries the targets in list order. \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\"\u003e`latency`\u003c/span\u003e prefers the targets with the lowest measured latency and turns \u003cspan pulumi-lang-nodejs=\"`health`\" pulumi-lang-dotnet=\"`Health`\" pulumi-lang-go=\"`health`\" pulumi-lang-python=\"`health`\" pulumi-lang-yaml=\"`health`\" pulumi-lang-java=\"`health`\"\u003e`health`\u003c/span\u003e on. The platform value is \u003cspan pulumi-lang-nodejs=\"`ordered`\" pulumi-lang-dotnet=\"`Ordered`\" pulumi-lang-go=\"`ordered`\" pulumi-lang-python=\"`ordered`\" pulumi-lang-yaml=\"`ordered`\" pulumi-lang-java=\"`ordered`\"\u003e`ordered`\u003c/span\u003e. Omit it to use the value of \u003cspan pulumi-lang-nodejs=\"`groupDefaults`\" pulumi-lang-dotnet=\"`GroupDefaults`\" pulumi-lang-go=\"`groupDefaults`\" pulumi-lang-python=\"`group_defaults`\" pulumi-lang-yaml=\"`groupDefaults`\" pulumi-lang-java=\"`groupDefaults`\"\u003e`group_defaults`\u003c/span\u003e, then the platform value.\n"
+                },
+                "circuitBreaker": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupsCircuitBreaker:GatewayEndpointRoutingGroupsCircuitBreaker",
+                    "description": "Circuit breaker. The Gateway stops sending requests to a failing target for a cooldown. The platform value is off. Omit it to use the value of \u003cspan pulumi-lang-nodejs=\"`groupDefaults`\" pulumi-lang-dotnet=\"`GroupDefaults`\" pulumi-lang-go=\"`groupDefaults`\" pulumi-lang-python=\"`group_defaults`\" pulumi-lang-yaml=\"`groupDefaults`\" pulumi-lang-java=\"`groupDefaults`\"\u003e`group_defaults`\u003c/span\u003e, then the platform value.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the group is for, at most 500 UTF-16 code units. Smart routing shows it in the Logfire UI and does not use it to route.\n"
+                },
+                "health": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupsHealth:GatewayEndpointRoutingGroupsHealth",
+                    "description": "Live health of the targets. The Gateway skips an unhealthy target. The platform value is off. Omit it to use the value of \u003cspan pulumi-lang-nodejs=\"`groupDefaults`\" pulumi-lang-dotnet=\"`GroupDefaults`\" pulumi-lang-go=\"`groupDefaults`\" pulumi-lang-python=\"`group_defaults`\" pulumi-lang-yaml=\"`groupDefaults`\" pulumi-lang-java=\"`groupDefaults`\"\u003e`group_defaults`\u003c/span\u003e, then the platform value.\n"
+                },
+                "sessionAffinity": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`conversation`\" pulumi-lang-dotnet=\"`Conversation`\" pulumi-lang-go=\"`conversation`\" pulumi-lang-python=\"`conversation`\" pulumi-lang-yaml=\"`conversation`\" pulumi-lang-java=\"`conversation`\"\u003e`conversation`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`endUser`\" pulumi-lang-dotnet=\"`EndUser`\" pulumi-lang-go=\"`endUser`\" pulumi-lang-python=\"`end_user`\" pulumi-lang-yaml=\"`endUser`\" pulumi-lang-java=\"`endUser`\"\u003e`end_user`\u003c/span\u003e. Keeps the requests of one conversation or one end user on one target. It applies only while \u003cspan pulumi-lang-nodejs=\"`health`\" pulumi-lang-dotnet=\"`Health`\" pulumi-lang-go=\"`health`\" pulumi-lang-python=\"`health`\" pulumi-lang-yaml=\"`health`\" pulumi-lang-java=\"`health`\"\u003e`health`\u003c/span\u003e is on or \u003cspan pulumi-lang-nodejs=\"`balance`\" pulumi-lang-dotnet=\"`Balance`\" pulumi-lang-go=\"`balance`\" pulumi-lang-python=\"`balance`\" pulumi-lang-yaml=\"`balance`\" pulumi-lang-java=\"`balance`\"\u003e`balance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\"\u003e`latency`\u003c/span\u003e. Omit it to use the value of \u003cspan pulumi-lang-nodejs=\"`groupDefaults`\" pulumi-lang-dotnet=\"`GroupDefaults`\" pulumi-lang-go=\"`groupDefaults`\" pulumi-lang-python=\"`group_defaults`\" pulumi-lang-yaml=\"`groupDefaults`\" pulumi-lang-java=\"`groupDefaults`\"\u003e`group_defaults`\u003c/span\u003e, then the platform value.\n"
+                },
+                "targets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/logfire:index/GatewayEndpointRoutingGroupsTarget:GatewayEndpointRoutingGroupsTarget"
+                    },
+                    "description": "Ordered fallback chain of 1 to 16 targets. The first target serves the request. Each next target serves it when the target before it fails.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "targets"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingGroupsCircuitBreaker:GatewayEndpointRoutingGroupsCircuitBreaker": {
+            "properties": {
+                "consecutiveFailures": {
+                    "type": "integer",
+                    "description": "Number of failures in a row, from 1 to 20, that opens the circuit. The platform value is 3.\n"
+                },
+                "cooldownSeconds": {
+                    "type": "integer",
+                    "description": "Seconds, from 5 to 300, that the circuit stays open. The platform value is 30.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the circuit breaker is on. With \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\"\u003e`false`\u003c/span\u003e, set no other attribute.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingGroupsHealth:GatewayEndpointRoutingGroupsHealth": {
+            "properties": {
+                "degradedErrorRate": {
+                    "type": "number",
+                    "description": "Error rate, greater than 0 and at most 1, at which a target is degraded. It must be lower than \u003cspan pulumi-lang-nodejs=\"`unhealthyErrorRate`\" pulumi-lang-dotnet=\"`UnhealthyErrorRate`\" pulumi-lang-go=\"`unhealthyErrorRate`\" pulumi-lang-python=\"`unhealthy_error_rate`\" pulumi-lang-yaml=\"`unhealthyErrorRate`\" pulumi-lang-java=\"`unhealthyErrorRate`\"\u003e`unhealthy_error_rate`\u003c/span\u003e. The platform value is 0.05.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether live health is on. With \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\"\u003e`false`\u003c/span\u003e, set no other attribute.\n"
+                },
+                "slowLatencyRatio": {
+                    "type": "number",
+                    "description": "Latency ratio, from 1.2 to 10, at which a target counts as slow. The platform value is 2.\n"
+                },
+                "unhealthyErrorRate": {
+                    "type": "number",
+                    "description": "Error rate, greater than 0 and at most 1, at which a target is unhealthy. The platform value is 0.25.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingGroupsTarget:GatewayEndpointRoutingGroupsTarget": {
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Model that this target sends, at most 256 UTF-16 code units. Omit it to send the model of the request. Logfire does not check the name.\n"
+                },
+                "providerId": {
+                    "type": "string",
+                    "description": "UUID of an active entry of \u003cspan pulumi-lang-nodejs=\"`providers`\" pulumi-lang-dotnet=\"`Providers`\" pulumi-lang-go=\"`providers`\" pulumi-lang-python=\"`providers`\" pulumi-lang-yaml=\"`providers`\" pulumi-lang-java=\"`providers`\"\u003e`providers`\u003c/span\u003e. The plan fails when the provider is not listed or has `active = false`.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "providerId"
+            ]
+        },
+        "logfire:index/GatewayEndpointRoutingRule:GatewayEndpointRoutingRule": {
+            "properties": {
+                "group": {
+                    "type": "string",
+                    "description": "Key of \u003cspan pulumi-lang-nodejs=\"`groups`\" pulumi-lang-dotnet=\"`Groups`\" pulumi-lang-go=\"`groups`\" pulumi-lang-python=\"`groups`\" pulumi-lang-yaml=\"`groups`\" pulumi-lang-java=\"`groups`\"\u003e`groups`\u003c/span\u003e that serves a matched request.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "Rule ID, unique in the policy. It has the same format as a group ID.\n"
+                },
+                "when": {
+                    "type": "string",
+                    "description": "CEL expression over the request, at most 4,096 bytes in UTF-8, for example `request.stream`. Logfire compiles it at apply time.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "group",
+                "id",
+                "when"
+            ]
+        },
         "logfire:index/GatewayOptimizationRuleTarget:GatewayOptimizationRuleTarget": {
             "properties": {
                 "agentName": {
@@ -1534,7 +1763,7 @@
             }
         },
         "logfire:index/gatewayEndpoint:GatewayEndpoint": {
-            "description": "Manages an organization-owned AI Gateway endpoint and the providers it routes to. Requires Growth, Enterprise Cloud, or self-hosted and a token with organization:read_gateway and organization:write_gateway scopes (organization:read and organization:write are also accepted). Endpoints that use built-in providers or more than 100 providers are not supported. Import accepts the endpoint UUID or its organization-unique slug.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as logfire from \"@pydantic/pulumi-logfire\";\n\nconst _default = new logfire.GatewayEndpoint(\"default\", {\n    slug: \"default\",\n    description: \"Prefer OpenAI and fall back to Anthropic.\",\n    providers: [\n        {\n            provider_id: logfire_gateway_provider.openai.id,\n            priority: 10,\n        },\n        {\n            provider_id: logfire_gateway_provider.anthropic.id,\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_logfire as logfire\n\ndefault = logfire.GatewayEndpoint(\"default\",\n    slug=\"default\",\n    description=\"Prefer OpenAI and fall back to Anthropic.\",\n    providers=[\n        {\n            \"provider_id\": logfire_gateway_provider[\"openai\"][\"id\"],\n            \"priority\": 10,\n        },\n        {\n            \"provider_id\": logfire_gateway_provider[\"anthropic\"][\"id\"],\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Logfire = Pulumi.Logfire;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var @default = new Logfire.GatewayEndpoint(\"default\", new()\n    {\n        Slug = \"default\",\n        Description = \"Prefer OpenAI and fall back to Anthropic.\",\n        Providers = new[]\n        {\n            new Logfire.Inputs.GatewayEndpointProviderArgs\n            {\n                Provider_id = logfire_gateway_provider.Openai.Id,\n                Priority = 10,\n            },\n            new Logfire.Inputs.GatewayEndpointProviderArgs\n            {\n                Provider_id = logfire_gateway_provider.Anthropic.Id,\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pydantic/pulumi-logfire/sdk/go/logfire\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := logfire.NewGatewayEndpoint(ctx, \"default\", \u0026logfire.GatewayEndpointArgs{\n\t\t\tSlug:        pulumi.String(\"default\"),\n\t\t\tDescription: pulumi.String(\"Prefer OpenAI and fall back to Anthropic.\"),\n\t\t\tProviders: logfire.GatewayEndpointProviderArray{\n\t\t\t\t\u0026logfire.GatewayEndpointProviderArgs{\n\t\t\t\t\tProvider_id: logfire_gateway_provider.Openai.Id,\n\t\t\t\t\tPriority:    pulumi.Int(10),\n\t\t\t\t},\n\t\t\t\t\u0026logfire.GatewayEndpointProviderArgs{\n\t\t\t\t\tProvider_id: logfire_gateway_provider.Anthropic.Id,\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.logfire.GatewayEndpoint;\nimport com.pulumi.logfire.GatewayEndpointArgs;\nimport com.pulumi.logfire.inputs.GatewayEndpointProviderArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var default_ = new GatewayEndpoint(\"default\", GatewayEndpointArgs.builder()\n            .slug(\"default\")\n            .description(\"Prefer OpenAI and fall back to Anthropic.\")\n            .providers(            \n                GatewayEndpointProviderArgs.builder()\n                    .provider_id(logfire_gateway_provider.openai().id())\n                    .priority(10)\n                    .build(),\n                GatewayEndpointProviderArgs.builder()\n                    .provider_id(logfire_gateway_provider.anthropic().id())\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  default:\n    type: logfire:GatewayEndpoint\n    properties:\n      slug: default\n      description: Prefer OpenAI and fall back to Anthropic.\n      providers:\n        - provider_id: ${logfire_gateway_provider.openai.id}\n          priority: 10\n        - provider_id: ${logfire_gateway_provider.anthropic.id}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Routing\n\n\u003cspan pulumi-lang-nodejs=\"`providers`\" pulumi-lang-dotnet=\"`Providers`\" pulumi-lang-go=\"`providers`\" pulumi-lang-python=\"`providers`\" pulumi-lang-yaml=\"`providers`\" pulumi-lang-java=\"`providers`\"\u003e`providers`\u003c/span\u003e is the complete set of providers the endpoint routes to. The Gateway\ntries providers with a higher \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\"\u003e`priority`\u003c/span\u003e first. Providers with the same priority\nare tried in a random order that follows their \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e. An inactive provider\nstays assigned but receives no requests. At least one provider must be active.\n\nA change to any provider replaces the whole set in one request, so the endpoint\nnever routes to a partial configuration. Logfire stores \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e as a 32-bit\nfloat. The provider keeps the configured value when it matches what Logfire stored.\n\nIf a routing policy uses a provider, the API refuses to remove or pause it.\nUpdate the routing policy first.\n\nIf the organization has a provider with the same slug as the endpoint, the API\nrefuses to delete the endpoint with a conflict error, because that provider would\nthen be reachable directly. Remove that provider first, then destroy the endpoint.\n\n## Failed creates\n\nCreation is not retried automatically. A failed request can still leave an\nendpoint stored. Check the endpoint list before retrying. If the slug exists,\nimport it by slug and apply the configuration again. A conflicting slug is never\nadopted automatically.\n\n## Supported configuration\n\nThe resource manages endpoints whose providers all belong to the organization.\nEndpoints that use a built-in provider, or more than 100 providers, return a\nconflict error. Manage those in the Logfire UI.\n\n## Import\n\nImport an endpoint by slug or UUID using the same organization's management token:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_endpoint.default\n\n  id = \"default\"\n\n}\n\nOr use the command line:\n\nImport an existing Gateway endpoint by its organization-unique slug, or by its UUID.\n\nBy slug:\n\n```sh\n$ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' \"default\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00\"\n```\n\nAn import leaves `priority`, `weight`, and `active` null when Logfire reports\n\ntheir defaults. If your configuration spells out a default, such as\n\n`weight = 1`, the first plan after the import shows a change. Applying it sends\n\nthe same providers again and changes nothing.\n\n",
+            "description": "\n\n## Import\n\nImport an endpoint by slug or UUID using the same organization's management token:\n\nterraform\n\nimport {\n\n  to = logfire_gateway_endpoint.default\n\n  id = \"default\"\n\n}\n\nOr use the command line:\n\nImport an existing Gateway endpoint by its organization-unique slug, or by its UUID.\n\nBy slug:\n\n```sh\n$ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' \"default\"\n```\n\nBy UUID:\n\n```sh\n$ pulumi import logfire:index/gatewayEndpoint:GatewayEndpoint default' \"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00\"\n```\n\nAn import leaves `priority`, `weight`, and `active` null when Logfire reports\n\ntheir defaults. It also leaves `routing.rules` null for a policy without rules. If your configuration spells out a default, such as\n\n`weight = 1`, the first plan after the import shows a change. Applying it sends\n\nthe same providers again and changes nothing.\n\n",
             "properties": {
                 "createdAt": {
                     "type": "string",
@@ -1550,6 +1779,10 @@
                         "$ref": "#/types/logfire:index/GatewayEndpointProvider:GatewayEndpointProvider"
                     },
                     "description": "Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.\n"
+                },
+                "routing": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRouting:GatewayEndpointRouting",
+                    "description": "Routing policy of the endpoint. Omit it for weighted routing by provider \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\"\u003e`priority`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e. An omitted \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e removes a policy that was made in the Logfire UI. To leave routing to the UI, add \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).\n"
                 },
                 "slug": {
                     "type": "string",
@@ -1572,6 +1805,10 @@
                         "$ref": "#/types/logfire:index/GatewayEndpointProvider:GatewayEndpointProvider"
                     },
                     "description": "Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.\n"
+                },
+                "routing": {
+                    "$ref": "#/types/logfire:index/GatewayEndpointRouting:GatewayEndpointRouting",
+                    "description": "Routing policy of the endpoint. Omit it for weighted routing by provider \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\"\u003e`priority`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e. An omitted \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e removes a policy that was made in the Logfire UI. To leave routing to the UI, add \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).\n"
                 },
                 "slug": {
                     "type": "string",
@@ -1599,6 +1836,10 @@
                             "$ref": "#/types/logfire:index/GatewayEndpointProvider:GatewayEndpointProvider"
                         },
                         "description": "Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.\n"
+                    },
+                    "routing": {
+                        "$ref": "#/types/logfire:index/GatewayEndpointRouting:GatewayEndpointRouting",
+                        "description": "Routing policy of the endpoint. Omit it for weighted routing by provider \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\"\u003e`priority`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`weight`\" pulumi-lang-dotnet=\"`Weight`\" pulumi-lang-go=\"`weight`\" pulumi-lang-python=\"`weight`\" pulumi-lang-yaml=\"`weight`\" pulumi-lang-java=\"`weight`\"\u003e`weight`\u003c/span\u003e. An omitted \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e removes a policy that was made in the Logfire UI. To leave routing to the UI, add \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\"\u003e`routing`\u003c/span\u003e to `lifecycle.ignore_changes`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).\n"
                     },
                     "slug": {
                         "type": "string",
@@ -2648,11 +2889,6 @@
                     "type": "string",
                     "description": "Avatar URL.\n"
                 },
-                "billingEmail": {
-                    "type": "string",
-                    "description": "Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.\n",
-                    "deprecationMessage": "Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0."
-                },
                 "createdAt": {
                     "type": "string",
                     "description": "Timestamp when the organization was created.\n"
@@ -2713,11 +2949,6 @@
                     "type": "string",
                     "description": "Avatar URL.\n"
                 },
-                "billingEmail": {
-                    "type": "string",
-                    "description": "Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.\n",
-                    "deprecationMessage": "Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0."
-                },
                 "deletionProtection": {
                     "type": "boolean",
                     "description": "Prevents accidental destroy when true (defaults to true). Set to false and apply before deleting this resource.\n"
@@ -2753,11 +2984,6 @@
                     "avatar": {
                         "type": "string",
                         "description": "Avatar URL.\n"
-                    },
-                    "billingEmail": {
-                        "type": "string",
-                        "description": "Logfire no longer stores a billing email for an organization. The provider does not send this value to Logfire and keeps the configured value only in state. It will be removed in v0.4.0.\n",
-                        "deprecationMessage": "Logfire no longer stores an organization billing email, so the provider ignores billing_email. Remove it from the configuration. The attribute will be removed in v0.4.0."
                     },
                     "createdAt": {
                         "type": "string",
