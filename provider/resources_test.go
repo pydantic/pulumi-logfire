@@ -5,6 +5,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -20,6 +22,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/plugin"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
+
+	providerversion "github.com/pydantic/pulumi-logfire/provider/pkg/version"
 )
 
 func TestGeneratedSchema(t *testing.T) {
@@ -379,5 +383,59 @@ func TestAutonamedSlugs(t *testing.T) {
 					typ, proposed, name, err, value)
 			}
 		}
+	}
+}
+
+func TestProviderSendsDerivedUpstreamUserAgent(t *testing.T) {
+	var gotUA string
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotUA = r.Header.Get("User-Agent")
+		if r.Method != http.MethodGet || r.URL.Path != "/api/v1/organization/" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"id":"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00","name":"test-org","gateway_enabled":true}`))
+	}))
+	defer api.Close()
+
+	schemaBytes, err := os.ReadFile("cmd/pulumi-resource-logfire/schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	server, err := pfbridge.NewProviderServer(context.Background(), nil, Provider(),
+		pfbridge.ProviderMetadata{PackageSchema: schemaBytes})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	cfgArgs, err := plugin.MarshalProperties(resource.PropertyMap{
+		"apiKey":  resource.NewStringProperty("pylf_v2_us_test"),
+		"baseUrl": resource.NewStringProperty(api.URL),
+	}, plugin.MarshalOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := server.Configure(context.Background(), &pulumirpc.ConfigureRequest{
+		Args: cfgArgs,
+	}); err != nil {
+		t.Fatalf("Configure failed: %v", err)
+	}
+
+	urn := string(resource.NewURN("stack", "project", "", "logfire:index/gatewaySettings:GatewaySettings", "this"))
+	if _, err := server.Read(context.Background(), &pulumirpc.ReadRequest{
+		Id:  "organization",
+		Urn: urn,
+	}); err != nil {
+		t.Fatalf("Read failed: %v", err)
+	}
+
+	wantPrefix := "pulumi-logfire/" + providerversion.Version + " terraform-provider-logfire/"
+	if !strings.HasPrefix(gotUA, wantPrefix) {
+		t.Fatalf("User-Agent = %q, want prefix %q", gotUA, wantPrefix)
+	}
+	upstreamVer := strings.TrimPrefix(gotUA, wantPrefix)
+	if !regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+`).MatchString(upstreamVer) {
+		t.Fatalf("derived upstream version in User-Agent %q = %q, want semver", gotUA, upstreamVer)
 	}
 }
