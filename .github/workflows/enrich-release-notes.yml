@@ -1,0 +1,86 @@
+# Standalone workflow (not managed by pulumi/ci-mgmt) that enriches published
+# GitHub Releases with upstream terraform-provider-logfire release notes.
+#
+# Uses workflow_run on "release" because publish.yml creates releases using the
+# default GITHUB_TOKEN (which does not trigger `on: release` workflows). Also
+# listens on `release: [published]` (for manual/UI publications) and
+# `workflow_dispatch` (for manual backfills); the script is strictly idempotent.
+name: Enrich Release Notes
+
+on:
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to enrich (e.g. v0.4.0)'
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - 'scripts/enrich-release-notes.py'
+      - 'scripts/test_enrich_release_notes.py'
+      - '.github/workflows/enrich-release-notes.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test-script:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run release-notes script unit tests
+        run: python3 -m unittest scripts/test_enrich_release_notes.py -v
+
+  enrich:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Resolve release tag
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          WORKFLOW_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WORKFLOW_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          TAG=""
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            TAG="$INPUT_TAG"
+          elif [[ "$EVENT_NAME" == "release" ]]; then
+            TAG="$RELEASE_TAG"
+          elif [[ "$EVENT_NAME" == "workflow_run" ]]; then
+            if [[ "$WORKFLOW_BRANCH" == v* ]]; then
+              TAG="$WORKFLOW_BRANCH"
+            elif [[ -n "$WORKFLOW_SHA" ]]; then
+              TAG="$(git tag --points-at "$WORKFLOW_SHA" --list 'v*' --sort=-v:refname | head -n 1)"
+            fi
+          fi
+          echo "Resolved release tag: '${TAG}'"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+      - name: Prepend upstream terraform-provider-logfire release notes
+        if: steps.target.outputs.tag != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.target.outputs.tag }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/enrich-release-notes.py \
+            --tag "$RELEASE_TAG" \
+            --repo "$TARGET_REPO" \
+            --upstream-repo pydantic/terraform-provider-logfire \
+            --apply
