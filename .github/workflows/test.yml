@@ -17,7 +17,6 @@ env:
   PULUMI_API: https://api.pulumi-staging.io
   PULUMI_GO_DEP_ROOT: ${{ github.workspace }}/..
   PULUMI_PROVIDER_AUTOMATION_TOKEN: ${{ secrets.PULUMI_PROVIDER_AUTOMATION_TOKEN }}
-  PULUMI_BOT_TOKEN: ${{ secrets.PULUMI_BOT_TOKEN }}
   GOPRIVATE: github.com/pydantic/*
   GONOSUMDB: github.com/pydantic/*
   LOGFIRE_BASE_URL: ${{ secrets.LOGFIRE_BASE_URL }}
@@ -38,14 +37,6 @@ jobs:
       with:
         ref: ${{ env.PR_COMMIT_SHA || github.sha }}
         persist-credentials: false    
-    - name: Configure git for private modules
-      shell: bash
-      env:
-        GIT_AUTH_TOKEN: ${{ secrets.GH_PAT || secrets.PULUMI_BOT_TOKEN || secrets.GITHUB_TOKEN }}
-      run: |
-        if [ -n "$GIT_AUTH_TOKEN" ]; then
-          git config --global url."https://${GIT_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
-        fi
     - name: Checkout p/examples
       if: matrix.testTarget == 'pulumiExamples'
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,7 +50,7 @@ jobs:
         MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
       with:
         version: 2025.11.6
-        github_token: ${{ secrets.PULUMI_BOT_TOKEN || github.token }}
+        github_token: ${{ github.token }}
         plugin_install: https://github.com/pulumi/vfox-pulumi
         # also save this cache since we are using a different mise env.
         cache_save: true

@@ -11,7 +11,6 @@ env:
   PULUMI_API: https://api.pulumi-staging.io
   PULUMI_GO_DEP_ROOT: ${{ github.workspace }}/..
   PULUMI_PROVIDER_AUTOMATION_TOKEN: ${{ secrets.PULUMI_PROVIDER_AUTOMATION_TOKEN }}
-  PULUMI_BOT_TOKEN: ${{ secrets.PULUMI_BOT_TOKEN }}
   GOPRIVATE: github.com/pydantic/*
   GONOSUMDB: github.com/pydantic/*
   PULUMI_PULUMI_ENABLE_JOURNALING: "true"
@@ -35,14 +34,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false      
-      - name: Configure git for private modules
-        shell: bash
-        env:
-          GIT_AUTH_TOKEN: ${{ secrets.GH_PAT || secrets.PULUMI_BOT_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -n "$GIT_AUTH_TOKEN" ]; then
-            git config --global url."https://${GIT_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
-          fi
       - name: Cache examples generation
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
@@ -55,7 +46,7 @@ jobs:
           MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
         with:
           version: 2025.11.6
-          github_token: ${{ secrets.PULUMI_BOT_TOKEN || github.token }}
+          github_token: ${{ github.token }}
           plugin_install: https://github.com/pulumi/vfox-pulumi
           # only saving the cache in the prerequisites job
           cache_save: false
@@ -72,7 +63,7 @@ jobs:
       - name: Prepare local workspace
         run: make prepare_local_workspace
         env:
-          GITHUB_TOKEN: ${{ secrets.PULUMI_BOT_TOKEN || github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Download prerequisites
         uses: ./.github/actions/download-prerequisites
       - name: Update path
