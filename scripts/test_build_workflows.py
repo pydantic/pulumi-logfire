@@ -385,12 +385,25 @@ printf ' signed' >> "$binary"
                          1_000_000_000)
 
 
-class UpgradeWorkflowConfigTest(unittest.TestCase):
-    def test_upgrade_workflows_authenticate_mise_with_fallback_token(self):
-        for name in ("upgrade-provider.yml", "upgrade-bridge.yml"):
+class WorkflowConfigTest(unittest.TestCase):
+    def test_tool_downloads_use_the_workflow_token(self):
+        """An expired personal token must not break downloads of public tools."""
+        tokens = []
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip().startswith("github_token:"):
+                    tokens.append((path.name, line.strip()))
+        self.assertTrue(tokens)
+        for name, token in tokens:
             with self.subTest(workflow=name):
-                text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
-                self.assertIn("github_token: ${{ secrets.PULUMI_BOT_TOKEN || github.token }}", text)
+                self.assertEqual(token, "github_token: ${{ github.token }}")
+
+    def test_workflows_do_not_reference_retired_tokens(self):
+        for path in sorted((ROOT / ".github").rglob("*.yml")):
+            text = path.read_text(encoding="utf-8")
+            for secret in ("PULUMI_BOT_TOKEN", "GH_PAT"):
+                with self.subTest(file=path.name, secret=secret):
+                    self.assertNotIn(secret, text)
 
     def test_upgrade_provider_disables_blind_automerge_and_sets_pulumi_convert(self):
         text = (ROOT / ".github/workflows/upgrade-provider.yml").read_text(encoding="utf-8")
