@@ -75,6 +75,9 @@ export class GatewayProvider extends pulumi.CustomResource {
         return obj['__pulumiType'] === GatewayProvider.__pulumiType;
     }
 
+    /**
+     * Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+     */
     declare public readonly apiKey: pulumi.Output<string>;
     /**
      * Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
@@ -157,6 +160,9 @@ export class GatewayProvider extends pulumi.CustomResource {
  * Input properties used for looking up and filtering GatewayProvider resources.
  */
 export interface GatewayProviderState {
+    /**
+     * Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+     */
     apiKey?: pulumi.Input<string>;
     /**
      * Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
@@ -192,6 +198,9 @@ export interface GatewayProviderState {
  * The set of arguments for constructing a GatewayProvider resource.
  */
 export interface GatewayProviderArgs {
+    /**
+     * Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+     */
     apiKey: pulumi.Input<string>;
     /**
      * Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.

@@ -53,7 +53,8 @@ type GatewayRegexGuardrail struct {
 	// Organization-unique guardrail name. At most 255 characters.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-	Pattern        pulumi.StringOutput                           `pulumi:"pattern"`
+	Pattern pulumi.StringOutput `pulumi:"pattern"`
+	// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 	SampleMessages GatewayRegexGuardrailSampleMessageArrayOutput `pulumi:"sampleMessages"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets GatewayRegexGuardrailTargetArrayOutput `pulumi:"targets"`
@@ -104,7 +105,8 @@ type gatewayRegexGuardrailState struct {
 	// Organization-unique guardrail name. At most 255 characters.
 	Name *string `pulumi:"name"`
 	// Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-	Pattern        *string                              `pulumi:"pattern"`
+	Pattern *string `pulumi:"pattern"`
+	// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 	SampleMessages []GatewayRegexGuardrailSampleMessage `pulumi:"sampleMessages"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets []GatewayRegexGuardrailTarget `pulumi:"targets"`
@@ -120,7 +122,8 @@ type GatewayRegexGuardrailState struct {
 	// Organization-unique guardrail name. At most 255 characters.
 	Name pulumi.StringPtrInput
 	// Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-	Pattern        pulumi.StringPtrInput
+	Pattern pulumi.StringPtrInput
+	// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 	SampleMessages GatewayRegexGuardrailSampleMessageArrayInput
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets GatewayRegexGuardrailTargetArrayInput
@@ -138,7 +141,8 @@ type gatewayRegexGuardrailArgs struct {
 	// Organization-unique guardrail name. At most 255 characters.
 	Name *string `pulumi:"name"`
 	// Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-	Pattern        string                               `pulumi:"pattern"`
+	Pattern string `pulumi:"pattern"`
+	// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 	SampleMessages []GatewayRegexGuardrailSampleMessage `pulumi:"sampleMessages"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets []GatewayRegexGuardrailTarget `pulumi:"targets"`
@@ -153,7 +157,8 @@ type GatewayRegexGuardrailArgs struct {
 	// Organization-unique guardrail name. At most 255 characters.
 	Name pulumi.StringPtrInput
 	// Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
-	Pattern        pulumi.StringInput
+	Pattern pulumi.StringInput
+	// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 	SampleMessages GatewayRegexGuardrailSampleMessageArrayInput
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets GatewayRegexGuardrailTargetArrayInput
@@ -271,6 +276,7 @@ func (o GatewayRegexGuardrailOutput) Pattern() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayRegexGuardrail) pulumi.StringOutput { return v.Pattern }).(pulumi.StringOutput)
 }
 
+// Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
 func (o GatewayRegexGuardrailOutput) SampleMessages() GatewayRegexGuardrailSampleMessageArrayOutput {
 	return o.ApplyT(func(v *GatewayRegexGuardrail) GatewayRegexGuardrailSampleMessageArrayOutput { return v.SampleMessages }).(GatewayRegexGuardrailSampleMessageArrayOutput)
 }

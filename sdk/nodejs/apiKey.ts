@@ -57,6 +57,9 @@ export class ApiKey extends pulumi.CustomResource {
         return obj['__pulumiType'] === ApiKey.__pulumiType;
     }
 
+    /**
+     * False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+     */
     declare public /*out*/ readonly active: pulumi.Output<boolean>;
     /**
      * True for org-wide keys with no project scope.
@@ -157,6 +160,9 @@ export class ApiKey extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ApiKey resources.
  */
 export interface ApiKeyState {
+    /**
+     * False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+     */
     active?: pulumi.Input<boolean>;
     /**
      * True for org-wide keys with no project scope.

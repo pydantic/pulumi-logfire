@@ -201,6 +201,8 @@ class WriteToken(pulumi.CustomResource):
                  project_id: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
+        Manages a Logfire write token. Equivalent to ApiKey with scopes `["project:write_otlp"]`. Creating it requires the `project:write_token` scope on a credential that can reach the project. Import is not supported: the API returns the token value only at creation, so an imported token could never reproduce its secret in state. Recreate a token with the provider to adopt it.
+
         ## Example Usage
 
         ```python
@@ -225,6 +227,8 @@ class WriteToken(pulumi.CustomResource):
                  args: WriteTokenArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Manages a Logfire write token. Equivalent to ApiKey with scopes `["project:write_otlp"]`. Creating it requires the `project:write_token` scope on a credential that can reach the project. Import is not supported: the API returns the token value only at creation, so an imported token could never reproduce its secret in state. Recreate a token with the provider to adopt it.
+
         ## Example Usage
 
         ```python

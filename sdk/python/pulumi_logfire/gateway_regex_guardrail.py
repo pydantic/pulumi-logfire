@@ -34,6 +34,7 @@ class GatewayRegexGuardrailArgs:
         :param pulumi.Input[_builtins.str] description: Guardrail description. At most 1000 characters.
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
         """
         pulumi.set(__self__, "pattern", pattern)
         pulumi.set(__self__, "targets", targets)
@@ -109,6 +110,9 @@ class GatewayRegexGuardrailArgs:
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
@@ -133,6 +137,7 @@ class _GatewayRegexGuardrailState:
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         if created_at is not None:
@@ -213,6 +218,9 @@ class _GatewayRegexGuardrailState:
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayRegexGuardrailSampleMessageArgs']]]]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
@@ -282,6 +290,7 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict']]]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         ...
@@ -391,6 +400,7 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] flags: Regular expression flags, any of `g`, `i`, `m`, and `s`. Defaults to no flags.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] pattern: Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailSampleMessageArgs', 'GatewayRegexGuardrailSampleMessageArgsDict']]]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayRegexGuardrailTargetArgs', 'GatewayRegexGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -449,6 +459,9 @@ class GatewayRegexGuardrail(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> pulumi.Output[Sequence['outputs.GatewayRegexGuardrailSampleMessage']]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @_builtins.property

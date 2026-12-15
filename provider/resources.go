@@ -135,7 +135,7 @@ var (
 			"`ignoreChanges: [\"routing\"]` as a resource option.",
 		"With `ignore_changes`,",
 		"With `ignoreChanges`,",
-		"add `routing` to `lifecycle.ignore_changes`.",
+		"configure your lifecycle settings to ignore changes to `routing`.",
 		"pass `ignoreChanges: [\"routing\"]` as a resource option.",
 		"and Terraform keeps it while",
 		"and Pulumi keeps it while",
@@ -233,7 +233,7 @@ func Provider() tfbridge.ProviderInfo {
 					Path: "project.md",
 					Edit: func(_ string, content []byte) ([]byte, error) {
 						content = bytes.ReplaceAll(content,
-							[]byte("Set `lifecycle { prevent_destroy = true }` to block it."),
+							[]byte("Enable destroy protection on the resource to block it."),
 							[]byte("Set the `protect` resource option to block it."))
 						content = bytes.ReplaceAll(content,
 							[]byte("A new name for the same organization, a name that is not known yet, "+

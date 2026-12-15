@@ -185,6 +185,7 @@ class _GatewayApiKeyState:
                  token: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayApiKey resources.
+        :param pulumi.Input[_builtins.bool] active: False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
         :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the key was created.
         :param pulumi.Input[_builtins.str] description: Free-form description. Can be updated in place; setting it to null clears it.
@@ -228,6 +229,9 @@ class _GatewayApiKeyState:
     @_builtins.property
     @pulumi.getter
     def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+        """
         return pulumi.get(self, "active")
 
     @active.setter
@@ -539,6 +543,7 @@ class GatewayApiKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] active: False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
         :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the key was created.
         :param pulumi.Input[_builtins.str] description: Free-form description. Can be updated in place; setting it to null clears it.
@@ -574,6 +579,9 @@ class GatewayApiKey(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def active(self) -> pulumi.Output[_builtins.bool]:
+        """
+        False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+        """
         return pulumi.get(self, "active")
 
     @_builtins.property

@@ -41,6 +41,7 @@
         "readToken.ts",
         "schedule.ts",
         "slo.ts",
+        "trustPolicy.ts",
         "types/index.ts",
         "types/input.ts",
         "types/output.ts",

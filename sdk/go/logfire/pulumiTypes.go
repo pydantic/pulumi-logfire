@@ -1003,7 +1003,7 @@ type GatewayEndpointRouting struct {
 	ExposeDecision *bool `pulumi:"exposeDecision"`
 	// Routing options that each group uses unless the group sets its own.
 	GroupDefaults *GatewayEndpointRoutingGroupDefaults `pulumi:"groupDefaults"`
-	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
 	Groups map[string]GatewayEndpointRoutingGroups `pulumi:"groups"`
 	// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
 	Rules []GatewayEndpointRoutingRule `pulumi:"rules"`
@@ -1029,7 +1029,7 @@ type GatewayEndpointRoutingArgs struct {
 	ExposeDecision pulumi.BoolPtrInput `pulumi:"exposeDecision"`
 	// Routing options that each group uses unless the group sets its own.
 	GroupDefaults GatewayEndpointRoutingGroupDefaultsPtrInput `pulumi:"groupDefaults"`
-	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+	// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
 	Groups GatewayEndpointRoutingGroupsMapInput `pulumi:"groups"`
 	// Ordered list of at most 32 rules. The first rule whose `when` matches selects its group. Omit it for a policy without rules.
 	Rules GatewayEndpointRoutingRuleArrayInput `pulumi:"rules"`
@@ -1129,7 +1129,7 @@ func (o GatewayEndpointRoutingOutput) GroupDefaults() GatewayEndpointRoutingGrou
 	return o.ApplyT(func(v GatewayEndpointRouting) *GatewayEndpointRoutingGroupDefaults { return v.GroupDefaults }).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
 }
 
-// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
 func (o GatewayEndpointRoutingOutput) Groups() GatewayEndpointRoutingGroupsMapOutput {
 	return o.ApplyT(func(v GatewayEndpointRouting) map[string]GatewayEndpointRoutingGroups { return v.Groups }).(GatewayEndpointRoutingGroupsMapOutput)
 }
@@ -1198,7 +1198,7 @@ func (o GatewayEndpointRoutingPtrOutput) GroupDefaults() GatewayEndpointRoutingG
 	}).(GatewayEndpointRoutingGroupDefaultsPtrOutput)
 }
 
-// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+// Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
 func (o GatewayEndpointRoutingPtrOutput) Groups() GatewayEndpointRoutingGroupsMapOutput {
 	return o.ApplyT(func(v *GatewayEndpointRouting) map[string]GatewayEndpointRoutingGroups {
 		if v == nil {
@@ -4858,6 +4858,219 @@ func (o SloAlertsSlowChannelAssignmentArrayOutput) Index(i pulumi.IntInput) SloA
 	}).(SloAlertsSlowChannelAssignmentOutput)
 }
 
+type TrustPolicyGateway struct {
+	// Whether gateway responses are cached. Null inherits the project default.
+	CacheEnabled *bool `pulumi:"cacheEnabled"`
+	// Maximum gateway spend in whole US dollars per day. Null means no limit.
+	SpendingLimitDaily *int `pulumi:"spendingLimitDaily"`
+	// Maximum gateway spend in whole US dollars per month. Null means no limit.
+	SpendingLimitMonthly *int `pulumi:"spendingLimitMonthly"`
+	// Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+	SpendingLimitTotal *int `pulumi:"spendingLimitTotal"`
+	// Maximum gateway spend in whole US dollars per week. Null means no limit.
+	SpendingLimitWeekly *int `pulumi:"spendingLimitWeekly"`
+}
+
+// TrustPolicyGatewayInput is an input type that accepts TrustPolicyGatewayArgs and TrustPolicyGatewayOutput values.
+// You can construct a concrete instance of `TrustPolicyGatewayInput` via:
+//
+//	TrustPolicyGatewayArgs{...}
+type TrustPolicyGatewayInput interface {
+	pulumi.Input
+
+	ToTrustPolicyGatewayOutput() TrustPolicyGatewayOutput
+	ToTrustPolicyGatewayOutputWithContext(context.Context) TrustPolicyGatewayOutput
+}
+
+type TrustPolicyGatewayArgs struct {
+	// Whether gateway responses are cached. Null inherits the project default.
+	CacheEnabled pulumi.BoolPtrInput `pulumi:"cacheEnabled"`
+	// Maximum gateway spend in whole US dollars per day. Null means no limit.
+	SpendingLimitDaily pulumi.IntPtrInput `pulumi:"spendingLimitDaily"`
+	// Maximum gateway spend in whole US dollars per month. Null means no limit.
+	SpendingLimitMonthly pulumi.IntPtrInput `pulumi:"spendingLimitMonthly"`
+	// Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+	SpendingLimitTotal pulumi.IntPtrInput `pulumi:"spendingLimitTotal"`
+	// Maximum gateway spend in whole US dollars per week. Null means no limit.
+	SpendingLimitWeekly pulumi.IntPtrInput `pulumi:"spendingLimitWeekly"`
+}
+
+func (TrustPolicyGatewayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrustPolicyGateway)(nil)).Elem()
+}
+
+func (i TrustPolicyGatewayArgs) ToTrustPolicyGatewayOutput() TrustPolicyGatewayOutput {
+	return i.ToTrustPolicyGatewayOutputWithContext(context.Background())
+}
+
+func (i TrustPolicyGatewayArgs) ToTrustPolicyGatewayOutputWithContext(ctx context.Context) TrustPolicyGatewayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrustPolicyGatewayOutput)
+}
+
+func (i TrustPolicyGatewayArgs) ToTrustPolicyGatewayPtrOutput() TrustPolicyGatewayPtrOutput {
+	return i.ToTrustPolicyGatewayPtrOutputWithContext(context.Background())
+}
+
+func (i TrustPolicyGatewayArgs) ToTrustPolicyGatewayPtrOutputWithContext(ctx context.Context) TrustPolicyGatewayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrustPolicyGatewayOutput).ToTrustPolicyGatewayPtrOutputWithContext(ctx)
+}
+
+// TrustPolicyGatewayPtrInput is an input type that accepts TrustPolicyGatewayArgs, TrustPolicyGatewayPtr and TrustPolicyGatewayPtrOutput values.
+// You can construct a concrete instance of `TrustPolicyGatewayPtrInput` via:
+//
+//	        TrustPolicyGatewayArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrustPolicyGatewayPtrInput interface {
+	pulumi.Input
+
+	ToTrustPolicyGatewayPtrOutput() TrustPolicyGatewayPtrOutput
+	ToTrustPolicyGatewayPtrOutputWithContext(context.Context) TrustPolicyGatewayPtrOutput
+}
+
+type trustPolicyGatewayPtrType TrustPolicyGatewayArgs
+
+func TrustPolicyGatewayPtr(v *TrustPolicyGatewayArgs) TrustPolicyGatewayPtrInput {
+	return (*trustPolicyGatewayPtrType)(v)
+}
+
+func (*trustPolicyGatewayPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrustPolicyGateway)(nil)).Elem()
+}
+
+func (i *trustPolicyGatewayPtrType) ToTrustPolicyGatewayPtrOutput() TrustPolicyGatewayPtrOutput {
+	return i.ToTrustPolicyGatewayPtrOutputWithContext(context.Background())
+}
+
+func (i *trustPolicyGatewayPtrType) ToTrustPolicyGatewayPtrOutputWithContext(ctx context.Context) TrustPolicyGatewayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrustPolicyGatewayPtrOutput)
+}
+
+type TrustPolicyGatewayOutput struct{ *pulumi.OutputState }
+
+func (TrustPolicyGatewayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrustPolicyGateway)(nil)).Elem()
+}
+
+func (o TrustPolicyGatewayOutput) ToTrustPolicyGatewayOutput() TrustPolicyGatewayOutput {
+	return o
+}
+
+func (o TrustPolicyGatewayOutput) ToTrustPolicyGatewayOutputWithContext(ctx context.Context) TrustPolicyGatewayOutput {
+	return o
+}
+
+func (o TrustPolicyGatewayOutput) ToTrustPolicyGatewayPtrOutput() TrustPolicyGatewayPtrOutput {
+	return o.ToTrustPolicyGatewayPtrOutputWithContext(context.Background())
+}
+
+func (o TrustPolicyGatewayOutput) ToTrustPolicyGatewayPtrOutputWithContext(ctx context.Context) TrustPolicyGatewayPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrustPolicyGateway) *TrustPolicyGateway {
+		return &v
+	}).(TrustPolicyGatewayPtrOutput)
+}
+
+// Whether gateway responses are cached. Null inherits the project default.
+func (o TrustPolicyGatewayOutput) CacheEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrustPolicyGateway) *bool { return v.CacheEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per day. Null means no limit.
+func (o TrustPolicyGatewayOutput) SpendingLimitDaily() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrustPolicyGateway) *int { return v.SpendingLimitDaily }).(pulumi.IntPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per month. Null means no limit.
+func (o TrustPolicyGatewayOutput) SpendingLimitMonthly() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrustPolicyGateway) *int { return v.SpendingLimitMonthly }).(pulumi.IntPtrOutput)
+}
+
+// Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+func (o TrustPolicyGatewayOutput) SpendingLimitTotal() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrustPolicyGateway) *int { return v.SpendingLimitTotal }).(pulumi.IntPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per week. Null means no limit.
+func (o TrustPolicyGatewayOutput) SpendingLimitWeekly() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrustPolicyGateway) *int { return v.SpendingLimitWeekly }).(pulumi.IntPtrOutput)
+}
+
+type TrustPolicyGatewayPtrOutput struct{ *pulumi.OutputState }
+
+func (TrustPolicyGatewayPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrustPolicyGateway)(nil)).Elem()
+}
+
+func (o TrustPolicyGatewayPtrOutput) ToTrustPolicyGatewayPtrOutput() TrustPolicyGatewayPtrOutput {
+	return o
+}
+
+func (o TrustPolicyGatewayPtrOutput) ToTrustPolicyGatewayPtrOutputWithContext(ctx context.Context) TrustPolicyGatewayPtrOutput {
+	return o
+}
+
+func (o TrustPolicyGatewayPtrOutput) Elem() TrustPolicyGatewayOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) TrustPolicyGateway {
+		if v != nil {
+			return *v
+		}
+		var ret TrustPolicyGateway
+		return ret
+	}).(TrustPolicyGatewayOutput)
+}
+
+// Whether gateway responses are cached. Null inherits the project default.
+func (o TrustPolicyGatewayPtrOutput) CacheEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CacheEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per day. Null means no limit.
+func (o TrustPolicyGatewayPtrOutput) SpendingLimitDaily() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SpendingLimitDaily
+	}).(pulumi.IntPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per month. Null means no limit.
+func (o TrustPolicyGatewayPtrOutput) SpendingLimitMonthly() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SpendingLimitMonthly
+	}).(pulumi.IntPtrOutput)
+}
+
+// Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+func (o TrustPolicyGatewayPtrOutput) SpendingLimitTotal() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SpendingLimitTotal
+	}).(pulumi.IntPtrOutput)
+}
+
+// Maximum gateway spend in whole US dollars per week. Null means no limit.
+func (o TrustPolicyGatewayPtrOutput) SpendingLimitWeekly() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrustPolicyGateway) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SpendingLimitWeekly
+	}).(pulumi.IntPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertChannelAssignmentInput)(nil)).Elem(), AlertChannelAssignmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertChannelAssignmentArrayInput)(nil)).Elem(), AlertChannelAssignmentArray{})
@@ -4923,6 +5136,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SloAlertsSlowPtrInput)(nil)).Elem(), SloAlertsSlowArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SloAlertsSlowChannelAssignmentInput)(nil)).Elem(), SloAlertsSlowChannelAssignmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SloAlertsSlowChannelAssignmentArrayInput)(nil)).Elem(), SloAlertsSlowChannelAssignmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrustPolicyGatewayInput)(nil)).Elem(), TrustPolicyGatewayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrustPolicyGatewayPtrInput)(nil)).Elem(), TrustPolicyGatewayArgs{})
 	pulumi.RegisterOutputType(AlertChannelAssignmentOutput{})
 	pulumi.RegisterOutputType(AlertChannelAssignmentArrayOutput{})
 	pulumi.RegisterOutputType(AlertInstancePolicyOutput{})
@@ -4987,4 +5202,6 @@ func init() {
 	pulumi.RegisterOutputType(SloAlertsSlowPtrOutput{})
 	pulumi.RegisterOutputType(SloAlertsSlowChannelAssignmentOutput{})
 	pulumi.RegisterOutputType(SloAlertsSlowChannelAssignmentArrayOutput{})
+	pulumi.RegisterOutputType(TrustPolicyGatewayOutput{})
+	pulumi.RegisterOutputType(TrustPolicyGatewayPtrOutput{})
 }

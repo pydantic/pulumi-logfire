@@ -225,6 +225,9 @@ export class Slo extends pulumi.CustomResource {
         return obj['__pulumiType'] === Slo.__pulumiType;
     }
 
+    /**
+     * The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+     */
     declare public readonly alerts: pulumi.Output<outputs.SloAlerts>;
     /**
      * SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
@@ -353,6 +356,9 @@ export class Slo extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Slo resources.
  */
 export interface SloState {
+    /**
+     * The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+     */
     alerts?: pulumi.Input<inputs.SloAlerts>;
     /**
      * SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
@@ -416,6 +422,9 @@ export interface SloState {
  * The set of arguments for constructing a Slo resource.
  */
 export interface SloArgs {
+    /**
+     * The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+     */
     alerts?: pulumi.Input<inputs.SloAlerts>;
     /**
      * SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.

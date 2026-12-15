@@ -390,12 +390,12 @@ func TestProviderSendsDerivedUpstreamUserAgent(t *testing.T) {
 	var gotUA string
 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotUA = r.Header.Get("User-Agent")
-		if r.Method != http.MethodGet || r.URL.Path != "/api/v1/organization/" {
+		if r.Method != http.MethodGet || r.URL.Path != "/api/v1/gateway/settings/" {
 			http.NotFound(w, r)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"id":"018f45c0-3cab-7b2f-a8f7-8a0b55a7ed00","name":"test-org","gateway_enabled":true}`))
+		_, _ = w.Write([]byte(`{"enabled":true}`))
 	}))
 	defer api.Close()
 

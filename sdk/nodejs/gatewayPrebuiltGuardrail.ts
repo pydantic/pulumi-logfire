@@ -69,6 +69,9 @@ export class GatewayPrebuiltGuardrail extends pulumi.CustomResource {
      * Template name.
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+     */
     declare public readonly sampleMessages: pulumi.Output<outputs.GatewayPrebuiltGuardrailSampleMessage[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -134,6 +137,9 @@ export interface GatewayPrebuiltGuardrailState {
      * Template name.
      */
     name?: pulumi.Input<string>;
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+     */
     sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayPrebuiltGuardrailSampleMessage>[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -149,6 +155,9 @@ export interface GatewayPrebuiltGuardrailState {
  * The set of arguments for constructing a GatewayPrebuiltGuardrail resource.
  */
 export interface GatewayPrebuiltGuardrailArgs {
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+     */
     sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayPrebuiltGuardrailSampleMessage>[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.

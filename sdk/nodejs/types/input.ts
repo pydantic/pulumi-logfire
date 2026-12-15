@@ -142,7 +142,7 @@ export interface GatewayEndpointRouting {
      */
     groupDefaults?: pulumi.Input<inputs.GatewayEndpointRoutingGroupDefaults>;
     /**
-     * Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+     * Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
      */
     groups: pulumi.Input<{[key: string]: pulumi.Input<inputs.GatewayEndpointRoutingGroups>}>;
     /**
@@ -535,4 +535,27 @@ export interface SloAlertsSlowChannelAssignment {
      * ID of a `logfire.Schedule`. The channel is notified only inside the schedule's windows. Omit it to notify the channel at all times.
      */
     scheduleId?: pulumi.Input<string>;
+}
+
+export interface TrustPolicyGateway {
+    /**
+     * Whether gateway responses are cached. Null inherits the project default.
+     */
+    cacheEnabled?: pulumi.Input<boolean>;
+    /**
+     * Maximum gateway spend in whole US dollars per day. Null means no limit.
+     */
+    spendingLimitDaily?: pulumi.Input<number>;
+    /**
+     * Maximum gateway spend in whole US dollars per month. Null means no limit.
+     */
+    spendingLimitMonthly?: pulumi.Input<number>;
+    /**
+     * Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+     */
+    spendingLimitTotal?: pulumi.Input<number>;
+    /**
+     * Maximum gateway spend in whole US dollars per week. Null means no limit.
+     */
+    spendingLimitWeekly?: pulumi.Input<number>;
 }

@@ -210,6 +210,17 @@
                     }
                 }
             },
+            "logfire_trust_policy": {
+                "current": "logfire:index/trustPolicy:TrustPolicy",
+                "fields": {
+                    "allowed_algorithms": {
+                        "maxItemsOne": false
+                    },
+                    "scopes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "logfire_write_token": {
                 "current": "logfire:index/writeToken:WriteToken"
             }

@@ -85,6 +85,9 @@ export class GatewayRegexGuardrail extends pulumi.CustomResource {
      * Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
      */
     declare public readonly pattern: pulumi.Output<string>;
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+     */
     declare public readonly sampleMessages: pulumi.Output<outputs.GatewayRegexGuardrailSampleMessage[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -156,6 +159,9 @@ export interface GatewayRegexGuardrailState {
      * Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
      */
     pattern?: pulumi.Input<string>;
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+     */
     sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -183,6 +189,9 @@ export interface GatewayRegexGuardrailArgs {
      * Regular expression that the Gateway matches against request messages. At most 1000 characters. Logfire refuses a pattern that the Gateway engine cannot compile.
      */
     pattern: pulumi.Input<string>;
+    /**
+     * Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 50 messages.
+     */
     sampleMessages?: pulumi.Input<pulumi.Input<inputs.GatewayRegexGuardrailSampleMessage>[]>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.

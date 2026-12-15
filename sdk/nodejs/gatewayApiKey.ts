@@ -55,6 +55,9 @@ export class GatewayApiKey extends pulumi.CustomResource {
         return obj['__pulumiType'] === GatewayApiKey.__pulumiType;
     }
 
+    /**
+     * False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+     */
     declare public /*out*/ readonly active: pulumi.Output<boolean>;
     /**
      * Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
@@ -161,6 +164,9 @@ export class GatewayApiKey extends pulumi.CustomResource {
  * Input properties used for looking up and filtering GatewayApiKey resources.
  */
 export interface GatewayApiKeyState {
+    /**
+     * False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
+     */
     active?: pulumi.Input<boolean>;
     /**
      * Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
