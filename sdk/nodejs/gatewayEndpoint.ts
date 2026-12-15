@@ -229,7 +229,7 @@ export class GatewayEndpoint extends pulumi.CustomResource {
      */
     declare public readonly providers: pulumi.Output<outputs.GatewayEndpointProvider[]>;
     /**
-     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
      */
     declare public readonly routing: pulumi.Output<outputs.GatewayEndpointRouting | undefined>;
     /**
@@ -291,7 +291,7 @@ export interface GatewayEndpointState {
      */
     providers?: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[]>;
     /**
-     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
      */
     routing?: pulumi.Input<inputs.GatewayEndpointRouting>;
     /**
@@ -313,7 +313,7 @@ export interface GatewayEndpointArgs {
      */
     providers: pulumi.Input<pulumi.Input<inputs.GatewayEndpointProvider>[]>;
     /**
-     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+     * Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
      */
     routing?: pulumi.Input<inputs.GatewayEndpointRouting>;
     /**

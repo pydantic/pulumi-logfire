@@ -30,7 +30,7 @@ class GatewayEndpointArgs:
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
-        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         """
         pulumi.set(__self__, "providers", providers)
         pulumi.set(__self__, "slug", slug)
@@ -79,7 +79,7 @@ class GatewayEndpointArgs:
     @pulumi.getter
     def routing(self) -> Optional[pulumi.Input['GatewayEndpointRoutingArgs']]:
         """
-        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         """
         return pulumi.get(self, "routing")
 
@@ -101,7 +101,7 @@ class _GatewayEndpointState:
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointProviderArgs']]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
-        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        :param pulumi.Input['GatewayEndpointRoutingArgs'] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         if created_at is not None:
@@ -155,7 +155,7 @@ class _GatewayEndpointState:
     @pulumi.getter
     def routing(self) -> Optional[pulumi.Input['GatewayEndpointRoutingArgs']]:
         """
-        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         """
         return pulumi.get(self, "routing")
 
@@ -371,7 +371,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
-        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         ...
@@ -622,7 +622,7 @@ class GatewayEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the endpoint was created.
         :param pulumi.Input[_builtins.str] description: Endpoint description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointProviderArgs', 'GatewayEndpointProviderArgsDict']]]] providers: Complete set of providers the endpoint routes to. A change replaces the whole set in one request. At least one provider must be active.
-        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        :param pulumi.Input[Union['GatewayEndpointRoutingArgs', 'GatewayEndpointRoutingArgsDict']] routing: Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         :param pulumi.Input[_builtins.str] slug: Organization-unique endpoint slug. Changing it replaces the endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -664,7 +664,7 @@ class GatewayEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def routing(self) -> pulumi.Output[Optional['outputs.GatewayEndpointRouting']]:
         """
-        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, configure your lifecycle settings to ignore changes to `routing`. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
+        Routing policy of the endpoint. Omit it for weighted routing by provider `priority` and `weight`. An omitted `routing` removes a policy that was made in the Logfire UI. To leave routing to the UI, pass `ignoreChanges: ["routing"]` as a resource option. Needs Logfire v2026-12-01.01 or newer. Currently in Early Access on Logfire Cloud (disabled on self-hosted instances).
         """
         return pulumi.get(self, "routing")
 
