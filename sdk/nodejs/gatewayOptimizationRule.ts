@@ -105,6 +105,9 @@ export class GatewayOptimizationRule extends pulumi.CustomResource {
      * When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
      */
     declare public readonly priority: pulumi.Output<number>;
+    /**
+     * `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+     */
     declare public /*out*/ readonly source: pulumi.Output<string>;
     /**
      * Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
@@ -218,6 +221,9 @@ export interface GatewayOptimizationRuleState {
      * When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
      */
     priority?: pulumi.Input<number>;
+    /**
+     * `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+     */
     source?: pulumi.Input<string>;
     /**
      * Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.

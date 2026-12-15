@@ -98,7 +98,7 @@ type Dashboard struct {
 
 	// Dashboard definition JSON payload.
 	Definition pulumi.StringOutput `pulumi:"definition"`
-	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 	ManagedAllowEdits pulumi.BoolPtrOutput `pulumi:"managedAllowEdits"`
 	// Dashboard display name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -149,7 +149,7 @@ func GetDashboard(ctx *pulumi.Context,
 type dashboardState struct {
 	// Dashboard definition JSON payload.
 	Definition *string `pulumi:"definition"`
-	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 	ManagedAllowEdits *bool `pulumi:"managedAllowEdits"`
 	// Dashboard display name.
 	Name *string `pulumi:"name"`
@@ -162,7 +162,7 @@ type dashboardState struct {
 type DashboardState struct {
 	// Dashboard definition JSON payload.
 	Definition pulumi.StringPtrInput
-	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 	ManagedAllowEdits pulumi.BoolPtrInput
 	// Dashboard display name.
 	Name pulumi.StringPtrInput
@@ -179,7 +179,7 @@ func (DashboardState) ElementType() reflect.Type {
 type dashboardArgs struct {
 	// Dashboard definition JSON payload.
 	Definition string `pulumi:"definition"`
-	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 	ManagedAllowEdits *bool `pulumi:"managedAllowEdits"`
 	// Dashboard display name.
 	Name *string `pulumi:"name"`
@@ -193,7 +193,7 @@ type dashboardArgs struct {
 type DashboardArgs struct {
 	// Dashboard definition JSON payload.
 	Definition pulumi.StringInput
-	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+	// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 	ManagedAllowEdits pulumi.BoolPtrInput
 	// Dashboard display name.
 	Name pulumi.StringPtrInput
@@ -295,7 +295,7 @@ func (o DashboardOutput) Definition() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.Definition }).(pulumi.StringOutput)
 }
 
-// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+// Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
 func (o DashboardOutput) ManagedAllowEdits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.BoolPtrOutput { return v.ManagedAllowEdits }).(pulumi.BoolPtrOutput)
 }

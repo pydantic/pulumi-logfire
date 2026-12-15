@@ -61,11 +61,13 @@ type GatewayPresidioGuardrail struct {
 	// What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
 	OnError pulumi.StringOutput `pulumi:"onError"`
 	// How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
-	Operator    GatewayPresidioGuardrailOperatorPtrOutput `pulumi:"operator"`
-	SampleTexts pulumi.StringArrayOutput                  `pulumi:"sampleTexts"`
+	Operator GatewayPresidioGuardrailOperatorPtrOutput `pulumi:"operator"`
+	// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+	SampleTexts pulumi.StringArrayOutput `pulumi:"sampleTexts"`
 	// Minimum Presidio confidence score, from 0 to 1, for a detection to count.
 	ScoreThreshold pulumi.Float64PtrOutput `pulumi:"scoreThreshold"`
-	Status         pulumi.StringOutput     `pulumi:"status"`
+	// Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+	Status pulumi.StringOutput `pulumi:"status"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets GatewayPresidioGuardrailTargetArrayOutput `pulumi:"targets"`
 }
@@ -132,11 +134,13 @@ type gatewayPresidioGuardrailState struct {
 	// What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
 	OnError *string `pulumi:"onError"`
 	// How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
-	Operator    *GatewayPresidioGuardrailOperator `pulumi:"operator"`
-	SampleTexts []string                          `pulumi:"sampleTexts"`
+	Operator *GatewayPresidioGuardrailOperator `pulumi:"operator"`
+	// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+	SampleTexts []string `pulumi:"sampleTexts"`
 	// Minimum Presidio confidence score, from 0 to 1, for a detection to count.
 	ScoreThreshold *float64 `pulumi:"scoreThreshold"`
-	Status         *string  `pulumi:"status"`
+	// Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+	Status *string `pulumi:"status"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets []GatewayPresidioGuardrailTarget `pulumi:"targets"`
 }
@@ -159,11 +163,13 @@ type GatewayPresidioGuardrailState struct {
 	// What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
 	OnError pulumi.StringPtrInput
 	// How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
-	Operator    GatewayPresidioGuardrailOperatorPtrInput
+	Operator GatewayPresidioGuardrailOperatorPtrInput
+	// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
 	SampleTexts pulumi.StringArrayInput
 	// Minimum Presidio confidence score, from 0 to 1, for a detection to count.
 	ScoreThreshold pulumi.Float64PtrInput
-	Status         pulumi.StringPtrInput
+	// Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+	Status pulumi.StringPtrInput
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
 	Targets GatewayPresidioGuardrailTargetArrayInput
 }
@@ -186,8 +192,9 @@ type gatewayPresidioGuardrailArgs struct {
 	// What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
 	OnError string `pulumi:"onError"`
 	// How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
-	Operator    *GatewayPresidioGuardrailOperator `pulumi:"operator"`
-	SampleTexts []string                          `pulumi:"sampleTexts"`
+	Operator *GatewayPresidioGuardrailOperator `pulumi:"operator"`
+	// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+	SampleTexts []string `pulumi:"sampleTexts"`
 	// Minimum Presidio confidence score, from 0 to 1, for a detection to count.
 	ScoreThreshold *float64 `pulumi:"scoreThreshold"`
 	// Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -209,7 +216,8 @@ type GatewayPresidioGuardrailArgs struct {
 	// What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
 	OnError pulumi.StringInput
 	// How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
-	Operator    GatewayPresidioGuardrailOperatorPtrInput
+	Operator GatewayPresidioGuardrailOperatorPtrInput
+	// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
 	SampleTexts pulumi.StringArrayInput
 	// Minimum Presidio confidence score, from 0 to 1, for a detection to count.
 	ScoreThreshold pulumi.Float64PtrInput
@@ -349,6 +357,7 @@ func (o GatewayPresidioGuardrailOutput) Operator() GatewayPresidioGuardrailOpera
 	return o.ApplyT(func(v *GatewayPresidioGuardrail) GatewayPresidioGuardrailOperatorPtrOutput { return v.Operator }).(GatewayPresidioGuardrailOperatorPtrOutput)
 }
 
+// Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
 func (o GatewayPresidioGuardrailOutput) SampleTexts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GatewayPresidioGuardrail) pulumi.StringArrayOutput { return v.SampleTexts }).(pulumi.StringArrayOutput)
 }
@@ -358,6 +367,7 @@ func (o GatewayPresidioGuardrailOutput) ScoreThreshold() pulumi.Float64PtrOutput
 	return o.ApplyT(func(v *GatewayPresidioGuardrail) pulumi.Float64PtrOutput { return v.ScoreThreshold }).(pulumi.Float64PtrOutput)
 }
 
+// Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
 func (o GatewayPresidioGuardrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayPresidioGuardrail) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

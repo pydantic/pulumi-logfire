@@ -28,6 +28,7 @@ class GatewayProviderArgs:
                  require_pricing: Optional[pulumi.Input[_builtins.bool]] = None):
         """
         The set of arguments for constructing a GatewayProvider resource.
+        :param pulumi.Input[_builtins.str] api_key: Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
         :param pulumi.Input[_builtins.str] slug: Organization-unique provider slug. Changing it replaces the provider.
         :param pulumi.Input[_builtins.str] vendor: Upstream vendor: openai, anthropic, azure, bedrock, doubleword, google-vertex, groq, huggingface, or mistral. Changing it replaces the provider.
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
@@ -50,6 +51,9 @@ class GatewayProviderArgs:
     @_builtins.property
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+        """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
@@ -142,6 +146,7 @@ class _GatewayProviderState:
                  vendor: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GatewayProvider resources.
+        :param pulumi.Input[_builtins.str] api_key: Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] bedrock_region: AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the provider was created.
@@ -170,6 +175,9 @@ class _GatewayProviderState:
     @_builtins.property
     @pulumi.getter(name="apiKey")
     def api_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+        """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
@@ -320,6 +328,7 @@ class GatewayProvider(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] api_key: Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] bedrock_region: AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] endpoint: Upstream endpoint URL, for example https://my-resource.openai.azure.com or https://us-central1-aiplatform.googleapis.com. Required only for azure and google-vertex; can be updated in place.
@@ -448,6 +457,7 @@ class GatewayProvider(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] api_key: Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
         :param pulumi.Input[_builtins.str] bedrock_api: Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] bedrock_region: AWS region used to derive the Bedrock endpoint, for example us-east-1. Required only for bedrock; can be updated in place.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the provider was created.
@@ -473,6 +483,9 @@ class GatewayProvider(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Output[_builtins.str]:
+        """
+        Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
+        """
         return pulumi.get(self, "api_key")
 
     @_builtins.property

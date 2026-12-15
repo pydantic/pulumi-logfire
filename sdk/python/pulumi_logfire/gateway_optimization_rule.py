@@ -229,6 +229,7 @@ class _GatewayOptimizationRuleState:
         :param pulumi.Input[_builtins.str] message_role: Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         :param pulumi.Input[_builtins.str] name: Organization-unique rule name, at most 2,048 bytes in UTF-8.
         :param pulumi.Input[_builtins.int] priority: When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
+        :param pulumi.Input[_builtins.str] source: `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayOptimizationRuleTargetArgs']]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         :param pulumi.Input[_builtins.str] template_slug: Catalog template of a `builtin` rule. Null for a `user` rule.
         :param pulumi.Input[_builtins.str] trigger_pattern: Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
@@ -385,6 +386,9 @@ class _GatewayOptimizationRuleState:
     @_builtins.property
     @pulumi.getter
     def source(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+        """
         return pulumi.get(self, "source")
 
     @source.setter
@@ -622,6 +626,7 @@ class GatewayOptimizationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] message_role: Message that the instruction is appended to. `system` appends to the system prompt and creates one if the request has none. `user` appends to the final user turn, and the Gateway skips the rule for a request without one. Defaults to `system`.
         :param pulumi.Input[_builtins.str] name: Organization-unique rule name, at most 2,048 bytes in UTF-8.
         :param pulumi.Input[_builtins.int] priority: When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
+        :param pulumi.Input[_builtins.str] source: `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayOptimizationRuleTargetArgs', 'GatewayOptimizationRuleTargetArgsDict']]]] targets: Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
         :param pulumi.Input[_builtins.str] template_slug: Catalog template of a `builtin` rule. Null for a `user` rule.
         :param pulumi.Input[_builtins.str] trigger_pattern: Regular expression that the request must match for the rule to apply. Omit it to apply the rule to every matching request. Logfire checks that the Gateway can run the pattern.
@@ -729,6 +734,9 @@ class GatewayOptimizationRule(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def source(self) -> pulumi.Output[_builtins.str]:
+        """
+        `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+        """
         return pulumi.get(self, "source")
 
     @_builtins.property

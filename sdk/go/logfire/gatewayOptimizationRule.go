@@ -63,8 +63,9 @@ type GatewayOptimizationRule struct {
 	// Organization-unique rule name, at most 2,048 bytes in UTF-8.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
-	Priority pulumi.IntOutput    `pulumi:"priority"`
-	Source   pulumi.StringOutput `pulumi:"source"`
+	Priority pulumi.IntOutput `pulumi:"priority"`
+	// `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+	Source pulumi.StringOutput `pulumi:"source"`
 	// Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
 	Targets GatewayOptimizationRuleTargetArrayOutput `pulumi:"targets"`
 	// Catalog template of a `builtin` rule. Null for a `user` rule.
@@ -128,8 +129,9 @@ type gatewayOptimizationRuleState struct {
 	// Organization-unique rule name, at most 2,048 bytes in UTF-8.
 	Name *string `pulumi:"name"`
 	// When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
-	Priority *int    `pulumi:"priority"`
-	Source   *string `pulumi:"source"`
+	Priority *int `pulumi:"priority"`
+	// `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+	Source *string `pulumi:"source"`
 	// Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
 	Targets []GatewayOptimizationRuleTarget `pulumi:"targets"`
 	// Catalog template of a `builtin` rule. Null for a `user` rule.
@@ -159,7 +161,8 @@ type GatewayOptimizationRuleState struct {
 	Name pulumi.StringPtrInput
 	// When targets are equally specific, the Gateway applies rules with a higher priority first. Defaults to 100.
 	Priority pulumi.IntPtrInput
-	Source   pulumi.StringPtrInput
+	// `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
+	Source pulumi.StringPtrInput
 	// Complete set of request selectors that the rule applies to, at most 100. A change replaces the whole set. A rule without targets applies to no request. Defaults to an empty set. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows the change.
 	Targets GatewayOptimizationRuleTargetArrayInput
 	// Catalog template of a `builtin` rule. Null for a `user` rule.
@@ -360,6 +363,7 @@ func (o GatewayOptimizationRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *GatewayOptimizationRule) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
+// `user` for a rule created through the provider, the API, or the editor. `builtin` for a rule installed from the Logfire catalog.
 func (o GatewayOptimizationRuleOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayOptimizationRule) pulumi.StringOutput { return v.Source }).(pulumi.StringOutput)
 }

@@ -56,6 +56,7 @@ import (
 type GatewayProvider struct {
 	pulumi.CustomResourceState
 
+	// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 	ApiKey pulumi.StringOutput `pulumi:"apiKey"`
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
 	BedrockApi pulumi.StringPtrOutput `pulumi:"bedrockApi"`
@@ -119,6 +120,7 @@ func GetGatewayProvider(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GatewayProvider resources.
 type gatewayProviderState struct {
+	// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 	ApiKey *string `pulumi:"apiKey"`
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
 	BedrockApi *string `pulumi:"bedrockApi"`
@@ -137,6 +139,7 @@ type gatewayProviderState struct {
 }
 
 type GatewayProviderState struct {
+	// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 	ApiKey pulumi.StringPtrInput
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
 	BedrockApi pulumi.StringPtrInput
@@ -159,6 +162,7 @@ func (GatewayProviderState) ElementType() reflect.Type {
 }
 
 type gatewayProviderArgs struct {
+	// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 	ApiKey string `pulumi:"apiKey"`
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
 	BedrockApi *string `pulumi:"bedrockApi"`
@@ -176,6 +180,7 @@ type gatewayProviderArgs struct {
 
 // The set of arguments for constructing a GatewayProvider resource.
 type GatewayProviderArgs struct {
+	// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 	ApiKey pulumi.StringInput
 	// Bedrock API variant: runtime or mantle. Required only for bedrock; can be updated in place.
 	BedrockApi pulumi.StringPtrInput
@@ -278,6 +283,7 @@ func (o GatewayProviderOutput) ToGatewayProviderOutputWithContext(ctx context.Co
 	return o
 }
 
+// Upstream API key. For google-vertex, the service account key JSON. Changing it rotates the credential in place. Logfire never returns this value; the provider retains it in state. External credential changes cannot be detected. After import, the next apply sets the configured key.
 func (o GatewayProviderOutput) ApiKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayProvider) pulumi.StringOutput { return v.ApiKey }).(pulumi.StringOutput)
 }

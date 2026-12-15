@@ -43,6 +43,7 @@ class SloArgs:
         :param pulumi.Input[_builtins.str] scope_value: The service name (`scope_kind = "service"`) or provider slug like `openai` (`scope_kind = "provider"`). Changing it forces a new SLO.
         :param pulumi.Input[_builtins.str] target_percent: Target percentage as a decimal string, exclusively between 0 and 100 (e.g. `"99.9"`).
         :param pulumi.Input[_builtins.str] total_query: SQL boolean expression selecting all events counted by the SLO.
+        :param pulumi.Input['SloAlertsArgs'] alerts: The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
         :param pulumi.Input[_builtins.str] bad_query: SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         :param pulumi.Input[_builtins.str] comparison: For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         :param pulumi.Input[_builtins.str] description: SLO description.
@@ -142,6 +143,9 @@ class SloArgs:
     @_builtins.property
     @pulumi.getter
     def alerts(self) -> Optional[pulumi.Input['SloAlertsArgs']]:
+        """
+        The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+        """
         return pulumi.get(self, "alerts")
 
     @alerts.setter
@@ -277,6 +281,7 @@ class _SloState:
                  total_query: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Slo resources.
+        :param pulumi.Input['SloAlertsArgs'] alerts: The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
         :param pulumi.Input[_builtins.str] bad_query: SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         :param pulumi.Input[_builtins.str] comparison: For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         :param pulumi.Input[_builtins.str] description: SLO description.
@@ -326,6 +331,9 @@ class _SloState:
     @_builtins.property
     @pulumi.getter
     def alerts(self) -> Optional[pulumi.Input['SloAlertsArgs']]:
+        """
+        The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+        """
         return pulumi.get(self, "alerts")
 
     @alerts.setter
@@ -710,6 +718,7 @@ class Slo(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['SloAlertsArgs', 'SloAlertsArgsDict']] alerts: The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
         :param pulumi.Input[_builtins.str] bad_query: SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         :param pulumi.Input[_builtins.str] comparison: For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         :param pulumi.Input[_builtins.str] description: SLO description.
@@ -1012,6 +1021,7 @@ class Slo(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['SloAlertsArgs', 'SloAlertsArgsDict']] alerts: The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
         :param pulumi.Input[_builtins.str] bad_query: SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metric_aggregation = "histogram_threshold"`, which uses `threshold` and `comparison` instead.
         :param pulumi.Input[_builtins.str] comparison: For `metric_aggregation = "histogram_threshold"`: the good side of the `threshold`. `less_than` (good is below the threshold, the latency case) or `greater_than`. Required for that mode, and must be omitted otherwise.
         :param pulumi.Input[_builtins.str] description: SLO description.
@@ -1051,6 +1061,9 @@ class Slo(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def alerts(self) -> pulumi.Output['outputs.SloAlerts']:
+        """
+        The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channel_assignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channel_assignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
+        """
         return pulumi.get(self, "alerts")
 
     @_builtins.property

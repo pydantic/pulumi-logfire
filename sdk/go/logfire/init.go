@@ -67,6 +67,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Schedule{}
 	case "logfire:index/slo:Slo":
 		r = &Slo{}
+	case "logfire:index/trustPolicy:TrustPolicy":
+		r = &TrustPolicy{}
 	case "logfire:index/writeToken:WriteToken":
 		r = &WriteToken{}
 	default:
@@ -213,6 +215,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"logfire",
 		"index/slo",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"logfire",
+		"index/trustPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

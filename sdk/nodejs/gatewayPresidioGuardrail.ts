@@ -101,11 +101,17 @@ export class GatewayPresidioGuardrail extends pulumi.CustomResource {
      * How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
      */
     declare public readonly operator: pulumi.Output<outputs.GatewayPresidioGuardrailOperator | undefined>;
+    /**
+     * Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+     */
     declare public readonly sampleTexts: pulumi.Output<string[]>;
     /**
      * Minimum Presidio confidence score, from 0 to 1, for a detection to count.
      */
     declare public readonly scoreThreshold: pulumi.Output<number | undefined>;
+    /**
+     * Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+     */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -214,11 +220,17 @@ export interface GatewayPresidioGuardrailState {
      * How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
      */
     operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator>;
+    /**
+     * Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+     */
     sampleTexts?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * Minimum Presidio confidence score, from 0 to 1, for a detection to count.
      */
     scoreThreshold?: pulumi.Input<number>;
+    /**
+     * Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+     */
     status?: pulumi.Input<string>;
     /**
      * Complete set of targets. A change replaces the whole set in one request. A target without `endpointSlug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
@@ -258,6 +270,9 @@ export interface GatewayPresidioGuardrailArgs {
      * How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
      */
     operator?: pulumi.Input<inputs.GatewayPresidioGuardrailOperator>;
+    /**
+     * Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+     */
     sampleTexts?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * Minimum Presidio confidence score, from 0 to 1, for a detection to count.

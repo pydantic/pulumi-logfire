@@ -28,6 +28,7 @@ class GatewayPrebuiltGuardrailArgs:
         The set of arguments for constructing a GatewayPrebuiltGuardrail resource.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
         """
         pulumi.set(__self__, "targets", targets)
         pulumi.set(__self__, "template_slug", template_slug)
@@ -61,6 +62,9 @@ class GatewayPrebuiltGuardrailArgs:
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
@@ -82,6 +86,7 @@ class _GatewayPrebuiltGuardrailState:
         :param pulumi.Input[_builtins.str] category: Template category.
         :param pulumi.Input[_builtins.str] description: Template description.
         :param pulumi.Input[_builtins.str] name: Template name.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
@@ -137,6 +142,9 @@ class _GatewayPrebuiltGuardrailState:
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['GatewayPrebuiltGuardrailSampleMessageArgs']]]]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @sample_messages.setter
@@ -203,6 +211,7 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict']]]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
@@ -298,6 +307,7 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] category: Template category.
         :param pulumi.Input[_builtins.str] description: Template description.
         :param pulumi.Input[_builtins.str] name: Template name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailSampleMessageArgs', 'GatewayPrebuiltGuardrailSampleMessageArgsDict']]]] sample_messages: Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPrebuiltGuardrailTargetArgs', 'GatewayPrebuiltGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         :param pulumi.Input[_builtins.str] template_slug: Slug of the Logfire guardrail template. Logfire validates the slug. Changing it replaces the resource.
         """
@@ -340,6 +350,9 @@ class GatewayPrebuiltGuardrail(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="sampleMessages")
     def sample_messages(self) -> pulumi.Output[Sequence['outputs.GatewayPrebuiltGuardrailSampleMessage']]:
+        """
+        Sample messages that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 messages.
+        """
         return pulumi.get(self, "sample_messages")
 
     @_builtins.property

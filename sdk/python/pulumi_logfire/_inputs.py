@@ -79,6 +79,8 @@ __all__ = [
     'SloAlertsSlowArgsDict',
     'SloAlertsSlowChannelAssignmentArgs',
     'SloAlertsSlowChannelAssignmentArgsDict',
+    'TrustPolicyGatewayArgs',
+    'TrustPolicyGatewayArgsDict',
 ]
 
 MYPY = False
@@ -680,7 +682,7 @@ if not MYPY:
     class GatewayEndpointRoutingArgsDict(TypedDict):
         groups: pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgsDict']]]
         """
-        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
         """
         strategy: pulumi.Input[_builtins.str]
         """
@@ -715,7 +717,7 @@ class GatewayEndpointRoutingArgs:
                  group_defaults: Optional[pulumi.Input['GatewayEndpointRoutingGroupDefaultsArgs']] = None,
                  rules: Optional[pulumi.Input[Sequence[pulumi.Input['GatewayEndpointRoutingRuleArgs']]]] = None):
         """
-        :param pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]] groups: Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        :param pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]] groups: Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
         :param pulumi.Input[_builtins.str] strategy: Routing strategy. The only value is `smart`, which routes by CEL rules.
         :param pulumi.Input[_builtins.str] default: Key of `groups` that serves a request that no rule matches. Omit it to let the endpoint providers serve such a request by `priority` and `weight`.
         :param pulumi.Input[_builtins.bool] expose_decision: Whether each routed response carries the `pydantic-ai-gateway-routing` header, which names the strategy, rule, group, and reason. Every key holder on the endpoint can read it. Defaults to `false`.
@@ -737,7 +739,7 @@ class GatewayEndpointRoutingArgs:
     @pulumi.getter
     def groups(self) -> pulumi.Input[Mapping[str, pulumi.Input['GatewayEndpointRoutingGroupsArgs']]]:
         """
-        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and Pulumi keeps it while `routing` stays unchanged.
+        Target groups by group ID. A group ID starts with a lowercase letter and has at most 64 lowercase letters, digits, underscores, or hyphens. A changed policy has at most 16 groups. A policy that an older Logfire editor saved can read as more groups, and the provider keeps it while `routing` stays unchanged.
         """
         return pulumi.get(self, "groups")
 
@@ -2606,5 +2608,117 @@ class SloAlertsSlowChannelAssignmentArgs:
     @schedule_id.setter
     def schedule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "schedule_id", value)
+
+
+if not MYPY:
+    class TrustPolicyGatewayArgsDict(TypedDict):
+        cache_enabled: NotRequired[pulumi.Input[_builtins.bool]]
+        """
+        Whether gateway responses are cached. Null inherits the project default.
+        """
+        spending_limit_daily: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Maximum gateway spend in whole US dollars per day. Null means no limit.
+        """
+        spending_limit_monthly: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Maximum gateway spend in whole US dollars per month. Null means no limit.
+        """
+        spending_limit_total: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+        """
+        spending_limit_weekly: NotRequired[pulumi.Input[_builtins.int]]
+        """
+        Maximum gateway spend in whole US dollars per week. Null means no limit.
+        """
+elif False:
+    TrustPolicyGatewayArgsDict: TypeAlias = Mapping[str, Any]
+
+@pulumi.input_type
+class TrustPolicyGatewayArgs:
+    def __init__(__self__, *,
+                 cache_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 spending_limit_daily: Optional[pulumi.Input[_builtins.int]] = None,
+                 spending_limit_monthly: Optional[pulumi.Input[_builtins.int]] = None,
+                 spending_limit_total: Optional[pulumi.Input[_builtins.int]] = None,
+                 spending_limit_weekly: Optional[pulumi.Input[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] cache_enabled: Whether gateway responses are cached. Null inherits the project default.
+        :param pulumi.Input[_builtins.int] spending_limit_daily: Maximum gateway spend in whole US dollars per day. Null means no limit.
+        :param pulumi.Input[_builtins.int] spending_limit_monthly: Maximum gateway spend in whole US dollars per month. Null means no limit.
+        :param pulumi.Input[_builtins.int] spending_limit_total: Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+        :param pulumi.Input[_builtins.int] spending_limit_weekly: Maximum gateway spend in whole US dollars per week. Null means no limit.
+        """
+        if cache_enabled is not None:
+            pulumi.set(__self__, "cache_enabled", cache_enabled)
+        if spending_limit_daily is not None:
+            pulumi.set(__self__, "spending_limit_daily", spending_limit_daily)
+        if spending_limit_monthly is not None:
+            pulumi.set(__self__, "spending_limit_monthly", spending_limit_monthly)
+        if spending_limit_total is not None:
+            pulumi.set(__self__, "spending_limit_total", spending_limit_total)
+        if spending_limit_weekly is not None:
+            pulumi.set(__self__, "spending_limit_weekly", spending_limit_weekly)
+
+    @_builtins.property
+    @pulumi.getter(name="cacheEnabled")
+    def cache_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether gateway responses are cached. Null inherits the project default.
+        """
+        return pulumi.get(self, "cache_enabled")
+
+    @cache_enabled.setter
+    def cache_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "cache_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spendingLimitDaily")
+    def spending_limit_daily(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Maximum gateway spend in whole US dollars per day. Null means no limit.
+        """
+        return pulumi.get(self, "spending_limit_daily")
+
+    @spending_limit_daily.setter
+    def spending_limit_daily(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "spending_limit_daily", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spendingLimitMonthly")
+    def spending_limit_monthly(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Maximum gateway spend in whole US dollars per month. Null means no limit.
+        """
+        return pulumi.get(self, "spending_limit_monthly")
+
+    @spending_limit_monthly.setter
+    def spending_limit_monthly(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "spending_limit_monthly", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spendingLimitTotal")
+    def spending_limit_total(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Maximum lifetime gateway spend in whole US dollars. Null means no limit.
+        """
+        return pulumi.get(self, "spending_limit_total")
+
+    @spending_limit_total.setter
+    def spending_limit_total(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "spending_limit_total", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spendingLimitWeekly")
+    def spending_limit_weekly(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Maximum gateway spend in whole US dollars per week. Null means no limit.
+        """
+        return pulumi.get(self, "spending_limit_weekly")
+
+    @spending_limit_weekly.setter
+    def spending_limit_weekly(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "spending_limit_weekly", value)
 
 

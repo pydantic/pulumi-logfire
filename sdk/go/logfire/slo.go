@@ -281,6 +281,7 @@ import (
 type Slo struct {
 	pulumi.CustomResourceState
 
+	// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 	Alerts SloAlertsOutput `pulumi:"alerts"`
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
 	BadQuery pulumi.StringPtrOutput `pulumi:"badQuery"`
@@ -357,6 +358,7 @@ func GetSlo(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Slo resources.
 type sloState struct {
+	// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 	Alerts *SloAlerts `pulumi:"alerts"`
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
 	BadQuery *string `pulumi:"badQuery"`
@@ -389,6 +391,7 @@ type sloState struct {
 }
 
 type SloState struct {
+	// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 	Alerts SloAlertsPtrInput
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
 	BadQuery pulumi.StringPtrInput
@@ -425,6 +428,7 @@ func (SloState) ElementType() reflect.Type {
 }
 
 type sloArgs struct {
+	// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 	Alerts *SloAlerts `pulumi:"alerts"`
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
 	BadQuery *string `pulumi:"badQuery"`
@@ -458,6 +462,7 @@ type sloArgs struct {
 
 // The set of arguments for constructing a Slo resource.
 type SloArgs struct {
+	// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 	Alerts SloAlertsPtrInput
 	// SQL boolean expression selecting the bad events counted by the SLO. Required for every mode except `metricAggregation = "histogramThreshold"`, which uses `threshold` and `comparison` instead.
 	BadQuery pulumi.StringPtrInput
@@ -576,6 +581,7 @@ func (o SloOutput) ToSloOutputWithContext(ctx context.Context) SloOutput {
 	return o
 }
 
+// The SLO's burn-rate alerts, one per tier: `fast` and `medium` (severity `page`) and `slow` (severity `ticket`). Each alert exists as long as the SLO does. Configure `channelAssignments` on the tiers whose delivery the provider should manage. A tier that is not configured is not sent and not managed: the provider reports its current channels and never changes them. Setting `channelAssignments` needs Logfire v2026-09-23.01 or newer. An older release does not apply them, so the provider fails the apply with an error. `alerts` is null when the Logfire release does not return the SLO's alerts.
 func (o SloOutput) Alerts() SloAlertsOutput {
 	return o.ApplyT(func(v *Slo) SloAlertsOutput { return v.Alerts }).(SloAlertsOutput)
 }

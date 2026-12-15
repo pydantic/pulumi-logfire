@@ -29,6 +29,7 @@ class GatewayGuardrailConnectionArgs:
         The set of arguments for constructing a GatewayGuardrailConnection resource.
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Gateway uses the connection. Defaults to true.
         :param pulumi.Input[_builtins.str] name: Organization-unique connection name. At most 255 characters.
         :param pulumi.Input[_builtins.int] timeout_ms: Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
@@ -72,6 +73,9 @@ class GatewayGuardrailConnectionArgs:
     @_builtins.property
     @pulumi.getter(name="bearerToken")
     def bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
+        """
         return pulumi.get(self, "bearer_token")
 
     @bearer_token.setter
@@ -130,6 +134,7 @@ class _GatewayGuardrailConnectionState:
         Input properties used for looking up and filtering GatewayGuardrailConnection resources.
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the connection was created.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Gateway uses the connection. Defaults to true.
         :param pulumi.Input[_builtins.int] guardrail_count: Number of Presidio guardrails that use the connection.
@@ -180,6 +185,9 @@ class _GatewayGuardrailConnectionState:
     @_builtins.property
     @pulumi.getter(name="bearerToken")
     def bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
+        """
         return pulumi.get(self, "bearer_token")
 
     @bearer_token.setter
@@ -301,6 +309,7 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Gateway uses the connection. Defaults to true.
         :param pulumi.Input[_builtins.str] name: Organization-unique connection name. At most 255 characters.
         :param pulumi.Input[_builtins.int] timeout_ms: Timeout of one Presidio request, in milliseconds, from 100 to 10000. Defaults to 2000.
@@ -417,6 +426,7 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_type: Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
         :param pulumi.Input[_builtins.str] base_url: Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearer_token`, because Logfire never sends a stored token to a new address.
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
         :param pulumi.Input[_builtins.str] created_at: Timestamp when the connection was created.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Gateway uses the connection. Defaults to true.
         :param pulumi.Input[_builtins.int] guardrail_count: Number of Presidio guardrails that use the connection.
@@ -456,6 +466,9 @@ class GatewayGuardrailConnection(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="bearerToken")
     def bearer_token(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Bearer token for Presidio. Required when `auth_type` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
+        """
         return pulumi.get(self, "bearer_token")
 
     @_builtins.property

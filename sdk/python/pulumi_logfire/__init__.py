@@ -31,6 +31,7 @@ from .provider import *
 from .read_token import *
 from .schedule import *
 from .slo import *
+from .trust_policy import *
 from .write_token import *
 from ._inputs import *
 from . import outputs
@@ -227,6 +228,14 @@ _utilities.register(
   "fqn": "pulumi_logfire",
   "classes": {
    "logfire:index/slo:Slo": "Slo"
+  }
+ },
+ {
+  "pkg": "logfire",
+  "mod": "index/trustPolicy",
+  "fqn": "pulumi_logfire",
+  "classes": {
+   "logfire:index/trustPolicy:TrustPolicy": "TrustPolicy"
   }
  },
  {

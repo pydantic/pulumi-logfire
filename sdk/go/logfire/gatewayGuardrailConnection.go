@@ -53,7 +53,8 @@ type GatewayGuardrailConnection struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType pulumi.StringOutput `pulumi:"authType"`
 	// Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
-	BaseUrl     pulumi.StringOutput    `pulumi:"baseUrl"`
+	BaseUrl pulumi.StringOutput `pulumi:"baseUrl"`
+	// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 	BearerToken pulumi.StringPtrOutput `pulumi:"bearerToken"`
 	// Timestamp when the connection was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -110,7 +111,8 @@ type gatewayGuardrailConnectionState struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType *string `pulumi:"authType"`
 	// Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
-	BaseUrl     *string `pulumi:"baseUrl"`
+	BaseUrl *string `pulumi:"baseUrl"`
+	// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 	BearerToken *string `pulumi:"bearerToken"`
 	// Timestamp when the connection was created.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -128,7 +130,8 @@ type GatewayGuardrailConnectionState struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType pulumi.StringPtrInput
 	// Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
-	BaseUrl     pulumi.StringPtrInput
+	BaseUrl pulumi.StringPtrInput
+	// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 	BearerToken pulumi.StringPtrInput
 	// Timestamp when the connection was created.
 	CreatedAt pulumi.StringPtrInput
@@ -150,7 +153,8 @@ type gatewayGuardrailConnectionArgs struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType *string `pulumi:"authType"`
 	// Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
-	BaseUrl     string  `pulumi:"baseUrl"`
+	BaseUrl string `pulumi:"baseUrl"`
+	// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 	BearerToken *string `pulumi:"bearerToken"`
 	// Whether the Gateway uses the connection. Defaults to true.
 	Enabled *bool `pulumi:"enabled"`
@@ -165,7 +169,8 @@ type GatewayGuardrailConnectionArgs struct {
 	// Authentication that Logfire sends to Presidio: `none` or `bearer`. Defaults to `none`.
 	AuthType pulumi.StringPtrInput
 	// Root URL of the Presidio service, for example `https://presidio.example.com`. Logfire Cloud accepts only public HTTPS addresses. A self-hosted instance also accepts HTTP and private addresses. A change resends `bearerToken`, because Logfire never sends a stored token to a new address.
-	BaseUrl     pulumi.StringInput
+	BaseUrl pulumi.StringInput
+	// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 	BearerToken pulumi.StringPtrInput
 	// Whether the Gateway uses the connection. Defaults to true.
 	Enabled pulumi.BoolPtrInput
@@ -272,6 +277,7 @@ func (o GatewayGuardrailConnectionOutput) BaseUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayGuardrailConnection) pulumi.StringOutput { return v.BaseUrl }).(pulumi.StringOutput)
 }
 
+// Bearer token for Presidio. Required when `authType` is `bearer`, and not allowed otherwise. Changing it rotates the token in place. Logfire never returns this value; the provider retains it in state. External token changes cannot be detected. After import, the next apply sets the configured token.
 func (o GatewayGuardrailConnectionOutput) BearerToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayGuardrailConnection) pulumi.StringPtrOutput { return v.BearerToken }).(pulumi.StringPtrOutput)
 }

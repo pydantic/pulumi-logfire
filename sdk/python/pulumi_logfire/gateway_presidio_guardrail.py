@@ -41,6 +41,7 @@ class GatewayPresidioGuardrailArgs:
         :param pulumi.Input[_builtins.str] description: Guardrail description.
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input['GatewayPresidioGuardrailOperatorArgs'] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sample_texts: Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
         """
         pulumi.set(__self__, "connection_id", connection_id)
@@ -158,6 +159,9 @@ class GatewayPresidioGuardrailArgs:
     @_builtins.property
     @pulumi.getter(name="sampleTexts")
     def sample_texts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+        """
         return pulumi.get(self, "sample_texts")
 
     @sample_texts.setter
@@ -204,7 +208,9 @@ class _GatewayPresidioGuardrailState:
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] on_error: What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
         :param pulumi.Input['GatewayPresidioGuardrailOperatorArgs'] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sample_texts: Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
+        :param pulumi.Input[_builtins.str] status: Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayPresidioGuardrailTargetArgs']]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         if connection_id is not None:
@@ -345,6 +351,9 @@ class _GatewayPresidioGuardrailState:
     @_builtins.property
     @pulumi.getter(name="sampleTexts")
     def sample_texts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+        """
         return pulumi.get(self, "sample_texts")
 
     @sample_texts.setter
@@ -366,6 +375,9 @@ class _GatewayPresidioGuardrailState:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+        """
         return pulumi.get(self, "status")
 
     @status.setter
@@ -442,6 +454,7 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] on_error: What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
         :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sample_texts: Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
@@ -578,7 +591,9 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Organization-unique guardrail name. At most 255 characters.
         :param pulumi.Input[_builtins.str] on_error: What the Gateway does when Presidio fails or times out: `allow` passes the request through, and `block` refuses it.
         :param pulumi.Input[Union['GatewayPresidioGuardrailOperatorArgs', 'GatewayPresidioGuardrailOperatorArgsDict']] operator: How Presidio anonymizes a detected entity when the action is `redact`. If you omit it, Presidio replaces the entity with its type name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sample_texts: Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum Presidio confidence score, from 0 to 1, for a detection to count.
+        :param pulumi.Input[_builtins.str] status: Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayPresidioGuardrailTargetArgs', 'GatewayPresidioGuardrailTargetArgsDict']]]] targets: Complete set of targets. A change replaces the whole set in one request. A target without `endpoint_slug` has the type `all`. It applies to every endpoint and cannot be combined with other targets. If an endpoint is deleted, Logfire deletes its targets, and the next plan shows them as a change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -675,6 +690,9 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="sampleTexts")
     def sample_texts(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Sample texts that the Logfire UI shows in the guardrail editor. They do not change what the Gateway enforces. If you omit this attribute, the provider keeps the samples stored in Logfire, including samples set in the UI. Set it to `[]` to remove them. At most 20 texts of at most 4000 characters each.
+        """
         return pulumi.get(self, "sample_texts")
 
     @_builtins.property
@@ -688,6 +706,9 @@ class GatewayPresidioGuardrail(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Whether the Gateway runs the guardrail: `active`, `inactive`, or `error`. It can change outside the provider, for example when the connection is disabled.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property

@@ -128,6 +128,11 @@ export type Slo = import("./slo").Slo;
 export const Slo: typeof import("./slo").Slo = null as any;
 utilities.lazyLoad(exports, ["Slo"], () => require("./slo"));
 
+export { TrustPolicyArgs, TrustPolicyState } from "./trustPolicy";
+export type TrustPolicy = import("./trustPolicy").TrustPolicy;
+export const TrustPolicy: typeof import("./trustPolicy").TrustPolicy = null as any;
+utilities.lazyLoad(exports, ["TrustPolicy"], () => require("./trustPolicy"));
+
 export { WriteTokenArgs, WriteTokenState } from "./writeToken";
 export type WriteToken = import("./writeToken").WriteToken;
 export const WriteToken: typeof import("./writeToken").WriteToken = null as any;
@@ -193,6 +198,8 @@ const _module = {
                 return new Schedule(name, <any>undefined, { urn })
             case "logfire:index/slo:Slo":
                 return new Slo(name, <any>undefined, { urn })
+            case "logfire:index/trustPolicy:TrustPolicy":
+                return new TrustPolicy(name, <any>undefined, { urn })
             case "logfire:index/writeToken:WriteToken":
                 return new WriteToken(name, <any>undefined, { urn })
             default:
@@ -223,6 +230,7 @@ pulumi.runtime.registerResourceModule("logfire", "index/project", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/readToken", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/schedule", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/slo", _module)
+pulumi.runtime.registerResourceModule("logfire", "index/trustPolicy", _module)
 pulumi.runtime.registerResourceModule("logfire", "index/writeToken", _module)
 pulumi.runtime.registerResourcePackage("logfire", {
     version: utilities.getVersion(),

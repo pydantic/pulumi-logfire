@@ -36,6 +36,7 @@ import (
 type GatewayApiKey struct {
 	pulumi.CustomResourceState
 
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active pulumi.BoolOutput `pulumi:"active"`
 	// Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
 	CacheEnabled pulumi.BoolPtrOutput `pulumi:"cacheEnabled"`
@@ -100,6 +101,7 @@ func GetGatewayApiKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GatewayApiKey resources.
 type gatewayApiKeyState struct {
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active *bool `pulumi:"active"`
 	// Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
 	CacheEnabled *bool `pulumi:"cacheEnabled"`
@@ -128,6 +130,7 @@ type gatewayApiKeyState struct {
 }
 
 type GatewayApiKeyState struct {
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active pulumi.BoolPtrInput
 	// Whether gateway responses are cached. Null inherits the project default. Can be updated in place; setting it to null restores the default.
 	CacheEnabled pulumi.BoolPtrInput
@@ -289,6 +292,7 @@ func (o GatewayApiKeyOutput) ToGatewayApiKeyOutputWithContext(ctx context.Contex
 	return o
 }
 
+// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 func (o GatewayApiKeyOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v *GatewayApiKey) pulumi.BoolOutput { return v.Active }).(pulumi.BoolOutput)
 }

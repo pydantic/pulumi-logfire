@@ -29,7 +29,7 @@ class DashboardArgs:
         :param pulumi.Input[_builtins.str] definition: Dashboard definition JSON payload.
         :param pulumi.Input[_builtins.str] project_id: Project UUID used for API paths.
         :param pulumi.Input[_builtins.str] slug: Dashboard slug used in URLs.
-        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         :param pulumi.Input[_builtins.str] name: Dashboard display name.
         """
         pulumi.set(__self__, "definition", definition)
@@ -80,7 +80,7 @@ class DashboardArgs:
     @pulumi.getter(name="managedAllowEdits")
     def managed_allow_edits(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
-        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         """
         return pulumi.get(self, "managed_allow_edits")
 
@@ -112,7 +112,7 @@ class _DashboardState:
         """
         Input properties used for looking up and filtering Dashboard resources.
         :param pulumi.Input[_builtins.str] definition: Dashboard definition JSON payload.
-        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         :param pulumi.Input[_builtins.str] name: Dashboard display name.
         :param pulumi.Input[_builtins.str] project_id: Project UUID used for API paths.
         :param pulumi.Input[_builtins.str] slug: Dashboard slug used in URLs.
@@ -144,7 +144,7 @@ class _DashboardState:
     @pulumi.getter(name="managedAllowEdits")
     def managed_allow_edits(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
-        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         """
         return pulumi.get(self, "managed_allow_edits")
 
@@ -258,7 +258,7 @@ class Dashboard(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] definition: Dashboard definition JSON payload.
-        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         :param pulumi.Input[_builtins.str] name: Dashboard display name.
         :param pulumi.Input[_builtins.str] project_id: Project UUID used for API paths.
         :param pulumi.Input[_builtins.str] slug: Dashboard slug used in URLs.
@@ -386,7 +386,7 @@ class Dashboard(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] definition: Dashboard definition JSON payload.
-        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        :param pulumi.Input[_builtins.bool] managed_allow_edits: Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         :param pulumi.Input[_builtins.str] name: Dashboard display name.
         :param pulumi.Input[_builtins.str] project_id: Project UUID used for API paths.
         :param pulumi.Input[_builtins.str] slug: Dashboard slug used in URLs.
@@ -414,7 +414,7 @@ class Dashboard(pulumi.CustomResource):
     @pulumi.getter(name="managedAllowEdits")
     def managed_allow_edits(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. Pulumi then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
+        Whether the Logfire UI and the Logfire MCP server can edit the dashboard. Defaults to `false` for a new dashboard. A Logfire instance without managed dashboards, or with them turned off, ignores a configured value. The provider then warns and plans the value again on every run until Logfire applies it. A dashboard created by an earlier provider version stays editable until you set the attribute. Removing the attribute keeps the current value. Set it to `true` to allow edits again.
         """
         return pulumi.get(self, "managed_allow_edits")
 

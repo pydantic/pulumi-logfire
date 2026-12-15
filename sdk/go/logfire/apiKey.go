@@ -36,6 +36,7 @@ import (
 type ApiKey struct {
 	pulumi.CustomResourceState
 
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active pulumi.BoolOutput `pulumi:"active"`
 	// True for org-wide keys with no project scope.
 	AllProjects pulumi.BoolOutput `pulumi:"allProjects"`
@@ -98,6 +99,7 @@ func GetApiKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ApiKey resources.
 type apiKeyState struct {
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active *bool `pulumi:"active"`
 	// True for org-wide keys with no project scope.
 	AllProjects *bool `pulumi:"allProjects"`
@@ -124,6 +126,7 @@ type apiKeyState struct {
 }
 
 type ApiKeyState struct {
+	// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 	Active pulumi.BoolPtrInput
 	// True for org-wide keys with no project scope.
 	AllProjects pulumi.BoolPtrInput
@@ -271,6 +274,7 @@ func (o ApiKeyOutput) ToApiKeyOutputWithContext(ctx context.Context) ApiKeyOutpu
 	return o
 }
 
+// False once the key is disabled. Disable/enable is managed outside the provider; deleting the resource revokes the key.
 func (o ApiKeyOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.BoolOutput { return v.Active }).(pulumi.BoolOutput)
 }
