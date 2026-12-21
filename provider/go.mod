@@ -17,7 +17,7 @@ require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0 // indirect
 	github.com/oapi-codegen/nullable v1.2.0 // indirect
 	github.com/oapi-codegen/runtime v1.10.0 // indirect
-	github.com/pydantic/terraform-provider-logfire v0.4.1 // indirect
+	github.com/pydantic/terraform-provider-logfire v0.4.2 // indirect
 	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
 )
 

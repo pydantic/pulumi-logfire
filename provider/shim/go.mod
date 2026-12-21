@@ -6,7 +6,7 @@ toolchain go1.27.3
 
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
-	github.com/pydantic/terraform-provider-logfire v0.4.1
+	github.com/pydantic/terraform-provider-logfire v0.4.2
 )
 
 require (
